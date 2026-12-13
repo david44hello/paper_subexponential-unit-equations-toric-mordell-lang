@@ -1,0 +1,1465 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,needspace}
+\usepackage[noadjust]{cite}
+\usepackage[margin=1in]{geometry}
+\emergencystretch=1em
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Breaking the Exponential Barrier for Unit Equations and Toric Mordell-Lang: Iterated Sumsets Are Near-Maximal},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheoremstyle{breakstyle}
+  {6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+  {\itshape}{}
+  {\bfseries}{.}
+  {\newline}{}
+\theoremstyle{breakstyle}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\title[Breaking the Exponential Barrier for Unit Equations and Toric Mordell--Lang]{Breaking the Exponential Barrier for Unit Equations and Toric Mordell--Lang: Iterated Sumsets Are Near-Maximal}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11D61, 11G35; Secondary 11B30, 14G25}
+\keywords{unit equations, $S$-unit equations, uniform Mordell--Lang conjecture, algebraic tori, iterated sumsets, relative Wronskians, Vojta inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+Building on the effective truncated Vojta inequality announced in the unrefereed December 2026 preprint of OpenAI, we prove effective subexponential upper bounds for unit and $S$-unit equations in arbitrarily many variables over number fields of bounded degree. For every $n \ge 2$, $d \ge 1$, and $\varepsilon > 0$, an $n$-variable unit equation over a number field of degree at most $d$ has at most $C(n, d, \varepsilon)\exp(\varepsilon r)$ non-degenerate solutions in any rank-$r$ multiplicative subgroup, improving the exponential bounds of Evertse, Schlickewei, and Schmidt across all $n \ge 2$. As applications, we obtain effective subexponential uniform toric Mordell--Lang bounds for bounded-degree complex subvarieties meeting cosets of bounded-degree finite-rank subgroups, and show that positive sets in bounded-degree real fields with logarithmic multiplicative rank have near-maximal $h$-fold sumsets ($h \ge 2$), contrasting with the growing-degree counterexamples of Bloom, Sawin, Schildkraut, and Zhelezov. The geometric input is an elementary relative Wronskian construction on fiber powers avoiding moduli theory and geometric exceptional loci.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $K$ be a number field of degree $[K:\mathbb{Q}] \le d$, let $n \ge 2$, and let $\Gamma \subset (K^\times)^n$ be a multiplicative subgroup of finite rank $r := \dim_{\mathbb{Q}}(\Gamma \otimes_{\mathbb{Z}} \mathbb{Q})$ (allowing arbitrary torsion). For coefficients $a = (a_1, \dots, a_n) \in (K^\times)^n$, a solution $x = (x_1, \dots, x_n) \in \Gamma$ to the linear unit equation
+\[
+a_1 x_1 + \cdots + a_n x_n \;=\; 1
+\]
+is \emph{non-degenerate} if no proper nonempty subsum $\sum_{j \in I} a_j x_j$ ($\emptyset \neq I \subsetneq \{1, \dots, n\}$) vanishes. Absorbing $a$ into the coset $a \cdot \Gamma$ reduces this equivalently to counting non-degenerate solutions of $x_1 + \cdots + x_n = 1$ in $a \cdot \Gamma$.
+
+In a landmark paper, Evertse, Schlickewei, and Schmidt~\cite[Theorem~1.1]{ESS02} proved that over any field of characteristic zero, the number of non-degenerate solutions in a rank-$r$ subgroup $\Gamma \subset (K^\times)^n$ is bounded by $\exp((6n)^{3n}(r + 1))$, with Amoroso and Viada~\cite[Theorem~6.2]{AV09} sharpening the dependence on $n$ to $(8n)^{4n^4(n+r+1)}$ (see~\cite[\S 3.1]{MOS26} for applications to matrix counting). For $n = 2$, Beukers and Schlickewei~\cite[Theorem~1.1]{BS96} obtained the degree-independent bound $2^{8r+8}$ for $x + y = 1$ in any rank-$r$ group, complementing Evertse's explicit bound $3 \cdot 7^{d+2s'}$ for $S$-unit equations over number fields of degree $d$ (where $s'$ counts places of $K$ including archimedean ones)~\cite[Theorem~1]{Eve84}. In every number of variables $n \ge 2$, however, all previously known upper bounds remain exponential in the rank $r$. By contrast, the best known lower bounds over fixed number fields---notably Konyagin and Soundararajan~\cite[Theorem~1]{KS07}, producing for any $\eta > 0$ finite sets $S$ of $s = |S|$ primes over $\mathbb{Q}$ with at least $\exp(s^{2-\sqrt{2}-\eta})$ solutions to $u + v = 1$ in $\mathcal{O}_{\mathbb{Q},S}^\times$ (improving Erd\H{o}s--Stewart--Tijdeman~\cite{EST88})---are subexponential in $s$ and $r$.
+
+Recently, Bloom, Sawin, Schildkraut, and Zhelezov~\cite[Theorems~1.1 and~1.4]{BSSZ26} disproved the real sum-product and many-fold sum-product conjectures using finite sets $A \subset \mathbb{R}_{>0}$ in number fields of growing degree $\asymp \log |A|$. Along infinitely many degrees $d \to \infty$, they proved exponential lower bounds $\ge c_0^d$ ($c_0 > 1$) for non-degenerate solutions to $n$-variable linear equations in rank-$\le d$ subgroups of $\mathbb{R}^\times$ for all sufficiently large $n$~\cite[Theorems~1.5 and~6.2]{BSSZ26}, and produced an integer $k_0 \ge 2$ with $\ge c_0^d$ non-degenerate unit solutions to $x_1 + \cdots + x_{k_0} = 1$ in number fields $K$ of degree $d$~\cite[Theorems~1.6 and~6.3]{BSSZ26} (which embeds into every $n \ge k_0$ by splitting one variable; Section~\ref{sec:calibration}). Thus for $n \ge k_0$ variables, any subexponential bound in the rank $r$ requires a field-degree bound $[K:\mathbb{Q}] \le d$.
+
+In this paper, building on the effective truncated Vojta inequality~\cite[\S 1.1, Theorem~A]{OAI26} (recalled as Theorem~\ref{thm:vojta} in Section~\ref{sec:premise}), we prove effective subexponential bounds in the rank $r$ for every $n \ge 2$ once $[K:\mathbb{Q}] \le d$ is bounded (Figures~\ref{fig:before-after}--\ref{fig:sumsets} and Table~\ref{tab:comparison}). Throughout, ``effective'' means that every implied constant is effectively computable by a terminating algorithm for rational input parameters (such as $\varepsilon > 0$), in contrast to non-explicit uniformity theorems such as~\cite{HLY26}, rather than providing an effective height bound for individual solutions.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+]
+
+\node[font=\footnotesize, align=center] at (7.45, 6.72)
+  {Non-degenerate solutions to $a_1 x_1 + \cdots + a_n x_n = 1$ in rank-$r$ $\Gamma \subset (K^\times)^n$: is $\#\mathrm{Sol} = \exp(o_n(r))$ as $r \to \infty$ (i.e., $\le C\exp(\varepsilon r)$ with $C$ indep.\ of $r$ and $d$)?};
+
+\def\W{6.25}
+\def\H{4.30}
+\def\ycut{1.96}
+\def\ymid{2.78}
+\def\xk{3.35}
+
+\begin{scope}[shift={(0.78, 1.24)}]
+  \node[font=\small\bfseries] at (0.5*\W, \H + 0.62) {Before this paper};
+  \node[font=\scriptsize\itshape, text=black!68] at (0.5*\W, \H + 0.28)
+    {Only exponential upper bounds known across all $n \ge 2$};
+
+  \fill[black!10] (0, 0) rectangle (\W, \ycut);
+
+  \fill[black!4] (0, \ycut) rectangle (\W, \H);
+  \pattern[pattern=dots, pattern color=black!22] (0, \ycut) rectangle (\W, \H);
+
+  \fill[red!13!white] (\xk, \ymid) rectangle (\W, \H);
+  \pattern[pattern=north west lines, pattern color=red!38!black!20] (\xk, \ymid) rectangle (\W, \H);
+
+  \draw[black!70, dashed, line width=0.8pt] (0, \ycut) -- (\W, \ycut);
+  \draw[black!45, densely dotted, line width=0.7pt] (0, \ymid) -- (\xk, \ymid);
+  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\W, \ymid);
+  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\xk, \H);
+
+  \node[align=center, font=\scriptsize, text=black!85] at (0.5*\W, 1.15)
+    {\textbf{\footnotesize Open before this paper}\\[1.5pt]
+     Only exponential upper bounds known:\\[1pt]
+     {\scriptsize BS [2] ($n{=}2$: $2^{8r+8}$),\; ESS [8],\; AV [1],}\\[0.5pt]
+     {\scriptsize and toric ML ([1, 8]; R\'emond [22] over $\overline{\mathbb{Q}}$)}};
+
+  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=1.3pt, rounded corners=1.5pt,
+        font=\tiny, text=teal!32!black] at (0.5*\W, 0.24)
+    {Lower bound [17] ($d{=}1$): $\ge \exp(r^{2-\sqrt{2}-o(1)})$};
+
+  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
+        font=\tiny\itshape, text=black!65] at (0.5*\W, {0.5*(\ycut+\ymid)})
+    {Open in intermediate growth ($1 \ll d \ll r$)};
+
+  \node[fill=white, fill opacity=0.86, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=black!65] at (0.5*\xk, {0.5*(\ymid+\H)})
+    {\emph{Open}\\[0.5pt]{\scriptsize ($2 \le n < k_0,\; d \asymp r$)}};
+
+  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=red!52!black] at ({0.5*(\xk+\W)}, {0.5*(\ymid+\H)})
+    {\textbf{False ([4])}\\[0.5pt]$\ge c_0^d$ solutions\\[-0.5pt]{\scriptsize ($d \asymp r,\; n \ge k_0$)}};
+
+  \draw[black!85, line width=0.8pt] (0, 0) rectangle (\W, \H);
+
+  \foreach \x/\lab in {0.45/{$2$}, 1.35/{$3$}, 2.25/{$4$}, 3.35/{$k_0$}, 5.10/{$n \gg k_0$}} {
+    \draw[black!85, line width=0.6pt] (\x, 0) -- (\x, -0.10);
+    \node[font=\scriptsize, below=2pt] at (\x, -0.10) {\lab};
+  }
+  \node[font=\scriptsize\bfseries, text=black!88] at (0.5*\W, -0.76)
+    {Number of variables $n$ \ {\normalfont\scriptsize ($a_1 x_1 + \cdots + a_n x_n = 1$)}};
+
+  \draw[black!85, line width=0.6pt] (0, 0.0) -- (-0.10, 0.0);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 0.0) {$1$};
+  \draw[black!85, line width=0.6pt] (0, 1.00) -- (-0.10, 1.00);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 1.00) {$O(1)$};
+  \draw[black!85, line width=0.6pt] (0, 2.38) -- (-0.10, 2.38);
+  \node[font=\tiny, left=2pt] at (-0.10, 2.38) {$1{\ll}d{\ll}r$};
+  \draw[black!85, line width=0.6pt] (0, 3.55) -- (-0.10, 3.55);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 3.55) {$\asymp r$};
+
+  \node[font=\scriptsize\bfseries, text=black!88, rotate=90] at (-1.62, 0.5*\H)
+    {Field degree $d = [K:\mathbb{Q}]$};
+\end{scope}
+
+\begin{scope}[shift={(8.65, 1.24)}]
+  \node[font=\small\bfseries, text=green!30!black] at (0.5*\W, \H + 0.62) {After Theorems 1.1 \& 1.3};
+  \node[font=\scriptsize\itshape, text=black!68] at (0.5*\W, \H + 0.28)
+    {Effective $\exp(\varepsilon r)$ across all $n \ge 2$ in bounded degree};
+
+  \fill[green!26!white] (0, 0) rectangle (\W, \ycut);
+  \pattern[pattern=north east lines, pattern color=green!30!black!24] (0, 0) rectangle (\W, \ycut);
+
+  \fill[black!4] (0, \ycut) rectangle (\W, \H);
+  \pattern[pattern=dots, pattern color=black!22] (0, \ycut) rectangle (\W, \H);
+
+  \fill[red!13!white] (\xk, \ymid) rectangle (\W, \H);
+  \pattern[pattern=north west lines, pattern color=red!38!black!20] (\xk, \ymid) rectangle (\W, \H);
+
+  \draw[green!32!black, line width=1.45pt] (0, \ycut) -- (\W, \ycut);
+  \draw[black!45, densely dotted, line width=0.7pt] (0, \ymid) -- (\xk, \ymid);
+  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\W, \ymid);
+  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\xk, \H);
+
+  \node[fill=green!10!white, fill opacity=0.92, text opacity=1, draw=green!34!black, line width=0.75pt, rounded corners=2pt,
+        inner sep=2.0pt, align=flush center, font=\tiny, text=black!90] at (0.5*\W, 1.15)
+    {\textbf{\scriptsize\color{green!26!black}Proved (Thms.\ 1.1 \& 1.3, via [21])}\\[1.5pt]
+     Unit eq.\ ($n \ge 2$): $\le C_{\mathrm{eq}}(n, d, \varepsilon)\exp(\varepsilon r)$\\[1.0pt]
+     Toric ML ($\deg \le D$): $\le C_{\mathrm{ML}}(n, D, d, \varepsilon)\exp(\varepsilon r)$};
+
+  \node[fill=green!8!white, fill opacity=0.92, text opacity=1, inner sep=1.3pt, rounded corners=1.5pt,
+        font=\tiny, text=green!24!black] at (0.5*\W, 0.24)
+    {Lower bound [17] ($d{=}1$): $\ge \exp(r^{2-\sqrt{2}-o(1)})$};
+
+  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
+        font=\tiny\itshape, text=black!65] at (0.5*\W, {0.5*(\ycut+\ymid)})
+    {Open in intermediate growth ($1 \ll d \ll r$)};
+
+  \node[fill=white, fill opacity=0.86, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=black!65] at (0.5*\xk, {0.5*(\ymid+\H)})
+    {\emph{Open}\\[0.5pt]{\scriptsize ($2 \le n < k_0,\; d \asymp r$)}};
+
+  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=red!52!black] at ({0.5*(\xk+\W)}, {0.5*(\ymid+\H)})
+    {\textbf{False ([4])}\\[0.5pt]$\ge c_0^d$ solutions\\[-0.5pt]{\scriptsize ($d \asymp r,\; n \ge k_0$)}};
+
+  \draw[black!85, line width=0.8pt] (0, 0) rectangle (\W, \H);
+
+  \foreach \x/\lab in {0.45/{$2$}, 1.35/{$3$}, 2.25/{$4$}, 3.35/{$k_0$}, 5.10/{$n \gg k_0$}} {
+    \draw[black!85, line width=0.6pt] (\x, 0) -- (\x, -0.10);
+    \node[font=\scriptsize, below=2pt] at (\x, -0.10) {\lab};
+  }
+  \node[font=\scriptsize\bfseries, text=black!88] at (0.5*\W, -0.76)
+    {Number of variables $n$ \ {\normalfont\scriptsize ($a_1 x_1 + \cdots + a_n x_n = 1$)}};
+
+  \draw[black!85, line width=0.6pt] (0, 0.0) -- (-0.10, 0.0);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 0.0) {$1$};
+  \draw[black!85, line width=0.6pt] (0, 1.00) -- (-0.10, 1.00);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 1.00) {$O(1)$};
+  \draw[black!85, line width=0.6pt] (0, 2.38) -- (-0.10, 2.38);
+  \node[font=\tiny, left=2pt] at (-0.10, 2.38) {$1{\ll}d{\ll}r$};
+  \draw[black!85, line width=0.6pt] (0, 3.55) -- (-0.10, 3.55);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 3.55) {$\asymp r$};
+\end{scope}
+
+\begin{scope}[shift={(0.78, -0.45)}]
+  \fill[black!10] (0, 0.34) rectangle (0.42, 0.56);
+  \draw[black!55] (0, 0.34) rectangle (0.42, 0.56);
+  \node[anchor=west, font=\scriptsize] at (0.54, 0.45) {Open before (exponential upper bounds only)};
+
+  \fill[green!26!white] (0, -0.14) rectangle (0.42, 0.08);
+  \pattern[pattern=north east lines, pattern color=green!30!black!24] (0, -0.14) rectangle (0.42, 0.08);
+  \draw[green!34!black, line width=0.7pt] (0, -0.14) rectangle (0.42, 0.08);
+  \node[anchor=west, font=\scriptsize] at (0.54, -0.03) {\textbf{Proved ($d{=}O(1)$):} $C_{\mathrm{eq}}, C_{\mathrm{ML}}\exp(\varepsilon r)$};
+
+  \fill[red!13!white] (7.85, 0.34) rectangle (8.27, 0.56);
+  \pattern[pattern=north west lines, pattern color=red!38!black!20] (7.85, 0.34) rectangle (8.27, 0.56);
+  \draw[red!55!black, line width=0.6pt] (7.85, 0.34) rectangle (8.27, 0.56);
+  \node[anchor=west, font=\scriptsize] at (8.39, 0.45) {False for $n \ge k_0$ ([4, Thms.\ 6.2--6.3]), $d \asymp r$};
+
+  \fill[black!4] (7.85, -0.14) rectangle (8.27, 0.08);
+  \pattern[pattern=dots, pattern color=black!22] (7.85, -0.14) rectangle (8.27, 0.08);
+  \draw[black!45] (7.85, -0.14) rectangle (8.27, 0.08);
+  \node[anchor=west, font=\scriptsize] at (8.39, -0.03) {Open in growing degree ($2 \le n < k_0$ or $1 \ll d \ll r$)};
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Growth regimes for $n$-variable unit equations and uniform toric Mordell--Lang by field degree $d = [K:\mathbb{Q}]$ and multiplicative rank $r$. Building on~\cite[Theorem~A]{OAI26}, Theorems~\ref{thm:mt1} and~\ref{thm:ml} (with Corollary~\ref{cor:sunit}) improve the exponential upper bounds of~\cite{ESS02,AV09,Rem02} to effective subexponential bounds $C_{\mathrm{eq}}(n,d,\varepsilon)\exp(\varepsilon r)$ for unit equations and $C_{\mathrm{ML}}(n,D,d,\varepsilon)\exp(\varepsilon r)$ for degree-$\le D$ complex subvarieties across the bounded-degree strip $d = O(1)$, complementing the growing-degree lower bounds of~\cite[Theorems~1.5, 6.2, and~6.3]{BSSZ26} for $n \ge k_0$ and $d \asymp r$; both $2 \le n < k_0$ and intermediate growth $1 \ll d \ll r$ remain open.}
+\label{fig:before-after}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Comparison of upper and lower bounds for unit equations, uniform Mordell--Lang, and iterated sumsets.}
+\label{tab:comparison}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.60cm}>{\raggedright\arraybackslash}p{2.40cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+Work & Scope & Field degree & Bound / growth regime \\
+\midrule
+Evertse~\cite{Eve84}; Beukers--Schlickewei~\cite{BS96} & $n = 2$ $S$-unit / unit & Deg.\ $d$ ({\cite{Eve84}}); arbitrary ({\cite{BS96}}) & Exponential (explicit): $3\cdot 7^{d+2s'}$ \mbox{($s'$ incl.\ arch.)}; $2^{8r+8}$ \\
+\addlinespace[3pt]
+Evertse--Schlickewei--Schmidt~\cite{ESS02}; Amoroso--Viada~\cite{AV09}; R\'emond~\cite{Rem02} & All $n \ge 2$ \& uniform toric ML & Arbitrary char.~$0$ ({\cite{ESS02,AV09}}); $\overline{\mathbb{Q}}$ ({\cite{Rem02}}) & Exponential (explicit): $\exp((6n)^{3n}(r{+}1))$ ({\cite{ESS02}}), $(8n)^{4n^4(n+r+1)}$ ({\cite{AV09}}), poly.\ in $\deg X$ ({\cite{Rem02}}) \\
+\addlinespace[3pt]
+Erd\H{o}s--Stewart--Tijdeman~\cite{EST88}; Konyagin--Soundararajan~\cite{KS07} & Lower bound ($n = 2$; $n \ge 2$ in \S\ref{sec:calibration}) & Fixed $K = \mathbb{Q}$ ($d=1$) & Subexponential lower bound: $\ge \exp((4{-}o(1))\sqrt{s/\log s})$ / $\exp(s^{2-\sqrt{2}-\eta})$ \\
+\addlinespace[3pt]
+Bloom--Sawin--Schildkraut--Zhelezov~\cite{BSSZ26} & Linear eqs.\ ($n \ge k_0$, $r \asymp d$) \& sumsets ($h \ge h_0$) & Infinitely many $d \to \infty$ & Lower bound $\ge c_0^d$; $|hA| = o(N^{h-1})$ at $r = O(\log N)$ \\
+\addlinespace[3pt]
+Han--Luo--Yu~\cite{HLY26} & Uniform semiabelian ML (dim $g{+}t$) & Arbitrary char.~$0$ & Exponential in rank: $c(g+t, D)^{r+1}$ (non-explicit) \\
+\addlinespace
+\textbf{Thms.\ \ref{thm:mt1}, \ref{thm:ml}, \ref{thm:sumsets} \& Cor.\ \ref{cor:sunit} (this paper, via~\cite{OAI26})} & \textbf{All $n \ge 2$, toric ML ($n \ge 1$), $h$-sumsets} & \textbf{Bounded $[K:\mathbb{Q}] \le d$ (real $K$ in Thm.~\ref{thm:sumsets})} & \textbf{Effective subexponential $C\exp(\varepsilon r)$ (complex $X \subset \mathbb{G}_m^n$); near-maximal $|hA| \ge \binom{N+h-1}{h} - O(N^{h-1+\delta})$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+]
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\footnotesize\bfseries, align=center] at (6.40, 5.26)
+    {Asymptotic sumset exponent $\alpha_h = \liminf_{N\to\infty} \log_N |hA|$ for $N$-element $A\subset K\cap\mathbb{R}_{>0}$ with $\operatorname{rank}\langle A\rangle \le C\log N$};
+
+  \def\W{11.6}
+  \def\H{4.30}
+  \def\Ymax{6.65}
+  \def\xhcut{0.48}
+  \begin{scope}[shift={(0.68, 0.42)}]
+    \fill[black!3] (0, 0) rectangle (\W, \H);
+
+    \fill[black!4] (0, 0) rectangle ({\xhcut*\W}, \H);
+    \pattern[pattern=dots, pattern color=black!18] (0, 0) rectangle ({\xhcut*\W}, \H);
+
+    \fill[red!11!white] ({\xhcut*\W}, 0) -- (\W, 0) -- (\W, {(2.80/\Ymax)*\H})
+      .. controls ({0.78*\W}, {(2.56/\Ymax)*\H}) and ({0.62*\W}, {(2.28/\Ymax)*\H}) .. ({\xhcut*\W}, {(2.05/\Ymax)*\H})
+      -- cycle;
+    \pattern[pattern=north west lines, pattern color=red!35!black!18]
+      ({\xhcut*\W}, 0) -- (\W, 0) -- (\W, {(2.80/\Ymax)*\H})
+      .. controls ({0.78*\W}, {(2.56/\Ymax)*\H}) and ({0.62*\W}, {(2.28/\Ymax)*\H}) .. ({\xhcut*\W}, {(2.05/\Ymax)*\H})
+      -- cycle;
+
+    \draw[black!48, densely dotted, line width=0.8pt] ({\xhcut*\W}, 0) -- ({\xhcut*\W}, \H);
+
+    \draw[black!55, dashed, line width=0.85pt]
+      ({0.06*\W}, {(1.0/\Ymax)*\H}) -- ({0.94*\W}, {(5.0/\Ymax)*\H});
+    \node[font=\tiny, text=black!70, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.1pt, rotate=14.0]
+      at ({0.44*\W}, {(2.72/\Ymax)*\H}) {Threshold $N^{h-1}$ ($\alpha = h - 1$)};
+
+    \draw[green!34!black, line width=1.8pt]
+      ({0.06*\W}, {(2.0/\Ymax)*\H}) -- ({0.94*\W}, {(6.0/\Ymax)*\H});
+    \foreach \hx/\hy in {0.06/2.0, 0.21/2.68, 0.48/3.91, 0.94/6.0} {
+      \fill[green!30!black] ({\hx*\W}, {(\hy/\Ymax)*\H}) circle (2.4pt);
+    }
+
+    \node[fill=white, draw=green!34!black, line width=0.75pt, rounded corners=1.8pt,
+          inner sep=2.2pt, font=\tiny, align=left, text=black!88, anchor=north west]
+          at (0.14, {0.96*\H})
+      {{\scriptsize\textbf{\color{green!28!black}NEW (Thm.\ 1.4, via [21])}}\\[0.5pt]
+       Bounded real $[K:\mathbb{Q}]\le d$: full $\alpha_h = h$ ($h \ge 2$)\\[-0.5pt]
+       $|hA| \ge \binom{N+h-1}{h} - O(N^{h-1+\delta})$};
+
+    \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt,
+          font=\tiny\itshape, align=center, text=black!65] at ({0.21*\W}, {(0.78/\Ymax)*\H})
+      {Growing degree, $h < h_0$:\\[-0.5pt]open ($\operatorname{rank}\langle A\rangle \le C\log N$)};
+
+    \draw[red!55!black, line width=1.4pt]
+      ({\xhcut*\W}, {(2.05/\Ymax)*\H})
+      .. controls ({0.62*\W}, {(2.28/\Ymax)*\H}) and ({0.78*\W}, {(2.56/\Ymax)*\H}) ..
+      (\W, {(2.80/\Ymax)*\H});
+
+    \node[fill=white, draw=red!48!black, line width=0.65pt, rounded corners=1.8pt,
+          inner sep=2.0pt, font=\tiny, align=left, text=black!88, anchor=south east]
+          at ({\W - 0.14}, {0.05*\H})
+      {{\scriptsize\textbf{\color{red!52!black}Growing degree $[K:\mathbb{Q}]\asymp \log N$ ([4])}}\\[0.4pt]
+       Schematic ($h \ge h_0$, $\operatorname{rank}\langle A\rangle \le d{-}1$):\\[-0.4pt]
+       $|hA| \le N^{c\log h/\log\log h}$ ([4]),\; $|hA|=o(N^{h-1})$};
+
+    \draw[<->, teal!45!black, line width=0.95pt] ({0.92*\W}, {(2.90/\Ymax)*\H}) -- ({0.92*\W}, {(5.80/\Ymax)*\H});
+    \node[font=\tiny\bfseries, text=teal!38!black, fill=white, fill opacity=0.92, text opacity=1,
+          inner sep=1.3pt, rounded corners=1pt, align=center] at ({0.79*\W}, {(3.52/\Ymax)*\H})
+      {Bounded- vs.\\[-1pt]growing-degree gap};
+
+    \draw[black!85, line width=0.8pt] (0, 0) rectangle (\W, \H);
+
+    \foreach \hx/\lab in {0.06/{$2$}, 0.21/{$3$}, 0.34/{$\cdots$}, 0.48/{$h_0$}, 0.94/{$h \gg h_0$}} {
+      \draw[black!85, line width=0.6pt] ({\hx*\W}, 0) -- ({\hx*\W}, -0.10);
+      \node[font=\scriptsize, below=2pt] at ({\hx*\W}, -0.10) {\lab};
+    }
+    \node[font=\scriptsize\bfseries, text=black!88] at ({0.5*\W}, -0.84)
+      {Sumset multiplicity $h$ ($h$-fold sumset $hA$; schematic threshold $h_0$ for [4])};
+
+    \foreach \hy/\ylab in {1/{$1$}, 2/{$2$}, 5/{$h{-}1$}, 6/{$h$}} {
+      \draw[black!85, line width=0.6pt] (0, {(\hy/\Ymax)*\H}) -- (-0.10, {(\hy/\Ymax)*\H});
+      \node[font=\scriptsize, left=2pt] at (-0.10, {(\hy/\Ymax)*\H}) {\ylab};
+    }
+    \node[font=\scriptsize\bfseries, text=black!88, rotate=90] at (-1.05, {0.5*\H})
+      {Asymptotic exponent $\alpha_h$};
+  \end{scope}
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Bounded-degree versus growing-degree dichotomy for $h$-fold iterated sumsets at logarithmic multiplicative rank $\operatorname{rank}\langle A \rangle \le C \log N$ (Theorem~\ref{thm:sumsets} vs.~\cite{BSSZ26}). Building on~\cite[Theorem~A]{OAI26}, fixing a real number field $[K:\mathbb{Q}] \le d$ forces the full asymptotic symmetric-power exponent $\alpha_h = \liminf_{N\to\infty}\log_N|hA| = h$ (indeed $\log_N|hA| \to h$) with $|hA| \ge \binom{N+h-1}{h} - O(N^{h-1+\delta})$ for every $h \ge 2$. In growing degree $[K:\mathbb{Q}] \asymp \log N$, small fixed $h < h_0$ remains open at logarithmic rank, while beyond an unspecified large threshold $h_0$ the pure-unit constructions of~\cite[Theorem~1.4 and proof of Theorem~6.2]{BSSZ26} (shown schematically) force $|hA| \le N^{c\log h/\log\log h}$ and $|hA| = o(N^{h-1})$ (Section~\ref{sec:calibration}).}
+\label{fig:sumsets}
+\end{figure}
+
+\subsection{Main theorems}\label{sec:main-theorems}
+
+All results in this subsection build on Theorem~\ref{thm:vojta} below ({\cite[\S 1.1, Theorem~A]{OAI26}}). Our main theorem gives effective subexponential bounds for unit equations in arbitrarily many variables over bounded-degree number fields.
+
+\begin{theorem}[Effective subexponential unit equations in $n$ variables]\label{thm:mt1}
+Assuming Theorem~\ref{thm:vojta}, for every integer $n \ge 2$, every degree bound $d \ge 1$, and every rational $\varepsilon > 0$, there exists an effectively computable constant $C_{\mathrm{eq}}(n, d, \varepsilon) \ge 1$ such that for every number field $K$ with $[K:\mathbb{Q}] \le d$, every multiplicative subgroup $\Gamma \subset (K^\times)^n$ of finite rank $r = \dim_{\mathbb{Q}}(\Gamma \otimes_{\mathbb{Z}} \mathbb{Q})$, and every $a = (a_1, \dots, a_n) \in (K^\times)^n$,
+\[
+\#\bigl\{x \in \Gamma : a_1 x_1 + \cdots + a_n x_n = 1,\ \text{non-degenerate}\bigr\} \;\le\; C_{\mathrm{eq}}(n, d, \varepsilon)\exp(\varepsilon r).
+\]
+\end{theorem}
+
+Specializing to $S$-unit groups immediately yields the corresponding subexponential bound in the number of finite places.
+
+\begin{corollary}[Effective subexponential $S$-unit equations in $n$ variables]\label{cor:sunit}
+Assuming Theorem~\ref{thm:vojta}, for every $n \ge 2$, $d \ge 1$, and rational $\varepsilon > 0$, there exists an effectively computable constant $C_{\mathrm{unit}}(n, d, \varepsilon) \ge 1$ such that for every number field $K$ with $[K:\mathbb{Q}] \le d$, every finite set $S$ of finite places of $K$ with $|S| \le s$, and every $a_1, \dots, a_n \in K^\times$, the equation $a_1 u_1 + \cdots + a_n u_n = 1$ has at most $C_{\mathrm{unit}}(n, d, \varepsilon)\exp(\varepsilon s)$ non-degenerate solutions in $(\mathcal{O}_{K,S}^\times)^n$. Equivalently, for any $a_0, \dots, a_n \in K^\times$, there are at most $C_{\mathrm{unit}}(n, d, \varepsilon)\exp(\varepsilon s)$ projective classes $[u_0 : \dots : u_n] \in \mathbb{P}^n(K)$ represented in $(\mathcal{O}_{K,S}^\times)^{n+1}$ with $\sum_{j=0}^n a_j u_j = 0$ and no vanishing proper nonempty subsum.
+\end{corollary}
+
+Next, Theorem~\ref{thm:mt1} yields an effective subexponential uniform toric Mordell--Lang theorem for arbitrary complex subvarieties of bounded degree.
+
+\begin{theorem}[Effective subexponential uniform toric Mordell--Lang]\label{thm:ml}
+Assuming Theorem~\ref{thm:vojta}, for every $n \ge 1$, $D \ge 1$, $d \ge 1$, and rational $\varepsilon > 0$, there exists an effectively computable constant $C_{\mathrm{ML}}(n, D, d, \varepsilon) \ge 1$ with the following property. Let $K \subset \mathbb{C}$ be any number field with $[K:\mathbb{Q}] \le d$, let $\Gamma \subset (K^\times)^n$ be any subgroup of rank $r$, let $a \in (K^\times)^n$, and let $X \subset \mathbb{G}_{m,\mathbb{C}}^n$ be any Zariski-closed (possibly reducible) complex subvariety whose projective closure $\overline{X} \subset \mathbb{P}_{\mathbb{C}}^n$ has total degree at most $D$. Then there exist $L \ge 0$, connected algebraic subtori $H_1, \dots, H_L \subset \mathbb{G}_{m,\mathbb{C}}^n$, and points $g_1, \dots, g_L \in (a \cdot \Gamma) \cap X(\mathbb{C})$ such that:
+\begin{enumerate}
+\item $g_\ell H_\ell \subseteq X$ for every $1 \le \ell \le L$;
+\item $(a \cdot \Gamma) \cap X(\mathbb{C}) = \bigcup_{\ell=1}^L \bigl((a \cdot \Gamma) \cap g_\ell H_\ell(\mathbb{C})\bigr)$;
+\item $L \le C_{\mathrm{ML}}(n, D, d, \varepsilon)\exp(\varepsilon r)$.
+\end{enumerate}
+Moreover, every maximal translate $g H \subseteq X$ of a connected subtorus $H$ that meets $a \cdot \Gamma$ satisfies $\deg(\overline{g H}) \le D^n$ and appears among $g_1 H_1, \dots, g_L H_L$. Taking $g_1 H_1, \dots, g_L H_L$ to be the complete list of all maximal connected-subtorus translates in $X$ meeting $a \cdot \Gamma$, both their count $L$ and their total projective degree satisfy
+\[
+L \;\le\; C_{\mathrm{ML}}(n, D, d, \varepsilon)\exp(\varepsilon r),
+\qquad
+\sum_{\ell=1}^L \deg(\overline{g_\ell H_\ell}) \;\le\; D^n C_{\mathrm{ML}}(n, D, d, \varepsilon)\exp(\varepsilon r).
+\]
+\end{theorem}
+
+For our additive-combinatorial application, given a finite set $A \subset \mathbb{R}_{>0}$ and an integer $h \ge 2$, write $hA := \{a_1 + \cdots + a_h : a_i \in A\}$ for the $h$-fold sumset, $E_h(A) := |\{(a_1, \dots, a_h, b_1, \dots, b_h) \in A^{2h} : \sum_{i=1}^h a_i = \sum_{i=1}^h b_i\}|$ for the $h$-fold additive energy, and $E_h^{\mathrm{nt}}(A)$ for the count of \emph{nontrivial} tuples in $E_h(A)$ where $\{a_1, \dots, a_h\} \neq \{b_1, \dots, b_h\}$ as multisets.
+
+\begin{theorem}[Near-maximal iterated sumsets in logarithmic multiplicative rank]\label{thm:sumsets}
+Assuming Theorem~\ref{thm:vojta}, for every integer $h \ge 2$, every degree bound $d \ge 1$, and all rationals $C > 0$ and $\delta > 0$, there exists an effectively computable constant $C_{\mathrm{sum}}(h, d, C, \delta) > 0$ such that for every real number field $K \subset \mathbb{R}$ with $[K:\mathbb{Q}] \le d$ and every $N$-element subset $A \subset K \cap \mathbb{R}_{>0}$ ($N \ge 1$) whose generated subgroup $\Gamma_A := \langle A \rangle \subset K^\times$ has rank $r \le C \log N$:
+\begin{enumerate}
+\item the nontrivial $h$-fold additive energy satisfies
+\[
+E_h^{\mathrm{nt}}(A) \;\le\; C_{\mathrm{sum}}(h, d, C, \delta)\, N^{h - 1 + \delta},
+\qquad
+E_h(A) \;\le\; h!\, N^h + C_{\mathrm{sum}}(h, d, C, \delta)\, N^{h - 1 + \delta};
+\]
+\item the $h$-fold sumset $hA$ satisfies
+\[
+|hA| \;\ge\; \binom{N + h - 1}{h} - \frac{1}{2}\, C_{\mathrm{sum}}(h, d, C, \delta)\, N^{h - 1 + \delta}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Relationship to prior work and overview of the method}\label{sec:overview}
+
+
+
+For uniform toric Mordell--Lang, explicit bounds exponential in the rank $r$ follow over arbitrary characteristic-zero fields from Evertse--Schlickewei--Schmidt~\cite{ESS02} and Amoroso--Viada~\cite{AV09}, and were established independently over $\overline{\mathbb{Q}}$ by R\'emond~\cite{Rem02} via Vojta--Faltings--Bombieri methods with polynomial degree dependence; while Han--Luo--Yu~\cite[Theorem~1.1]{HLY26} recently established a non-explicit exponential bound $c(g + t, D)^{r+1}$ for general semiabelian varieties of abelian dimension $g$ and toric dimension $t$ (where~\cite{HLY26} measures degree in the $(\mathbb{P}^1)^t$ compactification, comparable to our projective degree $D$ up to constants depending on $n$). Over bounded-degree number fields, Theorem~\ref{thm:ml} lowers the toric bound to subexponential in $r$ with an effectively computable constant, uniformly over all complex subvarieties of projective degree at most $D$. Theorem~\ref{thm:sumsets} provides the bounded-degree counterpart to~\cite{BSSZ26}: whereas growing degree $[K:\mathbb{Q}] \asymp \log N$ allows pure-unit sets of rank $O(\log N)$ with $|hA| \le N^{c\log h/\log\log h}$ and $|hA| = o(N^{h-1})$ for large $h$ (from~\cite[Theorem~1.4]{BSSZ26} and the construction in~\cite[Theorem~6.2]{BSSZ26}; Section~\ref{sec:calibration}), fixing $[K:\mathbb{Q}] \le d$ forces $hA$ to attain the full symmetric-power cardinality $\binom{N+h-1}{h}$ up to an effective $O(N^{h-1+\delta})$ error for every $h \ge 2$ (Figure~\ref{fig:sumsets}). While our constants are effectively computable via terminating algorithms, no closed-form expression is claimed.
+
+Why do $n \ge 3$ variables require a genuinely new geometric construction? For $n = 2$, the locus $x_1 + x_2 = 1$ is the curve $\mathbb{P}^1 \setminus \{0, 1, \infty\}$, so a proper exceptional locus $Z \subsetneq (\mathbb{P}^1)^N$ returned by~\cite[Theorem~A]{OAI26} cannot contain a large product, closing the count in one step. For $n \ge 3$, the hyperplane $X_n = \{\sum_{j=0}^n u_j = 0\} \subset \mathbb{P}^n$ has dimension $n - 1 \ge 2$, so the computable exceptional locus $Z \subsetneq X_n^N$ returned by Theorem~\ref{thm:vojta} can contain $N$-fold powers of moving positive-dimensional subvarieties $Y \subsetneq X_n$ of bounded degree. Because~\cite[\S 1.3]{OAI26} does not compute the intrinsic geometric exceptional locus (only an auxiliary proper closed set $Z \subsetneq W$ for each fixed ambient variety $W$), one cannot appeal to ineffective Bombieri--Lang or moduli positivity to induct on moving families.
+
+Our proof avoids both geometric exceptional loci and moduli theory in four stages (Figure~\ref{fig:engine}):
+\begin{enumerate}
+\item \emph{One-time global preparation (Section~\ref{sec:prep}).} Pigeonholing over subfields of $K$, an elementary Hadamard discriminant estimate (Lemma~\ref{lem:hadamard}), and a deterministic rank-based contact-compression lemma (Lemma~\ref{lem:compression}) extract a subset losing at most a $(1 - \delta)^{r+1}$ factor on which both the field discriminant and the combined support of prime valuations are bounded linearly by the minimum height of every nonempty subset, so no further compression is ever needed (Proposition~\ref{prop:global-prep}).
+\item \emph{Normalized relative Wronskians and uniform pole cancellation (Section~\ref{sec:wronskian}).} On any geometrically integral family of subvarieties of $X_n$ with no extra linear coordinate relation over the base function field, normalized relative Wronskian cofactors recover the projective coordinates. Splitting base logarithmic differentials as direct summands inside each factor's differential lattice on a smooth projective compactification of the $N$-fold fiber power cancels all poles simultaneously at power $M = 2n^2$ independent of $N$ (Theorem~\ref{thm:wronskian}), while making a base transcendence basis units outside the boundary absorbs base negativity without moduli positivity.
+\item \emph{Arithmetic amplification and height-ordered anchor cuts (Section~\ref{sec:amp}).} Pairing Theorem~\ref{thm:wronskian} with exact Segre height-presentation cancellation (Lemma~\ref{lem:segre}) turns Theorem~\ref{thm:vojta} into a uniform Northcott cutoff together with proper fiberwise grid containment for an effectively chosen power $N$ (Proposition~\ref{prop:grid}). Sweeping surviving solutions in increasing height order extracts at most $N - 1$ anchors and partitions the remainder into at most $N$ proper lower-dimensional families with linearly controlled base heights (Proposition~\ref{prop:anchors}).
+\item \emph{Field-preserving induction and applications (Sections~\ref{sec:mt1}--\ref{sec:sumsets}).} Passing to the Stein normalization of the base via a $\mathbb{Q}$-morphism maps $F$-points to $F$-points without enlarging the field $F$ (Lemma~\ref{lem:stein}), closing Theorem~\ref{thm:mt1} by constructive lexicographic induction on $(n, \dim(Y/B), \dim B)$. Minimal vanishing block profiles, $K$-basis coefficient descent, and Hadamard--Smith component bounds then deduce Theorem~\ref{thm:ml} (Section~\ref{sec:ml}) and Theorem~\ref{thm:sumsets} (Section~\ref{sec:sumsets}).
+\end{enumerate}
+
+\section{The truncated Vojta input, height cancellation, and contact compression}\label{sec:prep}
+
+Throughout the paper, for an integer $n \ge 1$ let
+\[
+X_n \;:=\; \Bigl\{[u_0 : u_1 : \cdots : u_n] \in \mathbb{P}^n_{\mathbb{Q}} : \sum_{j=0}^n u_j = 0\Bigr\},
+\qquad
+\Delta_{\mathrm{tor}} \;:=\; \bigl\{u_0 u_1 \cdots u_n = 0\bigr\} \subset \mathbb{P}^n_{\mathbb{Q}},
+\]
+and let $X_n^\circ := X_n \setminus \Delta_{\mathrm{tor}}$ denote the open torus hyperplane, identified with $\{x = (x_1, \dots, x_n) \in \mathbb{G}_m^n : x_1 + \cdots + x_n = 1\}$ via the normalization $u(x) := (-1, x_1, \dots, x_n)$. A point $x \in X_n^\circ(\overline{\mathbb{Q}})$ is \emph{non-degenerate} if no proper nonempty subset $I \subsetneq \{0, 1, \dots, n\}$ satisfies $\sum_{j \in I} u_j(x) = 0$.
+
+For a number field $F$, write $M_F$ for the set of places of $F$, $M_F^\infty$ for the archimedean places, and $M_F^0$ for the finite places. For $v \in M_F^\infty$, let $|\cdot|_v$ be the usual real or complex absolute value with local multiplicity $n_v = 1$ (real) or $n_v = 2$ (complex); for $v \in M_F^0$ with residue field $\kappa(v)$ and normalized discrete valuation $\operatorname{ord}_v$, put $|\xi|_v := (\#\kappa(v))^{-\operatorname{ord}_v(\xi)}$ with $n_v = 1$ (so $\prod_{v \in M_F} |\xi|_v^{n_v} = 1$ for all $\xi \in F^\times$; see~\cite[\S B.2]{HS00}). The absolute logarithmic Weil height of $[y_0 : \dots : y_m] \in \mathbb{P}^m(F)$ is
+\[
+h([y_0 : \dots : y_m]) \;:=\; \frac{1}{[F:\mathbb{Q}]} \sum_{v \in M_F} n_v \log \max_{0 \le j \le m} |y_j|_v,
+\]
+and for $x \in X_n^\circ(F)$ we set $H(x) := 1 + h([u(x)]) \ge 1$. For a finite set $\Sigma \subseteq M_F^0$ we define the normalized prime weight
+\[
+w_F(\Sigma) \;:=\; \frac{1}{[F:\mathbb{Q}]} \sum_{v \in \Sigma} \log \#\kappa(v),
+\]
+and for $x \in X_n^\circ(F)$ (and finite subsets $\mathcal{S} \subseteq X_n^\circ(F)$) we set
+\[
+\operatorname{supp}_F(x) \;:=\; \bigl\{v \in M_F^0 : \exists\, j \in \{1, \dots, n\},\ \operatorname{ord}_v(x_j) \neq 0\bigr\},
+\qquad
+\operatorname{supp}_F(\mathcal{S}) \;:=\; \bigcup_{x \in \mathcal{S}} \operatorname{supp}_F(x).
+\]
+
+\subsection{The effective truncated Vojta inequality}\label{sec:premise}
+
+All main results in this paper build on Theorem~A of the unrefereed December 11, 2026 preprint~\cite[\S 1.1, p.~2]{OAI26} (posted on GitHub), which asserts an effective form of Vojta's truncated height conjecture~\cite[Conjecture~2.3]{Voj98} for algebraic points of bounded degree (implying in particular an effective $abc$ inequality). We quote its statement verbatim below and then specify the projective form used throughout this paper.
+
+Let $K$ be a number field and $S$ a finite set of its places containing the archimedean ones. For a proper integral $K$-variety $X$ with closed subset $D \subsetneq X$, fix a proper model $\mathcal{X}$ over $\mathcal{O}_{K, S_0}$ for some finite $S_0 \supseteq S$ and a closed subscheme $\mathcal{D} \subset \mathcal{X}$ of generic support $D$. For $x \in (X \setminus D)(\overline{K})$ with residue field $F = K(x)$, define the normalized logarithmic root discriminant and truncated contact count by
+\[
+d(F) \;:=\; \frac{\log |\operatorname{Disc}(F)|}{[F:\mathbb{Q}]},
+\qquad
+N_S^{(1)}(D, x) \;:=\; \frac{1}{[F:\mathbb{Q}]} \sum_{\substack{w \in M_F^0,\, w \nmid S_0 \\ x \bmod w \in \mathcal{D}}} \log \#\kappa(w),
+\]
+where each finite place $w \nmid S_0$ at which the $\mathcal{O}_{F,w}$-section induced by $x$ reduces into $\mathcal{D}$ is counted at most once, even at crossings of components of $D$. On a projective variety $X$, a line bundle $L$ is specified via a \emph{finite height presentation} $L \cong \mathcal{M}_1 \otimes \mathcal{M}_2^{-1}$, where $\mathcal{M}_1, \mathcal{M}_2$ are globally generated line bundles equipped with chosen finite generating sets of global sections defining morphisms $\varphi_j : X \to \mathbb{P}^{m_j}$ ($j = 1, 2$), with presented height $h_L(x) := h(\varphi_1(x)) - h(\varphi_2(x))$; the contact test may likewise be given by homogeneous equations for the support of $D$ in a fixed projective embedding (reducing locally primitive coordinates at each $w \nmid S_0$).
+
+\begin{theorem}[Effective truncated Vojta inequality; {\cite[\S 1.1, Theorem~A, p.~2, eq.~(1.1)]{OAI26}}]\label{thm:vojta}
+Let $X$ be smooth, proper and integral over a number field $K$. Let $D$ be a reduced divisor with geometric normal crossings, possibly empty, and $A$ a big line bundle. Given these data, $S$ and the model as above, the height presentations above, an integer $r \ge 1$ and a rational $\varepsilon > 0$, one can compute a proper closed $K$-subset $Z \subset X$ containing $D$ and a positive integer $C$ such that
+\begin{equation}\label{eq:VA}
+h_{K_X + D}(x) \;\le\; d(F) + N_S^{(1)}(D, x) + \varepsilon\, h_A(x) + C
+\end{equation}
+for every $x \in (X \setminus Z)(\overline{K})$ with $F = K(x)$ and $[F : K] \le r$. If $\dim X > 0$, one may prescribe any integer in place of $C$, allowing $Z$ to change.
+\end{theorem}
+
+In all applications below we specialize Theorem~\ref{thm:vojta} to smooth projective integral varieties $W$ over $K_0 = \mathbb{Q}$ with $S = S_0$ (denoting the degree bound by $d_0$ and the rational tolerance by $\eta = 1/(2M)$ to avoid clashes with our multiplicative rank $r$ and target exponent $\varepsilon$), using explicit finite height presentations and projective contact equations as in~\cite[\S 1.1, p.~2]{OAI26}.
+
+\begin{remark}[Key features of Theorem~\ref{thm:vojta} used below]\label{rem:VA-features}
+Our argument relies specifically on four features of~\eqref{eq:VA} pinpointed in~\cite[\S 1.1, p.~2]{OAI26}:
+(i)~the coefficients of $d(F)$ and $N_S^{(1)}(D, x)$ in~\eqref{eq:VA} are both $1$, independent of $\dim X$ (which grows linearly with the fiber power $N$; matching~\cite[\S 1(i) and Conjecture~2.3]{Voj98} after dividing by $[K:\mathbb{Q}]$);
+(ii)~the counting function $N_S^{(1)}$ is truncated at multiplicity $1$, counting each contact place at most once even at crossings of components of $D$~\cite[\S 1.1, p.~2]{OAI26};
+(iii)~$X$ need not be geometrically integral over $K$ (``We allow dimension zero and do not require geometric integrality,'' \cite[\S 1.1, p.~2, paragraph after Theorem~A]{OAI26}, needed when a normalized base carries an algebraic constant field strictly larger than $\mathbb{Q}$); and
+(iv)~the proper closed locus $Z \supseteq D$ and integer $C$ are effectively computable from the specified finite height presentations, projective contact equations, and excluded set $S_0$~\cite[\S 1.1, p.~2]{OAI26}.
+\end{remark}
+
+\subsection{Exact Segre height-presentation cancellation}\label{sec:segre}
+
+Because Theorem~\ref{thm:vojta} computes the additive constant $C$ relative to the \emph{specified} height presentations of $K_W + D$ and $A$, we avoid unknown $O(1)$ height-comparison constants by presenting $A$ directly via Segre products of the presentation of $L = K_W + D$ twisted by the projection heights.
+
+\begin{lemma}[Exact Segre height-presentation cancellation]\label{lem:segre}
+Let $W/\mathbb{Q}$ be a smooth projective integral variety, let $L, H_N, T$ be line bundles on $W$, and let $M \ge 1$ be an integer. Suppose:
+\begin{enumerate}
+\item $L \cong \mathcal{M}_1 \otimes \mathcal{M}_2^{-1}$ is presented by finite generating sets of global sections of globally generated line bundles $\mathcal{M}_1, \mathcal{M}_2$, defining morphisms $\varphi_1 : W \to \mathbb{P}^{a_1}$ and $\varphi_2 : W \to \mathbb{P}^{a_2}$;
+\item $H_N$ and $T$ are globally generated and presented by morphisms $\psi_H : W \to \mathbb{P}^{b_H}$ and $\psi_T : W \to \mathbb{P}^{b_T}$, where $\psi_H$ is the Segre composition of $N$ morphisms $\pi_i : W \to \mathbb{P}^n$ ($1 \le i \le N$);
+\item the line bundle $A := L^{\otimes 2M} \otimes H_N^{-1} \otimes T$ is big on $W$.
+\end{enumerate}
+Present $A \cong (\mathcal{M}_1^{\otimes 2M} \otimes T) \otimes (\mathcal{M}_2^{\otimes 2M} \otimes H_N)^{-1}$ using the Segre products of the chosen generating sets ($2M$ copies of $\varphi_1$ with $\psi_T$, and $2M$ copies of $\varphi_2$ with $\psi_H$). Then for every point $z \in W(\overline{\mathbb{Q}})$,
+\begin{equation}\label{eq:segre-cancel}
+h_L(z) - \frac{1}{2M}\, h_A(z) \;=\; \frac{h_{H_N}(z) - h_T(z)}{2M} \;=\; \frac{\sum_{i=1}^N h(\pi_i(z)) - h(\psi_T(z))}{2M}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any morphisms $f_1 : W \to \mathbb{P}^{m_1}$ and $f_2 : W \to \mathbb{P}^{m_2}$ over $\mathbb{Q}$, let $\mathrm{Seg}(f_1, f_2) : W \to \mathbb{P}^{(m_1+1)(m_2+1)-1}$ be their Segre product. For any $z \in W(F)$ and every place $v \in M_F$,
+\[
+\max_{\substack{0 \le \alpha \le m_1 \\ 0 \le \beta \le m_2}} |f_{1,\alpha}(z) f_{2,\beta}(z)|_v
+\;=\; \Bigl(\max_{0 \le \alpha \le m_1} |f_{1,\alpha}(z)|_v\Bigr)\Bigl(\max_{0 \le \beta \le m_2} |f_{2,\beta}(z)|_v\Bigr).
+\]
+Taking logarithms, weighting by $n_v / [F:\mathbb{Q}]$, and summing over $v \in M_F$ yields the exact identity $h(\mathrm{Seg}(f_1, f_2)(z)) = h(f_1(z)) + h(f_2(z))$ with zero error term (cf.~\cite[Proposition~2.4.4]{BG06}, \cite[Theorem~B.2.5]{HS00}). Iterating gives $h_{H_N}(z) = \sum_{i=1}^N h(\pi_i(z))$ and
+\[
+h_A(z) \;=\; \bigl(2M\, h(\varphi_1(z)) + h(\psi_T(z))\bigr) - \bigl(2M\, h(\varphi_2(z)) + h_{H_N}(z)\bigr) \;=\; 2M\, h_L(z) + h_T(z) - h_{H_N}(z).
+\]
+Rearranging and dividing by $2M$ gives~\eqref{eq:segre-cancel}.
+\end{proof}
+
+\subsection{Elementary Hadamard discriminant bound}\label{sec:hadamard}
+
+To bound the logarithmic root discriminant $d(F)$ uniformly across varying number fields $F \subseteq K$ of degree at most $d$ in terms of the height of a single projective point generating $F$, we record an elementary Hadamard estimate.
+
+\begin{lemma}[Elementary Hadamard discriminant bound]\label{lem:hadamard}
+Let $x = (x_1, \dots, x_n) \in (\overline{\mathbb{Q}}^\times)^n$, put $F := \mathbb{Q}(x_1, \dots, x_n)$ and $m := [F:\mathbb{Q}]$, and set $u := (-1, x_1, \dots, x_n) \in \mathbb{P}^n(F)$. Then
+\begin{equation}\label{eq:hadamard}
+d(F) \;=\; \frac{\log |\operatorname{Disc}(F)|}{m} \;\le\; \log m + 2(m - 1)\, h([u]).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $m = 1$, both sides equal $0$, so assume $m \ge 2$. For each integer $k \ge 0$, let $V_k \subseteq F$ be the $\mathbb{Q}$-linear span of all monomials $x_1^{e_1}\cdots x_n^{e_n}$ of total degree $e_1 + \cdots + e_n \le k$. If $V_{k+1} = V_k$, then $V_k$ is closed under multiplication by each $x_j$ and is therefore a $\mathbb{Q}$-subalgebra containing $\mathbb{Q}(x_1, \dots, x_n) = F$. Since $\dim_{\mathbb{Q}} V_0 = 1$ and $\dim_{\mathbb{Q}} F = m$, the chain strictly increases at most $m - 1$ times, so $V_{m-1} = F$.
+
+Choose a $\mathbb{Q}$-basis $\mu_1, \dots, \mu_m$ of $F$ consisting of monomials of degree at most $m - 1$, and set $\Lambda := \bigoplus_{i=1}^m \mathbb{Z}\mu_i \subset F$. Split $h([u]) = h_\infty([u]) + h_{\mathrm{fin}}([u])$, where
+\[
+h_\infty([u]) = \frac{1}{m} \sum_{\sigma : F \hookrightarrow \mathbb{C}} \log M_\sigma,
+\qquad
+h_{\mathrm{fin}}([u]) = \frac{1}{m} \sum_{v \in M_F^0} \max\bigl(0, \max_{1 \le j \le n}(-\operatorname{ord}_v(x_j))\bigr) \log \#\kappa(v),
+\]
+with $M_\sigma := \max(1, |\sigma(x_1)|, \dots, |\sigma(x_n)|)$. Define the integral ideal
+\[
+\mathfrak{a} \;:=\; \prod_{v \in M_F^0} \mathfrak{p}_v^{\max(0,\, \max_j (-\operatorname{ord}_v(x_j)))} \;\subseteq\; \mathcal{O}_F,
+\]
+so $\log \mathrm{N}_{F/\mathbb{Q}}(\mathfrak{a}) = m\, h_{\mathrm{fin}}([u])$ and $x_j \in \mathfrak{a}^{-1}$ for every $j$. Then $\Lambda \subseteq \mathfrak{a}^{-(m-1)}$ is a full-rank sublattice, whence
+\begin{equation}\label{eq:disc-lower}
+|\det(\sigma_j(\mu_i))_{1 \le i,j \le m}|^2 \;=\; |\operatorname{Disc}(\Lambda)| \;\ge\; |\operatorname{Disc}(\mathfrak{a}^{-(m-1)})| \;=\; \mathrm{N}_{F/\mathbb{Q}}(\mathfrak{a})^{-2(m-1)} |\operatorname{Disc}(F)|.
+\end{equation}
+On the other hand, $|\sigma_j(\mu_i)| \le M_{\sigma_j}^{m-1}$ for all $i, j$, so Hadamard's inequality applied to the columns of $(\sigma_j(\mu_i))_{1 \le i,j \le m}$ yields
+\begin{equation}\label{eq:disc-upper}
+|\det(\sigma_j(\mu_i))|^2 \;\le\; \prod_{j=1}^m \Bigl(\sum_{i=1}^m |\sigma_j(\mu_i)|^2\Bigr) \;\le\; \prod_{j=1}^m \bigl(m M_{\sigma_j}^{2(m-1)}\bigr) \;=\; m^m \exp\bigl(2(m-1) m\, h_\infty([u])\bigr).
+\end{equation}
+Combining~\eqref{eq:disc-lower} and~\eqref{eq:disc-upper}, multiplying by $\mathrm{N}_{F/\mathbb{Q}}(\mathfrak{a})^{2(m-1)} = \exp(2(m-1) m\, h_{\mathrm{fin}}([u]))$, and taking $\frac{1}{m}\log$ proves~\eqref{eq:hadamard}.
+\end{proof}
+
+\subsection{Deterministic rank-based contact compression}\label{sec:compression}
+
+We now prove a self-contained deterministic compression lemma shrinking the \emph{entire union} of prime contact supports of a surviving population to a fixed multiple of its minimum height, at a multiplicative cost exponential only in $\delta R$.
+
+\begin{lemma}[Deterministic rank-based contact compression]\label{lem:compression}
+Let $\mathcal{P}$ be a finite nonempty set, let $\Omega$ be a finite index set with positive weights $w : \Omega \to \mathbb{R}_{>0}$, and let $H : \mathcal{P} \to [1, \infty)$ be any function. Suppose each $P \in \mathcal{P}$ is assigned a block vector $\mathbf{v}(P) = (v_\omega(P))_{\omega \in \Omega} \in \bigoplus_{\omega \in \Omega} \mathbb{Q}^{b_\omega}$ ($b_\omega \ge 1$) such that:
+\begin{enumerate}
+\item $\dim_{\mathbb{Q}} \operatorname{span}_{\mathbb{Q}}\{\mathbf{v}(P) : P \in \mathcal{P}\} \le R$ for an integer $R \ge 0$;
+\item setting $\operatorname{supp}(P) := \{\omega \in \Omega : v_\omega(P) \neq 0\}$, there exists $C_{\mathrm{supp}} > 0$ such that $\sum_{\omega \in \operatorname{supp}(P)} w(\omega) \le C_{\mathrm{supp}}\, H(P)$ for every $P \in \mathcal{P}$.
+\end{enumerate}
+Then for every real $\delta \in (0, 1/2)$, there exists a nonempty subset $\mathcal{P}' \subseteq \mathcal{P}$ such that
+\begin{equation}\label{eq:comp-size}
+|\mathcal{P}'| \;\ge\; \frac{\delta}{2}(1 - \delta)^R |\mathcal{P}|
+\end{equation}
+and for every nonempty subset $\mathcal{S} \subseteq \mathcal{P}'$, its support union $\mathcal{U}(\mathcal{S}) := \bigcup_{P \in \mathcal{S}} \operatorname{supp}(P)$ satisfies
+\begin{equation}\label{eq:comp-weight}
+\sum_{\omega \in \mathcal{U}(\mathcal{S})} w(\omega) \;\le\; \frac{2 C_{\mathrm{supp}}}{\delta}\, \min_{P \in \mathcal{S}} H(P).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (Rare-block pruning).} Set $\mathcal{P}_0 := \mathcal{P}$. Recursively, if there exists $\omega \in \Omega$ with $0 < \#\{P \in \mathcal{P}_j : \omega \in \operatorname{supp}(P)\} < \delta |\mathcal{P}_j|$, set $\mathcal{P}_{j+1} := \{P \in \mathcal{P}_j : \omega \notin \operatorname{supp}(P)\}$. Since $\delta < 1/2$, we have $|\mathcal{P}_{j+1}| > (1-\delta)|\mathcal{P}_j| > 0$. Any deleted element $P_* \in \mathcal{P}_j \setminus \mathcal{P}_{j+1}$ satisfies $v_\omega(P_*) \neq 0$ while $v_\omega(P) = 0$ on $\mathcal{P}_{j+1}$, so $\mathbf{v}(P_*) \notin \operatorname{span}_{\mathbb{Q}}\{\mathbf{v}(P) : P \in \mathcal{P}_{j+1}\}$ and the $\mathbb{Q}$-span dimension drops by at least $1$. Thus pruning stops after $J \le R$ steps at a nonempty subset $\mathcal{Q} := \mathcal{P}_J$ satisfying $|\mathcal{Q}| \ge (1-\delta)^R |\mathcal{P}|$ and
+\begin{equation}\label{eq:dense-freq}
+\#\{P \in \mathcal{Q} : \omega \in \operatorname{supp}(P)\} \;\ge\; \delta |\mathcal{Q}| \qquad \text{for every } \omega \in \mathcal{U}(\mathcal{Q}).
+\end{equation}
+
+\emph{Step 2 (Exact index height cut).} Write $m_{\mathcal{Q}} := |\mathcal{Q}| \ge 1$, order $\mathcal{Q} = \{P_1, \dots, P_{m_{\mathcal{Q}}}\}$ so that $H(P_1) \le \cdots \le H(P_{m_{\mathcal{Q}}})$, and put
+\[
+k \;:=\; m_{\mathcal{Q}} - \lfloor \tfrac{\delta}{2} m_{\mathcal{Q}} \rfloor,
+\qquad
+\mathcal{Q}_{\le k} \;:=\; \{P_1, \dots, P_k\},
+\qquad
+\mathcal{P}' \;:=\; \{P_k, P_{k+1}, \dots, P_{m_{\mathcal{Q}}}\}.
+\]
+Because $0 < \delta < 1/2$, we have $1 \le k \le m_{\mathcal{Q}}$ and $|\mathcal{P}'| = \lfloor \frac{\delta}{2} m_{\mathcal{Q}} \rfloor + 1 > \frac{\delta}{2} m_{\mathcal{Q}} \ge \frac{\delta}{2}(1-\delta)^R |\mathcal{P}|$, proving~\eqref{eq:comp-size}. Meanwhile $|\mathcal{Q} \setminus \mathcal{Q}_{\le k}| \le \frac{\delta}{2} m_{\mathcal{Q}}$, so by~\eqref{eq:dense-freq} every $\omega \in \mathcal{U}(\mathcal{P}') \subseteq \mathcal{U}(\mathcal{Q})$ satisfies $\#\{P \in \mathcal{Q}_{\le k} : \omega \in \operatorname{supp}(P)\} \ge \frac{\delta}{2} m_{\mathcal{Q}}$. Double-counting over $\mathcal{Q}_{\le k}$ yields
+\[
+\frac{\delta}{2} m_{\mathcal{Q}} \sum_{\omega \in \mathcal{U}(\mathcal{P}')} w(\omega)
+\;\le\; \sum_{P \in \mathcal{Q}_{\le k}} \sum_{\omega \in \operatorname{supp}(P)} w(\omega)
+\;\le\; \sum_{P \in \mathcal{Q}_{\le k}} C_{\mathrm{supp}}\, H(P)
+\;\le\; m_{\mathcal{Q}}\, C_{\mathrm{supp}}\, H(P_k).
+\]
+Dividing by $\frac{\delta}{2} m_{\mathcal{Q}}$ and noting $H(P_k) = \min_{P \in \mathcal{P}'} H(P)$ establishes~\eqref{eq:comp-weight} for $\mathcal{S} = \mathcal{P}'$, and monotonicity of $\mathcal{U}(\mathcal{S}) \subseteq \mathcal{U}(\mathcal{P}')$ and $\min_{P \in \mathcal{P}'} H(P) \le \min_{P \in \mathcal{S}} H(P)$ extends~\eqref{eq:comp-weight} automatically to every nonempty $\mathcal{S} \subseteq \mathcal{P}'$.
+\end{proof}
+
+\subsection{Global solution-set preparation}\label{sec:global-prep}
+
+Combining subfield pigeonholing, Lemma~\ref{lem:hadamard}, and Lemma~\ref{lem:compression} prepares any finite set of non-degenerate unit-equation solutions once at the outset of the induction.
+
+\begin{proposition}[Global preparation]\label{prop:global-prep}
+Let $n \ge 2$, $d \ge 1$, and $\delta \in (0, 1/2) \cap \mathbb{Q}$. Let $K$ be a number field with $[K:\mathbb{Q}] \le d$, let $\Gamma \subset (K^\times)^n$ be a multiplicative subgroup of rank $r = \dim_{\mathbb{Q}}(\Gamma \otimes_{\mathbb{Z}} \mathbb{Q})$, let $a \in (K^\times)^n$, and let $\mathcal{T}_0 \subseteq (a \cdot \Gamma) \cap X_n^\circ(K)$ be a finite nonempty set of non-degenerate solutions to $x_1 + \cdots + x_n = 1$. Then there exist a subfield $F \subseteq K$ and a nonempty subset $\mathcal{P}' \subseteq \mathcal{T}_0$ such that:
+\begin{enumerate}
+\item every $x \in \mathcal{P}'$ has exact coordinate field $\mathbb{Q}(x_1, \dots, x_n) = F$;
+\item $|\mathcal{P}'| \ge \dfrac{\delta}{2 d^d} (1 - \delta)^{r + 1} |\mathcal{T}_0|$;
+\item for every nonempty subset $\mathcal{S} \subseteq \mathcal{P}'$,
+\begin{equation}\label{eq:global-comp}
+d(F) + w_F\bigl(\operatorname{supp}_F(\mathcal{S})\bigr) \;\le\; C_0(n, d, \delta)\, \min_{x \in \mathcal{S}} H(x),
+\qquad
+C_0(n, d, \delta) \;:=\; 3d + \frac{4n}{\delta} \;\in\; \mathbb{Q}_{>0}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every subfield $F \subseteq K$ is uniquely determined by the equivalence relation it induces on the $[K:\mathbb{Q}] \le d$ complex embeddings $\sigma : K \hookrightarrow \mathbb{C}$ (in the Galois closure $\widetilde{K}/\mathbb{Q}$ with $G = \operatorname{Gal}(\widetilde{K}/\mathbb{Q})$ and $H = \operatorname{Gal}(\widetilde{K}/K)$, the equivalence class of $1 \cdot H$ in $G/H$ recovers $\operatorname{Gal}(\widetilde{K}/F)/H$, hence $F$). Thus $K$ has at most $d^d$ subfields. Grouping $x \in \mathcal{T}_0$ by $\mathbb{Q}(x_1, \dots, x_n)$ and taking a largest fiber produces a subfield $F \subseteq K$ ($m := [F:\mathbb{Q}] \le d$) and $\mathcal{P} \subseteq \mathcal{T}_0$ with $|\mathcal{P}| \ge d^{-d} |\mathcal{T}_0|$ on which $\mathbb{Q}(x_1, \dots, x_n) = F$.
+
+Let $\Omega := \operatorname{supp}_F(\mathcal{P}) \subset M_F^0$ with weights $w_{\log}(v) := (\log \#\kappa(v)) / [F:\mathbb{Q}]$, and assign to each $x \in \mathcal{P}$ the block valuation vector $\mathbf{v}(x) := ((\operatorname{ord}_v(x_1), \dots, \operatorname{ord}_v(x_n)))_{v \in \Omega} \in \bigoplus_{v \in \Omega} \mathbb{Q}^n$. Choosing one place $\widetilde{v}$ of $K$ above each $v \in \Omega$ with ramification index $e(\widetilde{v}/v) \ge 1$, the group homomorphism $\Phi : (K^\times)^n \to \bigoplus_{v \in \Omega} \mathbb{Q}^n$ defined by $\Phi(y) := ((e(\widetilde{v}/v)^{-1}\operatorname{ord}_{\widetilde{v}}(y_j))_{1 \le j \le n})_{v \in \Omega}$ agrees with $\mathbf{v}$ on $(F^\times)^n$ and kills all roots of unity. Hence $\Phi(\Gamma)$ spans a $\mathbb{Q}$-subspace of dimension at most $r$, so $\Phi(a \cdot \Gamma) = \Phi(a) + \Phi(\Gamma)$ lies in a $\mathbb{Q}$-subspace of dimension at most $R := r + 1$.
+
+For each $x \in \mathcal{P}$ and $1 \le j \le n$, writing $h_{\mathrm{fin}}(\xi) := h_{\mathrm{fin}}([1 : \xi])$ for $\xi \in F^\times$ and splitting positive and negative valuations gives
+\[
+\frac{1}{[F:\mathbb{Q}]} \sum_{v \in M_F^0} |\operatorname{ord}_v(x_j)| \log \#\kappa(v) \;=\; h_{\mathrm{fin}}(x_j^{-1}) + h_{\mathrm{fin}}(x_j) \;\le\; 2h(x_j) \;\le\; 2h([u(x)]).
+\]
+Since every $v \in \operatorname{supp}_F(x)$ has $|\operatorname{ord}_v(x_j)| \ge 1$ for some $j$, summing over $j = 1, \dots, n$ gives $w_F(\operatorname{supp}_F(x)) \le 2n\, H(x)$. Applying Lemma~\ref{lem:compression} with $R = r + 1$ and $C_{\mathrm{supp}} = 2n$ gives $\mathcal{P}' \subseteq \mathcal{P}$ satisfying~(2) and $w_F(\operatorname{supp}_F(\mathcal{S})) \le (4n/\delta)\min_{x \in \mathcal{S}} H(x)$ for every nonempty $\mathcal{S} \subseteq \mathcal{P}'$. By Lemma~\ref{lem:hadamard} and $\log m \le m \le d$, we also have $d(F) \le 3d\, H(x)$ for every $x \in \mathcal{S}$. Adding the two bounds yields~\eqref{eq:global-comp}.
+\end{proof}
+
+\begin{remark}[Choice of the compression parameter $\delta$]\label{rem:delta}
+Because $\log(1 - \delta) \ge -2\delta$ for all $\delta \in (0, 1/2)$, taking any rational $\delta \in (0, \min(1/4, \varepsilon/4)]$ ensures $(1 - \delta)^{-(r+1)} \le \exp(\frac{\varepsilon}{2}(r+1))$. Thus Proposition~\ref{prop:global-prep} uses at most half of the exponential budget $\exp(\varepsilon r)$, and since~\eqref{eq:global-comp} is inherited by every nonempty subset $\mathcal{S} \subseteq \mathcal{P}'$, compression is performed once at the outset and never repeated.
+\end{remark}
+
+
+\section{Relative Wronskians on fiber powers}\label{sec:wronskian}
+
+The counting argument requires a positivity lower bound for the logarithmic canonical bundle on an $N$-fold fiber power whose coefficient does not deteriorate as $N$ grows. We achieve this elementarily via normalized relative Wronskian cofactors and simultaneous boundary-DVR logarithmic-lattice pole cancellation.
+
+Let $B$ be an integral variety over $\mathbb{Q}$ with function field $k$ of transcendence degree $b$, and let $Y$ be geometrically integral over $k$ of dimension $p > 0$ with function field $P$. Suppose
+\begin{equation}\label{eq:wronskian-hyp}
+u_0 = -1, \qquad \sum_{j=0}^n u_j = 0, \qquad u_j \in P^\times, \qquad P = k(u_1, \dots, u_n), \qquad \dim_k \langle u_0, \dots, u_n \rangle = n,
+\end{equation}
+so that $\sum_{j=0}^n u_j = 0$ spans the $k$-linear relations among $u_0, \dots, u_n$. Fix a transcendence basis $t_1, \dots, t_b$ of $k/\mathbb{Q}$ (an empty wedge equals $1$). For $N \ge 1$, write $F_N := k(Y^N)$ for the function field of the $N$-fold fiber product over $k$, let $P_i \subseteq F_N$ be the $i$-th block copy of $P$, and denote the corresponding coordinate copies by $u_{ij}$.
+
+\begin{theorem}[Uniform logarithmic pluricanonical sections]\label{thm:wronskian}
+Let $W$ be a smooth integral projective $\mathbb{Q}$-model of $F_N$ on which the maps $\varphi_i = [u_{i0} : \cdots : u_{in}] : W \to \mathbb{P}^n$ ($1 \le i \le N$) are morphisms. Let $D \subset W$ be a reduced geometric normal crossings divisor such that every $u_{ij}$ and every $t_\ell$ is a unit on $W \setminus D$. Put
+\[
+L \;:=\; K_W + D, \qquad H_N \;:=\; \sum_{i=1}^N \varphi_i^* \mathcal{O}_{\mathbb{P}^n}(1), \qquad M \;:=\; 2n^2.
+\]
+Then $M L - H_N$ admits a nonzero global section over $\mathbb{Q}$. In particular, for any morphism from $W$ to a projective model of $B$ inducing $k \hookrightarrow F_N$ with hyperplane pullback $T$, the line bundle
+\[
+2M L - H_N + T \;=\; 2(M L - H_N) + (H_N + T)
+\]
+is big on $W$.
+\end{theorem}
+
+\subsection{The model and its boundary}\label{sec:model}
+
+For our arithmetic applications we construct a smooth projective model $W$ whose base boundary is fixed \emph{before} $N$ and whose only additional boundary contacts lie in the coordinate hyperplanes $\Delta_{\mathrm{tor}}$.
+
+Take a projective closure $\overline{B}$ with function field $k$ and a dense smooth open on which all $t_\ell$ are units. Resolve the closure in $\overline{B} \times \mathbb{P}^n$ of the image of the generic fiber using~\cite[Theorem~1.0.2]{Wlo05} (birational over the generic fiber since $P = k(u_1, \dots, u_n)$), and on that smooth projective model resolve the reduced inverse image of the coordinate hyperplanes to a simple normal crossings divisor using~\cite[Theorem~1.8 and Remark~1.9(2)]{BVP15}, which preserves the existing simple normal crossings locus.
+
+Shrink the base open to a smooth hypersurface-section complement $B^\circ = \overline{B} \setminus \partial B$ (independent of $N$) over which the resolved one-block model $\mathcal{Y} \to B^\circ$ and every irreducible component of every closed intersection of its boundary components are smooth (dominant strata are smooth on the generic fiber in characteristic zero, and the images of nonsmooth loci and nondominant strata are proper closed subsets by properness).
+
+Then the $N$-fold fiber product $\mathcal{Y}^{\times_{B^\circ} N}$ is smooth and integral (its geometric generic fiber is integral, and smoothness gives openness, excluding vertical components), and its coordinate boundary is simple normal crossings (intersections across distinct factors are products over $B^\circ$ of smooth relative intersections of the expected codimensions, with independent relative differentials). Take the reduced closure of $\mathcal{Y}^{\times_{B^\circ} N}$ in the $N$-fold product of the projective one-block models over $\overline{B}$, desingularize isomorphically over the smooth open $\mathcal{Y}^{\times_{B^\circ} N}$, and, writing $[X_{i0} : \cdots : X_{in}]$ for the homogeneous coordinates on the $i$-th $\mathbb{P}^n$-factor, resolve the reduced inverse image of
+\[
+\bigl(\overline{B} \setminus B^\circ \text{ in the base}\bigr) \;\cup\; \bigcup_{i=1}^N \bigcup_{j=0}^n \{X_{ij} = 0\}
+\]
+(a divisor because both boundaries are hypersurface sections missed by the generic point) via~\cite{BVP15}. The resulting smooth projective model $W$ is unaltered over $B^\circ$, $D$ is precisely the reduced inverse image of this union (so interior exceptional divisors are not charged merely for being exceptional), and all $u_{ij} = -X_{ij}/X_{i0}$ and $t_\ell$ are units on $W \setminus D$. All choices admit terminating finite searches over $\mathbb{Q}$ (enumerating projective models, maps, and rational inverses, checking smoothness, open isomorphisms, and transversal boundary intersections via elimination and the Jacobian criterion; the cited existence theorems guarantee termination).
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:wronskian}}{3.1}}\label{sec:wronskian-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wronskian}]
+We establish the existence of a nonzero global section of $M L - H_N$ in three steps; the final bigness assertion follows immediately since $H_N + T$ is the pullback of $\mathcal{O}(1)$ under the Segre product of the base and point maps, which is generically finite onto its image because its coordinates generate $F_N$, and the sum of a big bundle and an effective divisor $2(M L - H_N)$ is big.
+
+\emph{Step 1 (Cofactors).} By $P = k(u_1, \dots, u_n)$, choose $p$ of the forms $d\log u_j$ whose images form a basis of $\Omega^1_{P/k}$, and let $\theta$ be their wedge (lifted to absolute differentials over $\mathbb{Q}$). Let $\partial_1, \dots, \partial_p$ be the $k$-derivations of $P$ dual to this relative basis; for a word $w$ in $\{\partial_1, \dots, \partial_p\}$, write $\partial_w$ for their composition (with the identity for the empty word).
+
+We claim that the rows $(\partial_w u_j)_{0 \le j \le n}$ of word length at most $n - 1$ span an $n$-dimensional $P$-subspace of $P^{n+1}$. Every row sums to zero, the order-$0$ span has dimension $1$, and by the product rule equality of the spans at two successive orders makes the earlier span stable under all $\partial_a$. Putting a stable span in reduced row echelon form, each $\partial_a$ applied to a basis vector lies in the span and vanishes in all pivot columns, hence vanishes identically. Because $\{\partial_a\}$ is a basis of $\operatorname{Der}_k(P)$ in characteristic zero and $k$ is algebraically closed in $P$ (by geometric integrality of $Y/k$), the common field of constants is $k$. A stable span of dimension less than $n$ would therefore furnish a $k$-linear relation on $(u_0, \dots, u_n)$ independent of $\sum_{j=0}^n u_j = 0$, contradicting~\eqref{eq:wronskian-hyp}.
+
+Pick $n$ independent rows with words $w_1, \dots, w_n$ of length $\le n - 1$, and form the $n \times (n+1)$ matrix and its signed maximal minors
+\[
+Q_{aj} \;:=\; \frac{\partial_{w_a} u_j}{u_j}, \qquad c_j \;:=\; (-1)^j \det Q_{\widehat{j}} \qquad (0 \le j \le n),
+\]
+where $\widehat{j}$ omits column $j$. Since $Q$ has rank $n$ and kills the column $(u_0, \dots, u_n)^{\mathsf{T}}$, its cofactor vector satisfies $(c_0, \dots, c_n) = \lambda (u_0, \dots, u_n)$ for some $\lambda \in P^\times$. Letting $c_{ij}, \theta_i$ be the copies in block $i$, define the nonzero rational top form and rational pluriforms
+\[
+\beta \;:=\; \bigwedge_{\ell=1}^b d\log t_\ell,
+\qquad
+\omega \;:=\; \beta \wedge \theta_1 \wedge \cdots \wedge \theta_N,
+\qquad
+\sigma_{\mathbf{j}} \;:=\; \omega^{\otimes M} \prod_{i=1}^N c_{i, j_i}
+\]
+for each multi-index $\mathbf{j} = (j_1, \dots, j_N) \in \{0, \dots, n\}^N$. We prove that every $\sigma_{\mathbf{j}}$ is regular as a global section of $M L$.
+
+\emph{Step 2 (Differential lattices at a prime divisor).} Fix a prime divisor $E \subset W$ with divisorial valuation $v := \operatorname{ord}_E$. For any subfield $U \in \{k, P_1, \dots, P_N\}$ on which $v|_U$ is nontrivial, the residue transcendence degree of $U$ over $\mathbb{Q}$ is at most $\operatorname{trdeg}_{\mathbb{Q}} U - 1$, and the residue transcendence degree of $F_N$ over the residue field of $U$ is at most $\operatorname{trdeg}_U F_N$; since $v$ is divisorial on $F_N$, both inequalities are equalities. Lifting a residue transcendence basis $z_1, \dots, z_s$ and a uniformizer $\pi$ of $v|_U$ shows that $U$ is finite over $\mathbb{Q}(z_1, \dots, z_s, \pi)$, so the valuation ring $R_U$ is a geometric discrete valuation ring (a localization of the normalization of $\mathbb{Q}[z_1, \dots, z_s, \pi]$ at a prime over $(\pi)$). Let $e_U \ge 1$ be the multiplier such that $v|_U = e_U \operatorname{ord}_{R_U}$.
+
+At $R_U$, consider the \emph{ordinary lattice} $\Omega^1_{R_U/\mathbb{Q}}$ (since $\pi$ is a uniformizer of $R_U$ in characteristic zero, $R_U$ is unramified---hence essentially \'etale---over $\mathbb{Q}(z_1, \dots, z_s)[\pi]_{(\pi)}$, so $\Omega^1_{R_U/\mathbb{Q}}$ is free with basis $d\pi, dz_1, \dots, dz_s$) and the \emph{log lattice} $\Omega^1_{R_U/\mathbb{Q}}(\log \pi)$ (replacing $d\pi$ by $d\log \pi$). The log lattice contains $d\log f$ for every $f \in U^\times$, and its dual derivations preserve $R_U$ and every fractional ideal $\pi^m R_U$. If $v|_U$ is trivial, set $R_U := U$, $e_U := 1$, and use $\Omega^1_{U/\mathbb{Q}}$ in either mode.
+
+We choose \emph{log lattices} across $F_N$, $k$, and all $P_i$ if either $E \subset D$ or $v|_k$ is nontrivial, and \emph{ordinary lattices} otherwise. In every case the block lattices map into the chosen lattice on $F_N$ after scalar extension, and in each block $P_i$ the base lattice extends to a direct summand of the block lattice:
+\begin{itemize}
+\item When $v|_k$ is trivial, $k$ embeds in the residue field of $R_{P_i}$ (or into $P_i$ if $v|_{P_i}$ is trivial), so a transcendence basis of $k/\mathbb{Q}$ stays algebraically independent there and its differentials extend to a basis in characteristic zero.
+\item When $v|_k$ is nontrivial, every $v|_{P_i}$ is nontrivial and we use log lattices: base residue parameters extend to block residue parameters, and a base uniformizer $\pi_k$ equals a unit times $\pi_{P_i}^e$ ($e \ge 1$), so $d\log \pi_k \equiv e\, d\log \pi_{P_i}$ modulo holomorphic differentials has nonzero normal coefficient $e \in \mathbb{Q}^\times$, giving the claimed splitting over $R_{P_i}$.
+\end{itemize}
+
+\emph{Step 3 (Bounding the poles in all factors).} Fix one basis of the chosen base lattice and extend it in each block $i$ by additional basis elements $\xi_{i1}, \dots, \xi_{ip}$ of the chosen $P_i$-lattice. Modulo base forms, let $J_i$ be the determinant of the $p \times p$ coefficient matrix of the forms in $\theta_i$ in the frame $(\xi_{i1}, \dots, \xi_{ip})$. Each $d\log u_{ij}$ is integral in the chosen lattice (in the ordinary case $E \not\subset D$, so all $u_{ij}$ are units), whence $a_i := \operatorname{ord}_{R_{P_i}}(J_i) \ge 0$ (putting $a_i := 0$ when $v|_{P_i}$ is trivial).
+
+The derivations in $\operatorname{Der}_{\mathbb{Q}}(P_i)$ dual to the complement basis $(\xi_{i1}, \dots, \xi_{ip})$ and vanishing on the base lattice kill $k$. Inverting the coefficient matrix expresses each $\partial_a$ in block $i$ as a combination of these frame derivations with coefficients of $R_{P_i}$-order at least $-a_i$. For any entry $u = u_{ij}$ and normalized derivative $f = (\partial_w u)/u$, the identity
+\[
+\frac{\partial_a(\partial_w u)}{u} \;=\; \partial_a f + f\, \frac{\partial_a u}{u}
+\]
+shows that each differentiation step adds pole order at most $a_i$ in the log case (where frame derivations preserve every fractional ideal), $0$ in the ordinary case with $a_i = 0$, and at most $1 + a_i \le 2a_i$ in the ordinary case with $a_i > 0$ (where an ordinary frame derivation lowers order by at most $1$). Each term of a maximal minor $c_{ij}$ is a product of $n$ entries of differentiation order at most $n - 1$, yielding
+\[
+v(c_{ij}) \;\ge\;
+\begin{cases}
+-n(n-1)\, e_{P_i} a_i & \text{in the log case}, \\
+-2n(n-1)\, e_{P_i} a_i & \text{in the ordinary case}.
+\end{cases}
+\]
+
+Next, write $\beta = J_B \cdot \mathrm{vol}_k$ in the chosen base lattice, with $b_v := v(J_B) \ge 0$. In the top wedge $\omega = \beta \wedge \theta_1 \wedge \cdots \wedge \theta_N$, all base components of $\theta_i$ drop out, leaving $J_B \prod_{i=1}^N J_i$ times the wedge of the base frame and all $\xi_{ia}$, which is integral in the full $F_N$-lattice (no residue-independence across distinct blocks is needed). Hence the order of $\omega$ in the chosen determinant lattice is at least $b_v + \sum_{i=1}^N e_{P_i} a_i$.
+
+Only one regime differs from the target bundle $L = K_W + D$: when $E \not\subset D$ and $v|_k$ is nontrivial, we used log lattices for the direct-summand splitting, whereas $L$ requires an ordinary top form along $E$. In this regime (where $b \ge 1$ because $v|_k$ is nontrivial) every $t_\ell$ is a unit in $R_k$, so $\beta = \bigwedge_{\ell=1}^b d\log t_\ell \in \bigwedge^b \Omega^1_{R_k/\mathbb{Q}} = \pi_k \bigwedge^b \Omega^1_{R_k/\mathbb{Q}}(\log \pi_k)$ forces $b_v \ge e_k \ge 1$. Passing from $\det \Omega^1_{R_{F_N}/\mathbb{Q}}(\log \pi_W)$ back to $\det \Omega^1_{R_{F_N}/\mathbb{Q}} = \pi_W \det \Omega^1_{R_{F_N}/\mathbb{Q}}(\log \pi_W)$ costs $1$, giving
+\[
+\operatorname{ord}_{E, L}(\omega) \;\ge\; (b_v - 1) + \sum_{i=1}^N e_{P_i} a_i \;\ge\; (e_k - 1) + \sum_{i=1}^N e_{P_i} a_i \;\ge\; \sum_{i=1}^N e_{P_i} a_i.
+\]
+(Requiring $t_1, \dots, t_b$ to be units on $W \setminus D$ is precisely what cancels base negativity through $\beta = \bigwedge_{\ell=1}^b d\log t_\ell$ without invoking moduli positivity.) When $E \subset D$ we used log lattices matching $K_W + D$; when $E \not\subset D$ and $v|_k$ is trivial we used ordinary lattices matching $K_W + D$. In every case,
+\[
+\operatorname{ord}_{E, L}(\omega) \;\ge\; \sum_{i=1}^N e_{P_i} a_i,
+\qquad
+\operatorname{ord}_{E, M L}(\sigma_{\mathbf{j}}) \;\ge\; \bigl(M - 2n(n-1)\bigr) \sum_{i=1}^N e_{P_i} a_i \;\ge\; 0,
+\]
+since $M = 2n^2 \ge 2n(n-1)$. Because $W$ is smooth, these codimension-$1$ checks imply $\sigma_{\mathbf{j}} \in H^0(W, M L)$ for all $\mathbf{j}$. Generically, the tuple $(\sigma_{\mathbf{j}})$ is proportional to the pullbacks of the standard Segre coordinates of $H_N$; dividing by a nonvanishing Segre coordinate on each trivializing open patches to a nonzero global section of $M L - H_N$.
+\end{proof}
+
+
+\section{Arithmetic amplification and height-ordered anchor cuts}\label{sec:amp}
+
+Throughout this section fix $n \ge 2$, $d \ge 1$, a smooth quasi-projective integral base $B^\circ \subset \overline{B} \subset \mathbb{P}^{m_B}_{\mathbb{Q}}$ (with reduced complement $\partial B := \overline{B} \setminus B^\circ$), and an integral closed subvariety $Y \subset B^\circ \times X_n$ over $\mathbb{Q}$ satisfying the geometric hypotheses of Section~\ref{sec:wronskian}:
+\begin{enumerate}
+\item the generic fiber $Y_{\mathbb{Q}(B^\circ)}$ is geometrically integral of dimension $p \ge 1$ and satisfies $\dim_{\mathbb{Q}(B^\circ)} \langle u_0, \dots, u_n \rangle = n$, while a transcendence basis $t_1, \dots, t_q$ of $\mathbb{Q}(B^\circ)/\mathbb{Q}$ consists of units on $B^\circ$;
+\item $\pi : \mathcal{Y} \to B^\circ$ is a smooth proper projective model of $Y \to B^\circ$ over $\mathbb{Q}$ with morphism $\varphi : \mathcal{Y} \to X_n \subset \mathbb{P}^n$ such that $D_{\mathrm{rel}} := (\varphi^{-1}(\Delta_{\mathrm{tor}}))_{\mathrm{red}}$ is a relative simple normal crossings divisor over $B^\circ$, and $U_{\mathrm{iso}} \subset \mathcal{Y} \setminus D_{\mathrm{rel}}$ is a nonempty $\mathbb{Q}$-open mapped isomorphically by $(\pi, \varphi)$ onto a smooth open $Y^\circ \subseteq Y^{\mathrm{sm}} \cap (B^\circ \times \mathbb{G}_m^n)$;
+\item for any $N \ge 1$, $W = W_N$ is the smooth projective compactification over $\mathbb{Q}$ of $\mathcal{Y}^{\times_{B^\circ} N}$ from Section~\ref{sec:model}, unaltered over $B^\circ$, with morphisms $\pi_B : W \to \overline{B}$ and $\varphi_i : W \to X_n$ ($1 \le i \le N$), reduced geometric normal crossings boundary
+\[
+D \;=\; \Bigl(\pi_B^{-1}(\partial B) \cup \bigcup_{i=1}^N \varphi_i^{-1}(\Delta_{\mathrm{tor}})\Bigr)_{\mathrm{red}},
+\]
+log canonical bundle $L := K_W + D$, projection bundle $H_N := \sum_{i=1}^N \varphi_i^*\mathcal{O}_{\mathbb{P}^n}(1)$, and base bundle $T := \pi_B^*\mathcal{O}_{\mathbb{P}^{m_B}}(1)$.
+\end{enumerate}
+
+\subsection{Bigness and exact height presentation cancellation}\label{sec:big-cancel}
+
+We first combine Theorem~\ref{thm:wronskian} with Lemma~\ref{lem:segre} to produce an exact height presentation for the big bundle $A$ on $W$.
+
+\begin{proposition}[Bigness of $A$ and exact cancellation]\label{prop:big-cancel}
+For every $N \ge 1$, put $M := 2n^2$ and $A := 2M L - H_N + T$ on $W$. Then $A$ is big on $W$, and one can constructively specify explicit globally generated height presentations for $L$ and $A$ over $\mathbb{Q}$ such that for every $w \in W(\overline{\mathbb{Q}})$,
+\begin{equation}\label{eq:exact-cancel}
+h_L(w) - \frac{1}{2M}\, h_A(w) \;=\; \frac{1}{2M}\!\left(\sum_{i=1}^N h(\varphi_i(w)) - h(\pi_B(w))\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Bigness of $A = (H_N + T) + 2(M L - H_N)$ follows immediately from Theorem~\ref{thm:wronskian} (as $(\pi_B, \varphi_1, \dots, \varphi_N)$ is an immersion on $U_{\mathrm{iso}}^{\times_{B^\circ} N}$, hence generically finite). For the exact presentation, choose a very ample line bundle $G$ on $W$ over $\mathbb{Q}$ such that $G$ and $L \otimes G$ are both globally generated, compute finite generating sets of global sections of $\mathcal{M}_1 := L \otimes G$ and $\mathcal{M}_2 := G$ over $\mathbb{Q}$, and present $H_N$ and $T$ by the coordinate pullbacks of $\varphi_1, \dots, \varphi_N$ and $\pi_B$. Applying Lemma~\ref{lem:segre} yields~\eqref{eq:exact-cancel} with zero additive error.
+\end{proof}
+
+\subsection{Base-boundary charge and good-prime contact bound}\label{sec:base-charge}
+
+Let $\overline{\mathcal{B}} \subset \mathbb{P}^{m_B}_{\mathbb{Z}}$ be the Zariski closure of $\overline{B}$ over $\mathbb{Z}$. Compute a finite list of nonzero homogeneous polynomials $G_1, \dots, G_s \in \mathbb{Z}[Z_0, \dots, Z_{m_B}]$ of positive degrees $\delta_1, \dots, \delta_s$ cutting out $\partial B$ set-theoretically in $\overline{B}$ (if $\partial B = \emptyset$, take the coordinate forms $G_\alpha(Z) = Z_\alpha$ with $\delta_\alpha = 1$, $\|G_\alpha\|_{\ell^1} = 1$, and $C_2 = 2$), and set $\partial\mathcal{B} := \overline{\mathcal{B}} \cap V(G_1, \dots, G_s)$. Define the explicit positive integer
+\[
+C_2 \;:=\; \max_{1 \le \alpha \le s}\bigl(\delta_\alpha + \|G_\alpha\|_{\ell^1}\bigr) \;\in\; \mathbb{Z}_{>0},
+\]
+where $\|G_\alpha\|_{\ell^1}$ is the sum of absolute values of the integer coefficients of $G_\alpha$. In particular, $C_2$ depends only on $B^\circ \subset \overline{B}$ and $(G_1, \dots, G_s)$, and is independent of $N$.
+
+\begin{proposition}[Computable base-boundary charge and good-prime contact bound]\label{prop:base-charge}
+\leavevmode
+\begin{enumerate}
+\item For every number field $F$ and every base point $b \in B^\circ(F)$,
+\begin{equation}\label{eq:base-charge}
+\frac{1}{[F:\mathbb{Q}]} \sum_{\substack{v \in M_F^0 \\ b \bmod v \in \partial\mathcal{B}}} \log \#\kappa(v) \;\le\; C_2\bigl(1 + h(b)\bigr).
+\end{equation}
+\item For any $N \ge 1$, one can compute a finite set $S_0 = S_0(N)$ of places of $\mathbb{Q}$ (containing $\infty$) and a proper model $(\mathcal{W}, \mathcal{D})$ of $(W, D)$ over $\mathbb{Z}[S_0^{-1}]$ such that for every number field $F$, every $b \in B^\circ(F)$, every finite subset $\mathcal{S} \subset (\mathcal{Y}_b \setminus D_{\mathrm{rel}})(F)$, and every $N$-tuple $w = (b; y_1, \dots, y_N) \in (W \setminus D)(F)$ with $y_i \in \mathcal{S}$ and exact residue field $\mathbb{Q}(w) = F$,
+\begin{equation}\label{eq:contact-decomp}
+N_{S_0}^{(1)}(D, w) \;\le\; C_2\bigl(1 + h(b)\bigr) + w_F\bigl(\operatorname{supp}_F(\varphi(\mathcal{S}))\bigr).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Choose nonzero projective coordinates $z = (z_0, \dots, z_{m_B}) \in F^{m_B+1}$ for $b \in B^\circ(F)$. Since $b \notin \partial B$, some $\xi := G_\alpha(z) \in F^\times$ is nonzero. At every $v \in M_F^\infty$, $|\xi|_v \le \|G_\alpha\|_{\ell^1} \max_j |z_j|_v^{\delta_\alpha}$; at every $v \in M_F^0$, $|\xi|_v \le \max_j |z_j|_v^{\delta_\alpha}$ (since $G_\alpha$ has integer coefficients), and whenever $b \bmod v \in \partial\mathcal{B}$, rescaling $z$ to be locally primitive at $v$ forces $-\log(|\xi|_v / \max_j |z_j|_v^{\delta_\alpha}) \ge \log \#\kappa(v)$. Applying the product formula to $\xi$, dividing by $[F:\mathbb{Q}]$, and using $\log \|G_\alpha\|_{\ell^1} \le \|G_\alpha\|_{\ell^1}$ gives
+\begin{align*}
+\frac{1}{[F:\mathbb{Q}]} \sum_{\substack{v \in M_F^0 \\ b \bmod v \in \partial\mathcal{B}}} \log \#\kappa(v)
+&\;\le\; \frac{1}{[F:\mathbb{Q}]} \sum_{v \in M_F^\infty} n_v \log \frac{|\xi|_v}{\max_j |z_j|_v^{\delta_\alpha}} + \delta_\alpha h(b) \\
+&\;\le\; \|G_\alpha\|_{\ell^1} + \delta_\alpha h(b) \;\le\; C_2(1 + h(b)).
+\end{align*}
+
+(2)~On the generic fiber $W_{\mathbb{Q}}$, $D$ equals $\pi_B^{-1}(\partial B) \cup \bigcup_{i=1}^N \varphi_i^{-1}(\Delta_{\mathrm{tor}})$ set-theoretically. Constructive Hilbert Nullstellensatz (via Gr\"obner bases over $\mathbb{Q}$) computes explicit polynomial radical identities between the homogeneous ideals of these two closed sets, together with finite-denominator certificates that $\pi_B$ and $\varphi_1, \dots, \varphi_N$ are everywhere-defined morphisms on $W$. Let $S_0 = S_0(N)$ consist of $\infty$ and all rational primes dividing any denominator in these certificates or in the projective spreading $(\mathcal{W}, \mathcal{D})$ over $\mathbb{Z}[S_0^{-1}]$. Then over $\mathbb{Z}[S_0^{-1}]$,
+\[
+\mathcal{W} \setminus \mathcal{D} \;=\; \pi_B^{-1}(\overline{\mathcal{B}} \setminus \partial\mathcal{B}) \;\cap\; \bigcap_{i=1}^N \varphi_i^{-1}\bigl(\mathbb{P}^n_{\mathbb{Z}[S_0^{-1}]} \setminus \Delta_{\mathrm{tor}, \mathbb{Z}}\bigr).
+\]
+For each $v \in M_F^0$ with $v \nmid S_0$ and each $i$, writing $\varphi_i(w) = [-1 : x_{i,1} : \dots : x_{i,n}]$ with $\operatorname{ord}_v(-1) = 0$ shows that $\varphi_i(w) \bmod v \in \Delta_{\mathrm{tor}, \mathbb{Z}}$ if and only if $v \in \operatorname{supp}_F(\varphi_i(w))$. Because $\mathbb{Q}(w) = F$, the truncated count $N_{S_0}^{(1)}(D, w)$ is normalized over $F$ and counts each contact place $v \in M_F^0$ with $v \nmid S_0$ at most once; every such place satisfies either $b \bmod v \in \partial\mathcal{B}$ or $v \in \operatorname{supp}_F(\varphi(\mathcal{S}))$. Combining this with~(1) yields~\eqref{eq:contact-decomp}.
+\end{proof}
+
+\subsection{Arithmetic amplification, Northcott cutoff, and grid containment}\label{sec:northcott}
+
+We now pair Propositions~\ref{prop:big-cancel} and~\ref{prop:base-charge} with Theorem~\ref{thm:vojta} to trap tall $N$-tuples of solutions inside a computable proper fiberwise exceptional locus.
+
+\begin{proposition}[Arithmetic amplification and proper fiberwise grid containment]\label{prop:grid}
+Assuming Theorem~\ref{thm:vojta}, let $C_0, C_1 \in \mathbb{Q}_{>0}$ be computable positive rational constants, put $M := 2n^2$, let $C_2 \in \mathbb{Z}_{>0}$ be the constant of Proposition~\ref{prop:base-charge}, and set
+\[
+N \;:=\; \bigl\lfloor 2M(C_0 + C_2 C_1) + C_1 \bigr\rfloor + 2 \;\in\; \mathbb{Z}_{\ge 2}.
+\]
+Then one can constructively compute a proper closed $\mathbb{Q}$-subset $Z \subsetneq W = W_N$ containing $D \cup (W \setminus U_{\mathrm{iso}}^{\times_{B^\circ} N})$, a proper closed $\mathbb{Q}$-subset $B_{\mathrm{bad}} \subsetneq B^\circ$, and explicit computable positive integers $H_{\mathrm{thr}}$ and $B_{\mathrm{Northcott}}$ (depending only on the fixed family data, $n, d, C_0, C_1$, and $N$) such that:
+\begin{enumerate}
+\item For every $b \in (B^\circ \setminus B_{\mathrm{bad}})(\overline{\mathbb{Q}})$, the fiber $Z_b \subset (\mathcal{Y}_b)^N$ is a proper closed subset of $(\mathcal{Y}_b)^N$.
+\item For every number field $F$ with $[F:\mathbb{Q}] \le d$, every $b \in (B^\circ \setminus B_{\mathrm{bad}})(F)$, and every finite subset $\mathcal{S} \subset Y_b^\circ(F)$ of points $u = (-1, x_1, \dots, x_n)$ all having exact coordinate field $\mathbb{Q}(u) := \mathbb{Q}(x_1, \dots, x_n) = F$ and satisfying
+\begin{equation}\label{eq:grid-hyp}
+d(F) + w_F\bigl(\operatorname{supp}_F(\mathcal{S})\bigr) \;\le\; C_0 \min_{u \in \mathcal{S}} H(u),
+\qquad
+1 + h(b) \;\le\; C_1 \min_{u \in \mathcal{S}} H(u),
+\end{equation}
+the tall subset $\mathcal{S}_{\mathrm{hi}} := \{u \in \mathcal{S} : H(u) > H_{\mathrm{thr}}\}$ satisfies:
+\begin{enumerate}
+\item $|\mathcal{S} \setminus \mathcal{S}_{\mathrm{hi}}| \le B_{\mathrm{Northcott}}$;
+\item if $\mathcal{S}_{\mathrm{hi}} \neq \emptyset$, then $\mathcal{S}_{\mathrm{hi}}$ continues to satisfy~\eqref{eq:grid-hyp} with the exact same constants $C_0, C_1$;
+\item under the $\mathbb{Q}$-isomorphism $U_{\mathrm{iso}} \xrightarrow{\sim} Y^\circ$, every $N$-tuple in $\mathcal{S}_{\mathrm{hi}}^N$ lies in $Z_b(F)$.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Construct $(W, D)$ for $N$, the height presentations of Proposition~\ref{prop:big-cancel}, and the finite set $S_0(N)$ and integral model $(\mathcal{W}, \mathcal{D})$ of Proposition~\ref{prop:base-charge}(2). Applying Theorem~\ref{thm:vojta} over $\mathbb{Q}$ with degree bound $d$ and tolerance $\eta := 1/(2M)$ computes a proper closed $\mathbb{Q}$-subset $Z_0 \subsetneq W$ containing $D$ and a positive integer $C$ such that
+\[
+h_L(w) \;\le\; d(\mathbb{Q}(w)) + N_{S_0}^{(1)}(D, w) + \frac{1}{2M}\, h_A(w) + C
+\]
+for all $w \in (W \setminus Z_0)(\overline{\mathbb{Q}})$ with $[\mathbb{Q}(w):\mathbb{Q}] \le d$. Put $Z := Z_0 \cup (W \setminus U_{\mathrm{iso}}^{\times_{B^\circ} N}) \subsetneq W$.
+
+Since $B^\circ$ is smooth and integral (hence normal) and $\mathcal{Y} \to B^\circ$ is proper and smooth with geometrically integral generic fiber, Stein factorization~\cite[Tag~0AY8]{Sta} implies that every geometric fiber of $\mathcal{Y} \to B^\circ$ is geometrically integral of constant dimension $p$, so $W|_{B^\circ} = \mathcal{Y}^{\times_{B^\circ} N} \to B^\circ$ has geometrically integral fibers of constant dimension $Np$. Thus
+\[
+B_{\mathrm{bad}} \;:=\; \bigl\{b \in B^\circ : Z_b = (\mathcal{Y}_b)^N\bigr\} \;=\; \bigl\{b \in B^\circ : \dim Z_b \ge Np\bigr\}
+\]
+is a proper Zariski-closed $\mathbb{Q}$-subset of $B^\circ$ by upper semicontinuity of fiber dimension~\cite[Th\'eor\`eme~13.1.3]{EGAIV3} and properness~\cite[Tag~0D4I]{Sta}, computable by elimination over $\mathbb{Q}$. This proves~(1) without modifying $N, S_0, Z_0$, or $C$.
+
+Define the explicit positive integers
+\[
+H_{\mathrm{thr}} \;:=\; 2MC + N - 1,
+\qquad
+B_{\mathrm{Northcott}} \;:=\; \Bigl(d\bigl(2 \cdot 2^d \cdot 3^{d H_{\mathrm{thr}}} + 1\bigr)^{d+1}\Bigr)^n.
+\]
+For~(2)(a), every $u = (-1, x_1, \dots, x_n) \in \mathcal{S} \setminus \mathcal{S}_{\mathrm{hi}}$ has $[\mathbb{Q}(x_j):\mathbb{Q}] \le d$ and $h(x_j) \le h([u]) < H_{\mathrm{thr}}$; the primitive minimal polynomial $P \in \mathbb{Z}[T]$ of $x_j$ has Mahler measure $\operatorname{Mah}(P) \le \exp(d H_{\mathrm{thr}})$, so every coefficient has absolute value at most $2^d \exp(d H_{\mathrm{thr}}) \le 2^d \cdot 3^{d H_{\mathrm{thr}}}$~\cite[Lemma~1.6.7]{BG06}, yielding $|\mathcal{S} \setminus \mathcal{S}_{\mathrm{hi}}| \le B_{\mathrm{Northcott}}$. Part~(2)(b) is immediate by monotonicity of $\operatorname{supp}_F(\mathcal{S}_{\mathrm{hi}}) \subseteq \operatorname{supp}_F(\mathcal{S})$ and $\min_{\mathcal{S}_{\mathrm{hi}}} H \ge \min_{\mathcal{S}} H$.
+
+For~(2)(c), suppose for contradiction that some $N$-tuple $(y_1, \dots, y_N) \in \mathcal{S}_{\mathrm{hi}}^N$ yields a point $w = (b; y_1, \dots, y_N) \in U_{\mathrm{iso}}^{\times_{B^\circ} N}(F) \setminus Z_b(F)$. Then $w \in (W \setminus Z_0)(F)$, and because $U_{\mathrm{iso}} \xrightarrow{\sim} Y^\circ$ is defined over $\mathbb{Q}$ while $u_1 := \varphi(y_1)$ satisfies $\mathbb{Q}(u_1) = F$, the exact residue field of $w$ is $\mathbb{Q}(w) = F$ with $[F:\mathbb{Q}] \le d$. Combining~\eqref{eq:VA}, \eqref{eq:exact-cancel}, \eqref{eq:contact-decomp}, and~(2)(b) with $H_{\min} := \min_{u \in \mathcal{S}_{\mathrm{hi}}} H(u)$ gives
+\[
+\frac{1}{2M}\Bigl(N(H_{\min} - 1) - (C_1 H_{\min} - 1)\Bigr) \;\le\; (C_0 + C_2 C_1) H_{\min} + C.
+\]
+Multiplying by $2M$ yields $\bigl(N - C_1 - 2M(C_0 + C_2 C_1)\bigr) H_{\min} \le 2MC + N - 1 = H_{\mathrm{thr}}$. By our choice of $N$, the leading factor exceeds $1$, forcing $H_{\min} < H_{\mathrm{thr}}$, a contradiction.
+\end{proof}
+
+\subsection{Height-ordered greedy anchor cuts and fiber-dimension drop}\label{sec:anchors}
+
+Set $B_{\mathrm{good}} := B^\circ \setminus B_{\mathrm{bad}}$. For each $0 \le t \le N - 1$, let $\mathcal{P}^{(t)} := \overline{B} \times (\mathbb{P}^n)^t$ carry the Segre projective embedding and exact Segre height $h_{\mathrm{Seg}}(b; [v_1], \dots, [v_t]) = h(b) + \sum_{\ell=1}^t h([v_\ell])$, and let $U^{(t)} \subset B_{\mathrm{good}} \times (\mathbb{G}_m^n)^t \subset \mathcal{P}^{(t)}$ be the locally closed $\mathbb{Q}$-subvariety isomorphic to $U_{\mathrm{iso}}^{\times_{B_{\mathrm{good}}} t}$ via $(\pi, \varphi)^{\times t}$.
+
+For $0 \le t \le N - 1$, define the closed slice locus
+\[
+Z^{(t)} \;:=\; \Bigl\{(b; a_1, \dots, a_t, y) \in (\mathcal{Y}|_{B_{\mathrm{good}}})^{\times_{B_{\mathrm{good}}} (t+1)} : \{a_1\} \times \cdots \times \{a_t\} \times \{y\} \times (\mathcal{Y}_b)^{N-t-1} \subseteq Z_b\Bigr\}
+\]
+(with $Z^{(N-1)} := Z|_{B_{\mathrm{good}}}$), the proper-slice prefix opens $\widetilde{U}^{(0)}_{\mathrm{prop}} := B_{\mathrm{good}}$ and $\widetilde{U}^{(t)}_{\mathrm{prop}} := U_{\mathrm{iso}}^{\times_{B_{\mathrm{good}}} t} \setminus Z^{(t-1)}$ ($1 \le t \le N - 1$), and their isomorphic Segre images $U^{(t)}_{\mathrm{prop}} \subseteq U^{(t)} \subset \mathcal{P}^{(t)}$. Set $Z^{(t)}_{\mathrm{prop}} := Z^{(t)} \cap (\widetilde{U}^{(t)}_{\mathrm{prop}} \times_{B_{\mathrm{good}}} \mathcal{Y}|_{B_{\mathrm{good}}})$, and let $\mathcal{V}_t := \Phi_t(Z^{(t)}_{\mathrm{prop}})_{\mathrm{red}} \subset U^{(t)}_{\mathrm{prop}} \times X_n$ be the reduced image under the proper morphism
+\[
+\Phi_t : \widetilde{U}^{(t)}_{\mathrm{prop}} \times_{B_{\mathrm{good}}} \mathcal{Y}|_{B_{\mathrm{good}}} \longrightarrow U^{(t)}_{\mathrm{prop}} \times X_n,
+\qquad
+(b; a_1, \dots, a_t, y) \longmapsto \bigl((b; \varphi(a_1), \dots, \varphi(a_t)),\; \varphi(y)\bigr),
+\]
+with torus restriction $\mathcal{V}_t^\circ := \mathcal{V}_t \cap (U^{(t)}_{\mathrm{prop}} \times X_n^\circ)$.
+
+\begin{proposition}[Height-ordered greedy anchor cuts]\label{prop:anchors}
+\leavevmode
+\begin{enumerate}
+\item For every $0 \le t \le N - 1$, $Z^{(t)}$ is a computable Zariski-closed $\mathbb{Q}$-subset of $(\mathcal{Y}|_{B_{\mathrm{good}}})^{\times_{B_{\mathrm{good}}}(t+1)}$, $U^{(t)}_{\mathrm{prop}} \subset \mathcal{P}^{(t)}$ is a computable locally closed $\mathbb{Q}$-subvariety, $\mathcal{V}_t^\circ \subset U^{(t)}_{\mathrm{prop}} \times X_n^\circ$ is a computable reduced closed $\mathbb{Q}$-family, and for every geometric parameter $b^{(t)} \in U^{(t)}_{\mathrm{prop}}(\overline{\mathbb{Q}})$ the fiber satisfies $\dim \mathcal{V}_{t, b^{(t)}}^\circ \le \dim \mathcal{V}_{t, b^{(t)}} \le p - 1$.
+\item In the setting of Proposition~\ref{prop:grid}(2), order $\mathcal{S}_{\mathrm{hi}} = \{u^{(1)}, \dots, u^{(L)}\}$ with $H(u^{(1)}) \le \cdots \le H(u^{(L)})$. Then there exist $t_{\max} \in \{0, \dots, N - 1\}$, anchors $a_1, \dots, a_{t_{\max}} \in \mathcal{S}_{\mathrm{hi}}$, and pairwise disjoint rejected subsets $R_0, \dots, R_{t_{\max}} \subseteq \mathcal{S}_{\mathrm{hi}}$ such that:
+\begin{enumerate}
+\item $\mathcal{S}_{\mathrm{hi}} = \{a_1, \dots, a_{t_{\max}}\} \sqcup \bigsqcup_{t=0}^{t_{\max}} R_t$;
+\item for every $0 \le t \le t_{\max}$, the Segre parameter $b^{(t)} := (b; [a_1], \dots, [a_t])$ lies in $U^{(t)}_{\mathrm{prop}}(F)$ over the exact same field $F$, and $R_t \subseteq \mathcal{V}_{t, b^{(t)}}^\circ(F)$ with $\dim \mathcal{V}_{t, b^{(t)}}^\circ \le p - 1$;
+\item for every $0 \le t \le t_{\max}$ with $R_t \neq \emptyset$, setting $C_3 := C_1 + N - 1 \in \mathbb{Q}_{>0}$,
+\[
+1 + h_{\mathrm{Seg}}(b^{(t)}) \;\le\; C_3 \min_{u \in R_t} H(u)
+\qquad\text{and}\qquad
+d(F) + w_F\bigl(\operatorname{supp}_F(R_t)\bigr) \;\le\; C_0 \min_{u \in R_t} H(u).
+\]
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~For $t = N - 1$, $Z^{(N-1)} = Z|_{B_{\mathrm{good}}}$ is closed. For $0 \le t \le N - 2$, the projection $q_t : (\mathcal{Y}|_{B_{\mathrm{good}}})^{\times_{B_{\mathrm{good}}} N} \to (\mathcal{Y}|_{B_{\mathrm{good}}})^{\times_{B_{\mathrm{good}}} (t+1)}$ is smooth and proper with irreducible $(N-t-1)p$-dimensional fibers, so $Z^{(t)} = \{\xi : \dim(q_t^{-1}(\xi) \cap Z) \ge (N-t-1)p\}$ is Zariski-closed over $\mathbb{Q}$ by~\cite[Th\'eor\`eme~13.1.3]{EGAIV3} and~\cite[Tag~0D4I]{Sta}, computable by elimination over $\mathbb{Q}$. Properness of $\Phi_t$ implies that $\mathcal{V}_t$ is closed and its formation commutes with taking geometric fibers. For any $b^{(t)} \in U^{(t)}_{\mathrm{prop}}(\overline{\mathbb{Q}})$ with lift $(b; \tilde{v}_1, \dots, \tilde{v}_t) \in \widetilde{U}^{(t)}_{\mathrm{prop}}(\overline{\mathbb{Q}})$, the $(N-t)$-fold slice $Z_{b, (\tilde{v}_1, \dots, \tilde{v}_t)} \subsetneq (\mathcal{Y}_b)^{N-t}$ is strictly proper, so the fiber $V_{b, (\tilde{v}_1, \dots, \tilde{v}_t)} := \{y \in \mathcal{Y}_b : \{y\} \times (\mathcal{Y}_b)^{N-t-1} \subseteq Z_{b, (\tilde{v}_1, \dots, \tilde{v}_t)}\}$ is a proper closed subset of the irreducible $p$-dimensional variety $\mathcal{Y}_b$. Thus $\dim \mathcal{V}_{t, b^{(t)}}^\circ \le \dim \varphi(V_{b, (\tilde{v}_1, \dots, \tilde{v}_t)}) \le p - 1$.
+
+(2)~Identify each $u \in \mathcal{S}_{\mathrm{hi}}$ with its unique lift $y(u) \in U_{\mathrm{iso}}(F) \subset \mathcal{Y}_b(F)$. Sweep through $u^{(1)}, \dots, u^{(L)}$ in non-decreasing height order, initializing $t := 0$, $\mathbf{a} := ()$, and empty buckets $R_0, \dots, R_{N-1}$, maintaining the invariant that $0 \le t \le N - 1$ and the $(N-t)$-fold slice $Z_{b, (a_1, \dots, a_t)} \subsetneq (\mathcal{Y}_b)^{N-t}$ is proper (initially $Z_b \subsetneq (\mathcal{Y}_b)^N$ since $b \in B_{\mathrm{good}}$). For each $j = 1, \dots, L$:
+\begin{itemize}
+\item if $y(u^{(j)}) \in V_{b, (a_1, \dots, a_t)}$, place $u^{(j)}$ in $R_t$ and keep $(t, \mathbf{a})$ unchanged;
+\item otherwise $t \le N - 2$ (if $t = N - 1$, then $(y(a_1), \dots, y(a_{N-1}), y(u^{(j)})) \notin Z_b$, contradicting Proposition~\ref{prop:grid}(2)(c)), so set $a_{t+1} := u^{(j)}$ and increment $t \leftarrow t + 1 \le N - 1$, preserving properness of $Z_{b, (a_1, \dots, a_t)}$.
+\end{itemize}
+At termination ($t = t_{\max} \le N - 1$), parts~(a) and~(b) hold by the loop invariant and~(1). For~(c), let $u_* \in R_t$ achieve $\min_{u \in R_t} H(u)$. Every anchor $a_1, \dots, a_t$ preceded $u_*$ in the height ordering, so $h([a_\ell]) = H(a_\ell) - 1 \le H(u_*) - 1$. Together with $h(b) \le C_1 H(u_*) - 1$,
+\[
+1 + h_{\mathrm{Seg}}(b^{(t)}) \;=\; 1 + h(b) + \sum_{\ell=1}^t h([a_\ell]) \;\le\; (C_1 + t) H(u_*) \;\le\; (C_1 + N - 1) \min_{u \in R_t} H(u).
+\]
+Monotonicity of $R_t \subseteq \mathcal{S}_{\mathrm{hi}}$ gives the unchanged compression bound $C_0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    box/.style={draw=black!65, rounded corners=2pt, fill=white, line width=0.65pt, inner sep=3.2pt, align=flush center},
+    hlbox/.style={draw=teal!42!black, rounded corners=2pt, fill=teal!7!white, line width=0.75pt, inner sep=3.2pt, align=flush center},
+    grnbox/.style={draw=green!34!black, rounded corners=2pt, fill=green!10!white, line width=0.8pt, inner sep=3.2pt, align=flush center},
+]
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\footnotesize\bfseries, align=flush center] at (4.40, 7.22)
+    {(a) Uniform Wronskian pole cancellation\\[-1pt]on $N$-fold fiber powers (Theorem 3.1)};
+
+  \node[hlbox, font=\scriptsize, text width=8.1cm, align=flush center] (top) at (4.40, 5.95)
+    {\textbf{Smooth projective compactification $W$ of $\mathcal{Y}^{\times_{B^\circ} N}$}\\[1pt]
+     {\scriptsize Top form $\omega = \beta \wedge \theta_1 \wedge \cdots \wedge \theta_N$,\quad $\beta = \bigwedge_{\ell=1}^b d\log t_\ell$}};
+
+  \node[box, font=\tiny, text width=2.45cm, align=flush center] (r1) at (1.40, 3.85)
+    {\textbf{Regime 1: $E \subset D$}\\[1.5pt]
+     Log lattices;\\
+     $v(c_{ij})\ge -n(n{-}1)e_{P_i}a_i$};
+
+  \node[box, draw=blue!55!black, fill=blue!5!white, font=\tiny, text width=2.75cm, align=flush center] (r2) at (4.40, 3.85)
+    {\textbf{Regime 2 (key): $E\not\subset D$, $v|_k$ nontrivial}\\[1.5pt]
+     Log splitting, units $t_\ell$\\
+     $\Rightarrow b_v \ge e_k \ge 1$ cancels $-1$};
+
+  \node[box, font=\tiny, text width=2.45cm, align=flush center] (r3) at (7.40, 3.85)
+    {\textbf{Regime 3: $E\not\subset D$, $v|_k$ trivial}\\[1.5pt]
+     Ordinary lattices;\\
+     $v(c_{ij})\ge -2n(n{-}1)e_{P_i}a_i$};
+
+  \draw[->, black!65, line width=0.75pt] (top.south -| r1.north) -- (r1.north);
+  \draw[->, blue!55!black, line width=0.85pt] (top.south) -- (r2.north);
+  \draw[->, black!65, line width=0.75pt] (top.south -| r3.north) -- (r3.north);
+
+  \node[grnbox, font=\scriptsize, text width=8.1cm, align=flush center] (bot) at (4.40, 1.55)
+    {$\operatorname{ord}_{E,L}(\omega) \ge \sum_{i=1}^N e_{P_i}a_i$ in every regime\\[2pt]
+     $\sigma_{\mathbf{j}} = \omega^{\otimes M}\prod_{i=1}^N c_{i,j_i} \in H^0(W, ML)$,\; \textbf{$M = 2n^2$ indep.\ of $N$}\\[1.5pt]
+     {\scriptsize $\Rightarrow M(K_W+D) - H_N \ge 0$}\\
+     {\scriptsize (no moduli theory, no exceptional locus)}};
+
+  \draw[->, black!65, line width=0.75pt] (r1.south) -- (bot.north -| r1.south);
+  \draw[->, blue!55!black, line width=0.85pt] (r2.south) -- (bot.north);
+  \draw[->, black!65, line width=0.75pt] (r3.south) -- (bot.north -| r3.south);
+
+  \node[font=\tiny\itshape, text=black!70, text width=7.6cm, align=flush center] at (4.40, 0.30)
+    {Exact Segre cancellation (Lem.\ 2.3) $+$ Theorem 2.1\\[-1pt]$\Longrightarrow$ $N$-tuple height amplification};
+\end{scope}
+
+\begin{scope}[shift={(9.65,0)}]
+  \node[font=\footnotesize\bfseries, align=flush center] at (4.20, 7.22)
+    {(b) Height-ordered anchor cuts \&\\[-1pt]field-preserving induction (Prop.\ 4.4, Lem.\ 5.3)};
+
+  \node[font=\scriptsize, text=black!78, anchor=west] at (0.30, 6.56)
+    {Height-ordered survivors in $Y_b(F)$:};
+  \draw[->, black!75, line width=0.75pt] (0.30, 6.02) -- (7.85, 6.02) node[right, font=\scriptsize] {$H(x)$};
+
+  \draw[red!55!black, dashed, line width=0.8pt] (1.85, 5.62) -- (1.85, 6.36);
+  \node[font=\tiny, text=red!52!black, align=flush center] at (1.05, 5.68) {Northcott\\[-1pt]finite cutoff};
+
+  \foreach \ax/\lab in {2.65/{$a_1$}, 4.15/{$a_2$}, 6.15/{$a_t$}} {
+    \fill[blue!58!black] (\ax, 6.02) circle (2.5pt);
+    \node[font=\scriptsize\bfseries, text=blue!55!black, above=3pt] at (\ax, 6.02) {\lab};
+  }
+  \foreach \px in {3.15, 3.55, 4.65, 5.10, 5.55, 6.65, 7.15} {
+    \fill[black!55] (\px, 6.02) circle (1.5pt);
+  }
+  \node[font=\tiny, text=black!68] at (4.95, 5.68) {$\cdots$ (at most $N-1$ greedy anchors)};
+
+  \node[hlbox, font=\scriptsize, text width=7.7cm, align=flush center] (grid) at (4.20, 4.10)
+    {\textbf{Trap survivors inside $Z_b \subsetneq \mathcal{Y}_b^N$ (Proposition 4.3)}\\[1pt]
+     {\scriptsize Partition $R_t \subseteq \mathcal{V}_{t,b^{(t)}}^\circ(F)$ in $\le N$ proper fibers}\\
+     {\scriptsize ($\dim \mathcal{V}_{t,b^{(t)}} < \dim Y_b$)}\\[1pt]
+     {\tiny Base height: $1 + h(b,a_1,\dots,a_t) \le C_3 \min_{x\in R_t} H(x)$}};
+
+  \draw[->, blue!55!black, line width=0.8pt] (4.20, 5.46) -- (grid.north);
+
+  \node[box, draw=teal!42!black, font=\scriptsize, text width=3.60cm, align=flush center, minimum height=1.62cm] (stein) at (2.15, 1.98)
+    {\textbf{Stein normalization}\\[1pt]
+     {\tiny $\mathbb{Q}$-map $U \to B'$ (Lem.\ 5.3)}\\
+     {\tiny $F$-points $\mapsto F$-points}\\
+     {\tiny \textbf{No field-degree growth}}};
+
+  \node[box, draw=orange!65!black, fill=orange!6!white, font=\scriptsize, text width=3.60cm, align=flush center, minimum height=1.62cm] (vdrop) at (6.25, 1.98)
+    {\textbf{Extra linear relation}\\[1pt]
+     {\tiny Variable drop $n \mapsto m < n$}\\
+     {\tiny (Lem.\ 5.4) under an extra}\\
+     {\tiny $\mathbb{Q}(B)$-linear relation}};
+
+  \draw[->, teal!42!black, line width=0.8pt] (grid.south -| stein.north) -- (stein.north);
+  \draw[->, orange!65!black, line width=0.8pt] (grid.south -| vdrop.north) -- (vdrop.north);
+
+  \node[grnbox, font=\scriptsize, text width=7.7cm, align=flush center] (done) at (4.20, 0.35)
+    {Lexicographic descent on $(n,\; \dim(Y/B),\; \dim B)$ $\Longrightarrow$ \textbf{Theorem 1.1}};
+
+  \draw[->, teal!42!black, line width=0.75pt] (stein.south) -- (done.north -| stein.south);
+  \draw[->, orange!65!black, line width=0.75pt] (vdrop.south) -- (done.north -| vdrop.south);
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Geometric and arithmetic reduction mechanism (Sections~\ref{sec:wronskian}--\ref{sec:mt1}). Normalized relative Wronskian cofactors cancel all block poles simultaneously with $M = 2n^2$ independent of $N$ (Theorem~\ref{thm:wronskian}); pairing with Theorem~\ref{thm:vojta} traps tall $N$-tuples in $Z_b \subsetneq \mathcal{Y}_b^N$, and height-ordered greedy anchor cuts drop the fiber dimension strictly from $p$ to at most $p - 1$ without extending the field $F$ or increasing the compression constant $C_0$ (Proposition~\ref{prop:anchors}).}
+\label{fig:engine}
+\end{figure}
+
+\begin{corollary}[Single-step fiber-dimension reduction]\label{cor:step}
+Assuming Theorem~\ref{thm:vojta}, under the geometric hypotheses of Section~\ref{sec:wronskian} and the arithmetic hypotheses of Proposition~\ref{prop:grid}(2) with rational constants $C_0, C_1 \in \mathbb{Q}_{>0}$, there exist computable constants $N, B_{\mathrm{Northcott}} \in \mathbb{Z}_{>0}$, $C_3 = C_1 + N - 1 \in \mathbb{Q}_{>0}$ (independent of $F, b$, and $r$), and at most $N$ computable reduced $\mathbb{Q}$-families $\mathcal{V}_t^\circ \subset U^{(t)}_{\mathrm{prop}} \times X_n^\circ$ ($0 \le t \le N - 1$) whose every geometric fiber has dimension at most $p - 1$, such that for every $b \in B_{\mathrm{good}}(F)$ and every finite set $\mathcal{S} \subset Y_b^\circ(F)$ with exact coordinate field $F$,
+\[
+|\mathcal{S}| \;\le\; B_{\mathrm{Northcott}} + (N - 1) + \sum_{t=0}^{t_{\max}} |R_t|,
+\]
+where $t_{\max} \le N - 1$ and each nonempty $R_t$ lies in $\mathcal{V}_{t, b^{(t)}}^\circ(F)$ over $b^{(t)} \in U^{(t)}_{\mathrm{prop}}(F)$ in the exact same field $F$, satisfying $1 + h_{\mathrm{Seg}}(b^{(t)}) \le C_3 \min_{u \in R_t} H(u)$ and $d(F) + w_F(\operatorname{supp}_F(R_t)) \le C_0 \min_{u \in R_t} H(u)$.
+\end{corollary}
+
+\begin{proof}
+Immediate from Propositions~\ref{prop:grid} and~\ref{prop:anchors}: $|\mathcal{S}| = |\mathcal{S} \setminus \mathcal{S}_{\mathrm{hi}}| + |\mathcal{S}_{\mathrm{hi}}| \le B_{\mathrm{Northcott}} + t_{\max} + \sum_{t=0}^{t_{\max}} |R_t|$.
+\end{proof}
+
+\section{Constructive family stratification, variable descent, and proof of Theorem~\texorpdfstring{\ref{thm:mt1}}{1.1}}\label{sec:mt1}
+
+We now assemble the rank-based compression of Section~\ref{sec:prep}, the uniform logarithmic pluricanonical sections of Section~\ref{sec:wronskian}, and the arithmetic amplification and height-ordered anchor cuts of Section~\ref{sec:amp} into a well-founded constructive induction on algebraic families over $\mathbb{Q}$, proving Theorem~\ref{thm:mt1} and Corollary~\ref{cor:sunit} for every $n \ge 2$.
+
+\subsection{The inductive family theorem and zero-dimensional base case}\label{sec:fam-base}
+
+For any integer $n \ge 1$, let $\mathcal{M}(n)$ denote the assertion of Theorem~\ref{thm:mt1} in $n$ variables: for every $d \ge 1$ and rational $\varepsilon > 0$, there exists an effectively computable constant $C_{\mathrm{eq}}(n, d, \varepsilon) \ge 1$ such that for every number field $K$ with $[K:\mathbb{Q}] \le d$, every subgroup $\Gamma \subset (K^\times)^n$ of rank $r$, and every $a \in (K^\times)^n$, the set of non-degenerate solutions to $x_1 + \cdots + x_n = 1$ in $a \cdot \Gamma$ has cardinality at most $C_{\mathrm{eq}}(n, d, \varepsilon)\exp(\varepsilon r)$. Clearly $\mathcal{M}(1)$ holds with $C_{\mathrm{eq}}(1, d, \varepsilon) = 1$.
+
+\begin{proposition}[Uniform subexponential family bound]\label{prop:family}
+Assuming Theorem~\ref{thm:vojta}, let $n \ge 2$, $p \ge 0$, $q \ge 0$, $d \ge 1$ be integers, let $\varepsilon \in \mathbb{Q}_{>0}$, and let $C_0, C_1 \ge 1$ be rational constants. Let $B \subseteq \mathbb{P}^m_{\mathbb{Q}}$ be a locally closed subvariety over $\mathbb{Q}$ with $\dim B \le q$ (carrying the ambient projective height $h(b)$), and let $Y \subseteq B \times X_n^\circ$ be a locally closed $\mathbb{Q}$-subvariety whose every geometric fiber $Y_b$ ($b \in B(\overline{\mathbb{Q}})$) satisfies $\dim Y_b \le p$.
+
+Given an explicit polynomial presentation of $(B, Y)$ over $\mathbb{Q}$ and $(n, p, q, d, \varepsilon, C_0, C_1)$, there exists an effectively computable constant $C_{\mathrm{fam}}(B, Y; n, d, \varepsilon, C_0, C_1) \ge 1$ such that for every number field $K$ with $[K:\mathbb{Q}] \le d$, every subfield $F \subseteq K$, every subgroup $\Gamma \subset (K^\times)^n$ of rank $r < \infty$, every $a \in (K^\times)^n$, every $b \in B(F)$, and every finite set $\mathcal{S} \subseteq Y_b(F) \cap (a \cdot \Gamma)$ of non-degenerate solutions satisfying (when nonempty):
+\begin{enumerate}
+\item $\mathbb{Q}(x_1, \dots, x_n) = F$ for every $x \in \mathcal{S}$;
+\item $d(F) + w_F(\operatorname{supp}_F(\mathcal{S})) \le C_0 \min_{x \in \mathcal{S}} H(x)$;
+\item $1 + h(b) \le C_1 \min_{x \in \mathcal{S}} H(x)$,
+\end{enumerate}
+one has
+\[
+\#\mathcal{S} \;\le\; C_{\mathrm{fam}}(B, Y; n, d, \varepsilon, C_0, C_1)\exp(\varepsilon r).
+\]
+\end{proposition}
+
+Notice that every subset $\mathcal{S}' \subseteq \mathcal{S}$ automatically inherits hypotheses~(1)--(3) with the exact same subfield $F$ and constants $C_0, C_1$; no recompression is ever needed during the induction on $(p, q)$.
+
+\begin{lemma}[Zero-dimensional fibers]\label{lem:zero-dim}
+Proposition~\ref{prop:family} holds whenever $p = 0$, with an effectively computable constant $D_{\mathrm{fin}}(B, Y)$ independent of $K, F, a, \Gamma, r, b, \varepsilon, C_0, C_1$.
+\end{lemma}
+
+\begin{proof}
+View the closure $\overline{Y} \subseteq \mathbb{P}^m_{\mathbb{Q}} \times \mathbb{P}^n_{\mathbb{Q}}$ as cut out by finitely many bi-homogeneous polynomials over $\mathbb{Q}$ of computable total degree at most $\Delta$. For any $b \in B(\overline{\mathbb{Q}})$, the fiber $Y_b$ is locally closed and $0$-dimensional, so each point of $Y_b(\overline{\mathbb{Q}})$ is an isolated irreducible component of the intersection of the specialized hypersurfaces cutting out $\overline{Y}_b$ in $\mathbb{P}^n$. Intersecting hypersurfaces iteratively (at most $n$ dimension-dropping steps) via the generalized B\'ezout inequality~\cite[Example~8.4.6]{Ful98} (cf.~\cite[Theorem~1]{Hei83}) gives $\#Y_b(\overline{\mathbb{Q}}) \le \Delta^n =: D_{\mathrm{fin}}(B, Y)$.
+\end{proof}
+
+\subsection{Base normalization without field extension}\label{sec:stein}
+
+Passing to a finite cover $B' \to B$ to separate geometric fiber components could \emph{a priori} enlarge the field of definition $F$ and break $[F:\mathbb{Q}] \le d$. The following lemma eliminates this obstruction completely: because the Stein-factorization map $Y \dashrightarrow \overline{B}'$ is defined over $\mathbb{Q}$, every surviving $F$-point lifts to an $F$-point over the \emph{exact same field} $F$, with effectively controlled projective height.
+
+\begin{lemma}[Base normalization without field extension]\label{lem:stein}
+Let $B \subseteq \mathbb{P}^m_{\mathbb{Q}}$ be an integral locally closed $\mathbb{Q}$-subvariety with projective closure $\overline{B} \subseteq \mathbb{P}^m_{\mathbb{Q}}$ and function field $k = \mathbb{Q}(B)$. Let $Y \subseteq B \times X_n^\circ$ be an integral locally closed $\mathbb{Q}$-subvariety, dominant over $B$, with generic fiber dimension $p > 0$ and function field $P = \mathbb{Q}(Y)$. Let $k'$ be the relative algebraic closure of $k$ in $P$, of finite degree $\mu := [k' : k] \ge 1$.
+
+From a polynomial presentation of $(B, Y)$ over $\mathbb{Q}$, one can effectively compute:
+\begin{enumerate}
+\item an integral projective variety $\overline{B}' \subseteq \mathbb{P}^{m'}_{\mathbb{Q}}$ with $\mathbb{Q}(\overline{B}') \cong k'$, a finite surjective $\mathbb{Q}$-morphism $\overline{\nu} : \overline{B}' \to \overline{B}$ of generic degree $\mu$, and a computable rational constant $C_{\mathrm{lift}} \in \mathbb{Q}_{\ge 1}$ such that
+\[
+1 + h_{\mathbb{P}^{m'}}(b') \;\le\; C_{\mathrm{lift}}\bigl(1 + h_{\mathbb{P}^m}(\overline{\nu}(b'))\bigr) \qquad \text{for every } b' \in \overline{B}'(\overline{\mathbb{Q}});
+\]
+\item a nonempty Zariski-open subset $B_{\mathrm{fl}} \subseteq B$ over $\mathbb{Q}$ over which $\overline{\nu}$ is finite flat of constant rank $\mu$ (so every fiber $\overline{\nu}^{-1}(b)$ for $b \in B_{\mathrm{fl}}(\overline{\mathbb{Q}})$ has at most $\mu$ geometric points), and a nonempty Zariski-open $U \subseteq Y|_{B_{\mathrm{fl}}}$ over $\mathbb{Q}$ on which the $\mathbb{Q}$-rational map $\psi : Y \dashrightarrow \overline{B}'$ induced by $k' \hookrightarrow P$ is a morphism with $\overline{\nu} \circ \psi = \pi|_U$, such that the reduced closure $Y' \subseteq B'_{\mathrm{fl}} \times X_n^\circ$ of $(\psi, \mathrm{pr}_2)(U)$ (where $B'_{\mathrm{fl}} := \overline{\nu}^{-1}(B_{\mathrm{fl}})$) is integral over $\mathbb{Q}$, dominant over $B'_{\mathrm{fl}}$, and has geometrically integral generic fiber over $k'$.
+\end{enumerate}
+Consequently, for any subfield $F \subseteq \overline{\mathbb{Q}}$, any $b \in B_{\mathrm{fl}}(F)$, and any finite $\mathcal{S} \subseteq Y_b(F)$, every $(b, x) \in \mathcal{S} \cap U_b(F)$ maps to $b' := \psi(b, x) \in B'_{\mathrm{fl}}(F)$ (over the exact same field $F$), at most $\mu$ points $b' \in B'_{\mathrm{fl}}(F)$ occur above $b$, and each fiber $\mathcal{S}_{b'} := \{x \in \mathcal{S} \cap U_b(F) : \psi(b, x) = b'\}$ satisfies $\mathcal{S}_{b'} \subseteq Y'_{b'}(F)$ and $1 + h_{\mathbb{P}^{m'}}(b') \le C_{\mathrm{lift}}(1 + h_{\mathbb{P}^m}(b))$.
+\end{lemma}
+
+\begin{proof}
+Let $\overline{B}'$ be the normalization of $\overline{B}$ in $k'$. In characteristic zero, $\overline{\nu} : \overline{B}' \to \overline{B}$ is finite and surjective, and $\overline{B}'$ embeds into some $\mathbb{P}^{m'}_{\mathbb{Q}}$. Because $\overline{\nu}^*\mathcal{O}_{\mathbb{P}^m}(1)$ is ample on $\overline{B}'$, there exist $e \ge 1$ and global sections $s_1, \dots, s_L \in H^0(\overline{B}', \overline{\nu}^*\mathcal{O}_{\mathbb{P}^m}(e) \otimes \mathcal{O}_{\mathbb{P}^{m'}}(-1))$ with no common zero.
+
+Write $[x_0 : \cdots : x_m]$ on $\mathbb{P}^m$ and $[y_0 : \cdots : y_{m'}]$ on $\mathbb{P}^{m'}$. On each nonempty affine chart $U_\alpha := \overline{B} \cap \{x_\alpha \neq 0\}$ with finite affine preimage $U'_\alpha := \overline{\nu}^{-1}(U_\alpha)$, every regular function $f_{\alpha,\ell,j} := (s_\ell \otimes y_j)/\overline{\nu}^*(x_\alpha^e) \in \mathcal{O}(U'_\alpha)$ is integral over $\mathcal{O}(U_\alpha)$ and satisfies a monic equation
+\[
+f_{\alpha,\ell,j}^{r_{\alpha,\ell,j}} + \sum_{t=0}^{r_{\alpha,\ell,j}-1} c_{\alpha,\ell,j,t}(x/x_\alpha)\, f_{\alpha,\ell,j}^t \;=\; 0
+\]
+with $c_{\alpha,\ell,j,t} \in \mathbb{Q}[x_0/x_\alpha, \dots, x_m/x_\alpha]$. For any $b' \in \overline{B}'(E)$ over a number field $E$ with $b = \overline{\nu}(b')$ and nonzero lifts $x \in E^{m+1}$, $y \in E^{m'+1}$, evaluating $s_\ell$ against $x^{\otimes e} \otimes y^{-1}$ gives scalars $\tilde{s}_\ell(x, y) \in E$ (not all zero) satisfying $\tilde{s}_\ell(x, y)\, y_j = f_{\alpha,\ell,j}(b')\, x_\alpha^e$ whenever $x_\alpha \neq 0$. Let $S_{\mathrm{den}}$ be the finite set of rational primes dividing the denominator of any coefficient of the polynomials $c_{\alpha,\ell,j,t}$, and for each rational prime $q \in S_{\mathrm{den}}$ choose a computable rational integer $C_q \ge 1$ such that every coefficient of every $c_{\alpha,\ell,j,t}$ has $q$-adic absolute value at most $C_q$ (with respect to the standard rational absolute value $|\cdot|_q$). Likewise choose a computable rational integer $C_\infty \ge 1$ bounding $1 + \max_{\alpha,\ell,j,t} \|c_{\alpha,\ell,j,t}\|_{\ell^1}$. Under our normalization $|\xi|_v = (\#\kappa(v))^{-\operatorname{ord}_v(\xi)} = |\xi|_q^{e(v/q)f(v/q)}$ for $v \mid q$, choosing at each place $v \in M_E$ an index $\alpha_v$ maximizing $|x_{\alpha_v}|_v$ and applying Cauchy's root bound to the monic equation for $f_{\alpha_v,\ell,j}$ gives
+\[
+|\tilde{s}_\ell(x, y)\, y_j|_v \;\le\; C_v \bigl(\max_{0 \le k \le m} |x_k|_v\bigr)^e \qquad \text{for all } \ell, j,
+\]
+where $C_v := C_\infty$ for $v \in M_E^\infty$, $C_v := C_q^{e(v/q)f(v/q)}$ for $v \mid q$ with $q \in S_{\mathrm{den}}$, and $C_v := 1$ otherwise. Fix an index $\ell_0$ with $\tilde{s}_{\ell_0}(x, y) \neq 0$, take $\max_{0 \le j \le m'}$, take logarithms, and sum over $v \in M_E$ weighted by $n_v/[E:\mathbb{Q}]$. Using the product formula on $\tilde{s}_{\ell_0}(x, y)$ together with $\sum_{v \mid q} e(v/q)f(v/q) = [E:\mathbb{Q}]$ yields $h_{\mathbb{P}^{m'}}(b') \le e\, h_{\mathbb{P}^m}(b) + \log C_\infty + \sum_{q \in S_{\mathrm{den}}} \log C_q \le e\, h_{\mathbb{P}^m}(b) + C_{\mathrm{const}}^{\mathbb{Q}}$, where $C_{\mathrm{const}}^{\mathbb{Q}} := (C_\infty - 1) + \sum_{q \in S_{\mathrm{den}}} (C_q - 1) \in \mathbb{Q}_{\ge 0}$. Setting $C_{\mathrm{lift}} := \max(e, 1 + C_{\mathrm{const}}^{\mathbb{Q}}) \in \mathbb{Q}_{\ge 1}$ proves~(1).
+
+By generic flatness in characteristic zero, $\overline{\nu}$ is finite flat (indeed finite \'etale) of constant rank $\mu$ over a nonempty Zariski-open $B_{\mathrm{fl}} \subseteq B$, and the rational map $\psi : Y \dashrightarrow \overline{B}'$ is a $\mathbb{Q}$-morphism on a nonempty open $U \subseteq Y|_{B_{\mathrm{fl}}}$. Because $k'$ is algebraically closed in $P$ in characteristic zero, $P/k'$ is regular and $Y'_{k'}$ is geometrically integral~\cite[Theorem~26.2]{Mat89}, \cite[Proposition~4.5.9]{EGAIV2}. Since $\psi$ is defined over $\mathbb{Q}$, any $(b, x) \in U_b(F)$ maps to $b' = \psi(b, x) \in B'_{\mathrm{fl}}(F)$ without extending $F$.
+
+Finally, all objects in~(1)--(2) are effectively computable by terminating finite search with algebraic certificates via Gr\"obner elimination, rational primary decomposition~\cite{Her26,Sei74,GTZ88}, and Hilbert's Nullstellensatz over $\mathbb{Q}$: enumerate $\overline{B}' \subseteq \mathbb{P}^{m'}_{\mathbb{Q}}$, $\overline{\nu}$, $e$, $s_1, \dots, s_L$, monic integral equations, an affine open $B_{\mathrm{fl}}$ with explicit free $\mathcal{O}(B_{\mathrm{fl}})$-module basis of $\mathcal{O}(B'_{\mathrm{fl}})$ of rank $\mu$, $U$, $\psi$, and a birational hypersurface presentation of $Y'_{k'}$; verify that $\overline{B}'$ is $\mathbb{Q}$-integral, $\overline{\nu}$ is surjective and has finite fibers (guaranteed since $s_1, \dots, s_L$ globally generate $\overline{\nu}^*\mathcal{O}_{\mathbb{P}^m}(e) \otimes \mathcal{O}_{\mathbb{P}^{m'}}(-1)$, ruling out any contracted curve~\cite[Tag~02LS]{Sta}), the free-module presentation and monic relations hold, $\overline{\nu} \circ \psi = \pi|_U$, and $Y'_{k'}$ is geometrically integral (certified via elimination excluding every nontrivial factorization degree of its birational hypersurface equation over $\overline{k'}$).
+\end{proof}
+
+\subsection{Variable reduction under an extra linear relation}\label{sec:var-drop}
+
+Whenever the coordinates $u_0, \dots, u_n$ on a fiber $Y_b$ satisfy an additional linear relation not proportional to $\sum_{j=0}^n u_j = 0$, non-degeneracy splits the equation into two equations in strictly fewer variables with $\varepsilon/2 + \varepsilon/2$ exponent allocation.
+
+\begin{lemma}[Variable reduction under an extra linear relation]\label{lem:var-drop}
+Let $n \ge 2$ and assume $\mathcal{M}(m)$ holds for all $1 \le m \le n - 1$. Let $K$ be a number field with $[K:\mathbb{Q}] \le d$, $F \subseteq K$ a subfield, $\Gamma \subset (K^\times)^n$ a subgroup of rank $r < \infty$, $a \in (K^\times)^n$, and $\varepsilon \in \mathbb{Q}_{>0}$. Let $\mathcal{S} \subseteq (a \cdot \Gamma) \cap X_n^\circ(F)$ be a finite set of non-degenerate solutions whose homogenized vectors $u(x) = (-1, x_1, \dots, x_n)$ satisfy a linear relation $\sum_{j=0}^n \mu_j u_j(x) = 0$ ($\forall\, x \in \mathcal{S}$) with $(\mu_0, \dots, \mu_n) \in \overline{\mathbb{Q}}^{n+1}$ not proportional to $(1, \dots, 1)$. Then
+\begin{align*}
+\#\mathcal{S} &\;\le\; C_{\mathrm{drop}}(n, d, \varepsilon)\exp(\varepsilon r), \\
+C_{\mathrm{drop}}(n, d, \varepsilon) &\;:=\; \sum_{s=2}^n \binom{n}{s}\, C_{\mathrm{eq}}(s - 1, d, \varepsilon/2)\, C_{\mathrm{eq}}(n - s + 1, d, \varepsilon/2).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Subtracting $\mu_0 \sum_{j=0}^n u_j(x) = 0$ gives $\sum_{j=1}^n \nu_j x_j = 0$ with $(\nu_1, \dots, \nu_n) \in \overline{\mathbb{Q}}^n \setminus \{0\}$. Expanding $\nu_j$ in an $F$-basis of $\operatorname{span}_F\{\nu_1, \dots, \nu_n\}$ and projecting onto a nonzero basis coordinate yields a nonzero tuple $(\lambda_1, \dots, \lambda_n) \in F^n \setminus \{0\}$ with $\sum_{j=1}^n \lambda_j x_j = 0$ for all $x \in \mathcal{S}$.
+
+For each $x \in \mathcal{S}$, choose a minimal nonempty subset $I = I(x) \subseteq \{j : \lambda_j \neq 0\}$ with $\sum_{j \in I} \lambda_j x_j = 0$ (so $2 \le s := |I| \le n$), and partition $\mathcal{S} = \bigsqcup_I \mathcal{S}_I$. Fix $I$ of size $s$ and a pivot $j_0 \in I$. Dividing by $-\lambda_{j_0} x_{j_0}$ gives the non-degenerate $(s - 1)$-variable equation
+\[
+\sum_{j \in I \setminus \{j_0\}} \Bigl(-\frac{\lambda_j}{\lambda_{j_0}}\cdot\frac{x_j}{x_{j_0}}\Bigr) \;=\; 1
+\]
+in a fixed coset of the image of $\Gamma$ under $(x_1, \dots, x_n) \mapsto (x_j/x_{j_0})_{j \in I \setminus \{j_0\}}$ (of rank $\le r$). By $\mathcal{M}(s - 1)$ at tolerance $\varepsilon/2$, at most $C_{\mathrm{eq}}(s - 1, d, \varepsilon/2)\exp((\varepsilon/2)r)$ ratio tuples $\rho = (x_j/x_{j_0})_{j \in I \setminus \{j_0\}}$ arise on $\mathcal{S}_I$.
+
+Fixing one realized ratio tuple $\rho$ (with $\rho_{j_0} := 1$) and setting $c_I := \sum_{j \in I} \rho_j \in F^\times$ (nonzero by non-degeneracy of $x$ when $s < n$, and since $c_I x_{j_0} = 1$ when $s = n$), the original equation collapses to the $(n - s + 1)$-variable non-degenerate equation
+\[
+c_I x_{j_0} + \sum_{j \in \{1, \dots, n\} \setminus I} x_j \;=\; 1
+\]
+in a fixed coset of a coordinate projection of $\Gamma$ (of rank $\le r$), whose solution uniquely recovers all $x_j = \rho_j x_{j_0}$ ($j \in I$). Applying $\mathcal{M}(n - s + 1)$ at tolerance $\varepsilon/2$, multiplying, and summing over $I$ gives the bound.
+\end{proof}
+
+\subsection{Proof of Proposition~\texorpdfstring{\ref{prop:family}}{5.1} by constructive lexicographic induction}\label{sec:fam-proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:family} (assuming $\mathcal{M}(1), \dots, \mathcal{M}(n - 1)$)]
+We proceed by lexicographic induction on $(p, q) \in \mathbb{Z}_{\ge 0}^2$. The base case $p = 0$ (any $q \ge 0$) is Lemma~\ref{lem:zero-dim}. Now fix $p > 0$, $q \ge 0$, and assume Proposition~\ref{prop:family} holds for all $(p', q')$ with $p' < p$ or ($p' = p$ and $q' < q$).
+
+\emph{Step 1 (Reduction to integral dominant $(B, Y)$ of generic fiber dimension $p$).} Compute the $\mathbb{Q}$-irreducible components $Y_{\mathrm{red}} = \bigcup_{\alpha=1}^A Y_\alpha$ via rational primary decomposition~\cite{Her26,Sei74,GTZ88} and set $B_\alpha := \overline{\pi(Y_\alpha)} \cap B$. Fixing one component $(B, Y)$, if $\dim B < q$ we are done by induction on $q$. If $p_0 := \dim Y - \dim B < p$, compute the Zariski closure $B_{\mathrm{hi}} \subsetneq B$ of $\{b \in B : \dim Y_b > p_0\}$ by elimination: over $B_{\mathrm{hi}}$ we have $\dim B_{\mathrm{hi}} < q$ (induction on $q$), while over $B \setminus B_{\mathrm{hi}}$ every fiber has dimension $\le p_0 < p$ (induction on $p$). Thus we assume $B, Y$ are integral over $\mathbb{Q}$, $\pi : Y \to B$ is dominant, $\dim B = q$, and $\dim Y - \dim B = p > 0$.
+
+\emph{Step 2 (Base normalization without field extension).} Apply Lemma~\ref{lem:stein} to compute $\overline{\nu} : \overline{B}' \to \overline{B}$, $C_{\mathrm{lift}} \in \mathbb{Q}_{\ge 1}$, $B_{\mathrm{fl}} \subseteq B$, $U \subseteq Y|_{B_{\mathrm{fl}}}$, $\psi : U \to B'_{\mathrm{fl}}$, and $Y' \subseteq B'_{\mathrm{fl}} \times X_n^\circ$. Let $Z'_{\mathrm{hi}} \subsetneq B'_{\mathrm{fl}}$ be a computable proper closed subset containing $\{b' : \dim Y'_{b'} > p\}$, and set $Z_{\mathrm{bad}} := (B \setminus B_{\mathrm{fl}}) \cup \overline{\nu}(Z'_{\mathrm{hi}}) \subsetneq B$. For $b \in Z_{\mathrm{bad}}$, apply induction on $q$ in the \emph{original} family $(Z_{\mathrm{bad}}, Y|_{Z_{\mathrm{bad}}})$. For $b \in B_1 := B_{\mathrm{fl}} \setminus \overline{\nu}(Z'_{\mathrm{hi}})$, points in $\mathcal{S} \setminus U_b(F)$ lie in the proper closed subset $Y|_{B_1} \setminus U$ (which has dimension $< p + q$, so applying Step~1 to each of its irreducible components yields either base dimension $< q$ or generic fiber dimension $< p$, closing by induction on $(p, q)$), while $\mathcal{S} \cap U_b(F)$ splits into at most $\mu$ fibers $\mathcal{S}_{b'} \subseteq Y'_{b'}(F)$ over $F$-points $b' \in B'_1(F)$ (where $B'_1 := \overline{\nu}^{-1}(B_1)$) with $C_1' := C_{\mathrm{lift}} C_1$ and zero field growth. Replacing $(B, Y, C_1)$ by $(B'_1, Y'|_{B'_1}, C_1')$, we may assume the generic fiber $Y_k$ over $k = \mathbb{Q}(B)$ is geometrically integral of dimension $p > 0$.
+
+\emph{Step 3 (Extra $k$-linear relation test).} Test constructively over $k = \mathbb{Q}(B)$ if $\dim_k \langle u_0, \dots, u_n \rangle < n$. If so, compute a nonzero relation $\sum_{j=1}^n \alpha_j(b) u_j = 0$ on $Y$ with homogeneous polynomials $\alpha_1, \dots, \alpha_n \in \mathbb{Q}[x_0, \dots, x_m]$ of the same degree, not all identically zero on $B$, and put $B_{\mathrm{deg}} := \{b \in B : \alpha_1(b) = \cdots = \alpha_n(b) = 0\} \subsetneq B$. For $b \in B_{\mathrm{deg}}$ use induction on $q$; for $b \notin B_{\mathrm{deg}}$, Lemma~\ref{lem:var-drop} yields $\#\mathcal{S} \le C_{\mathrm{drop}}(n, d, \varepsilon)\exp(\varepsilon r)$. Otherwise $\dim_k \langle u_0, \dots, u_n \rangle = n$, and $(B, Y)$ satisfies all hypotheses of Section~\ref{sec:wronskian}.
+
+\emph{Step 4 (One-block smooth model and reduction to the smooth open).} Applying Section~\ref{sec:model} to the projective closure $\overline{Y}_{\mathrm{cl}} \subseteq \overline{B} \times X_n$, compute a transcendence basis $t_1, \dots, t_q$ of $k/\mathbb{Q}$, a smooth hypersurface-section complement $B^\circ \subseteq B$ on which all $t_\ell$ are units, a smooth projective model $\rho_1 : \mathcal{Y} \to \overline{Y}_{\mathrm{cl}}|_{B^\circ}$ with relative SNC coordinate boundary, and a nonempty open $Y^\circ \subseteq Y|_{B^\circ}$ over which $\rho_1$ is an isomorphism. Points with $b \in B \setminus B^\circ$ (base dimension $< q$) and points in $Y|_{B^\circ} \setminus Y^\circ$ (which has dimension $< p + q$ and therefore reduces to strictly smaller $(p, q)$ via Step~1 on each irreducible component) close by induction on $(p, q)$, reducing to $b \in B^\circ(F)$ and $\mathcal{S} \subseteq Y_b^\circ(F)$.
+
+\emph{Step 5 (Amplification and height-ordered anchor drop).} With $B^\circ \subset \overline{B}$ and its explicit boundary charge $C_2 \in \mathbb{Z}_{>0}$ fixed before $N$, set $M := 2n^2$ and $N := \lfloor 2M(C_0 + C_2 C_1) + C_1 \rfloor + 2$. Applying Proposition~\ref{prop:grid} and Corollary~\ref{cor:step} handles $b \in B_{\mathrm{bad}} \subsetneq B^\circ$ by induction on $q$ in the original family, and for $b \in B_{\mathrm{good}}(F)$ bounds
+\[
+\#\mathcal{S} \;\le\; B_{\mathrm{Northcott}} + (N - 1) + \sum_{t=0}^{t_{\max}} \#R_t,
+\]
+where each nonempty $R_t$ lies in a fiber of the computable family $\mathcal{V}_t^\circ \to U^{(t)}_{\mathrm{prop}}$ whose \emph{every} geometric fiber has dimension $\le p - 1$, over an $F$-parameter $b^{(t)}$ with $1 + h_{\mathrm{Seg}}(b^{(t)}) \le C_3 \min_{u \in R_t} H(u)$ ($C_3 = C_1 + N - 1$) and the exact same compression constant $C_0$. Invoking the induction hypothesis for $(p - 1, \dim U^{(t)}_{\mathrm{prop}})$ on each $(U^{(t)}_{\mathrm{prop}}, \mathcal{V}_t^\circ)$ at tolerance $\varepsilon$ closes the induction with an effectively computable constant $C_{\mathrm{fam}}$.
+\end{proof}
+
+\needspace{5\baselineskip}
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:mt1}}{1.1} and Corollary~\texorpdfstring{\ref{cor:sunit}}{1.2}}\label{sec:mt1-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mt1}]
+We induct on $n \ge 1$ ($\mathcal{M}(1)$ holds with $C_{\mathrm{eq}}(1, d, \varepsilon) = 1$). Fix $n \ge 2$ and assume $\mathcal{M}(1), \dots, \mathcal{M}(n - 1)$, so Proposition~\ref{prop:family} holds in $n$ variables. Let $\mathcal{T}_0 \subseteq (a \cdot \Gamma) \cap X_n^\circ(K)$ be any finite nonempty set of non-degenerate solutions; proving a bound independent of $\mathcal{T}_0$ proves both finiteness and the explicit cardinality estimate without invoking any ineffective finiteness result.
+
+Set $\delta := \min(1/4, \varepsilon/4) \in (0, 1/2) \cap \mathbb{Q}$. By Proposition~\ref{prop:global-prep} and Remark~\ref{rem:delta}, there exist a subfield $F \subseteq K$ and $\mathcal{S} \subseteq \mathcal{T}_0$ with exact coordinate field $F$, compression constant $C_0 := 3d + 4n/\delta \in \mathbb{Q}_{\ge 1}$, and
+\[
+\#\mathcal{S} \;\ge\; \frac{\delta}{2 d^d}(1 - \delta)^{r+1} \#\mathcal{T}_0 \;\ge\; \frac{\delta}{2 d^d}\, e^{-\varepsilon/2} \exp\bigl(-(\varepsilon/2) r\bigr)\, \#\mathcal{T}_0.
+\]
+Applying Proposition~\ref{prop:family} to $B = \operatorname{Spec} \mathbb{Q} \subset \mathbb{P}^0_{\mathbb{Q}}$ ($q = 0$, $h(b) = 0$, $C_1 = 1$) and $Y = X_n^\circ$ ($p = n - 1$) at tolerance $\varepsilon/2$ yields $\#\mathcal{S} \le C_{\mathrm{fam}}(\operatorname{Spec}\mathbb{Q}, X_n^\circ; n, d, \varepsilon/2, C_0, 1)\exp((\varepsilon/2)r)$. Combining the two inequalities and using $e^{\varepsilon/2} \le 3^{\lceil \varepsilon/2 \rceil}$ gives $\#\mathcal{T}_0 \le C_{\mathrm{eq}}(n, d, \varepsilon)\exp(\varepsilon r)$ with
+\[
+C_{\mathrm{eq}}(n, d, \varepsilon) \;:=\; \Bigl\lceil \frac{2 d^d \cdot 3^{\lceil \varepsilon/2 \rceil}}{\delta}\, C_{\mathrm{fam}}\bigl(\operatorname{Spec}\mathbb{Q}, X_n^\circ; n, d, \varepsilon/2, C_0, 1\bigr) \Bigr\rceil. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sunit}]
+By Dirichlet's $S$-unit theorem, $\operatorname{rank}(\mathcal{O}_{K,S}^\times) = r_1 + r_2 - 1 + |S| \le d - 1 + s$ (and if $S$ includes the archimedean places with $|S| \le s$, then $\operatorname{rank}(\mathcal{O}_{K,S}^\times) = |S| - 1 < s + d - 1$), so $\Gamma := (\mathcal{O}_{K,S}^\times)^n$ has rank $r \le n(s + d - 1)$. Substituting $x_j := a_j u_j$ and applying Theorem~\ref{thm:mt1} with tolerance $\varepsilon/n$ yields at most $C_{\mathrm{unit}}(n, d, \varepsilon)\exp(\varepsilon s)$ solutions, where $C_{\mathrm{unit}}(n, d, \varepsilon) := C_{\mathrm{eq}}(n, d, \varepsilon/n)\, 3^{\lceil \varepsilon(d - 1) \rceil}$. For homogeneous tuples $[u_0 : \dots : u_n]$ with $\sum_{j=0}^n a_j u_j = 0$, normalizing $u_0 = 1$ reduces to the inhomogeneous case.
+\end{proof}
+
+
+\section{Effective subexponential uniform toric Mordell--Lang}\label{sec:ml}
+
+We now deduce Theorem~\ref{thm:ml} from Theorem~\ref{thm:mt1}. Embed $\mathbb{G}_{m,\mathbb{C}}^n \hookrightarrow \mathbb{P}_{\mathbb{C}}^n$ via $(x_1, \dots, x_n) \mapsto [1 : x_1 : \dots : x_n]$. For a nonempty Zariski-closed subset $Z \subset \mathbb{P}_{\mathbb{C}}^n$ with irreducible components $Z_1, \dots, Z_t$, write $\deg(Z) := \sum_{i=1}^t \deg(Z_i)$ for its total projective degree; for $X \subset \mathbb{G}_{m,\mathbb{C}}^n$, write $\overline{X}$ for its closure in $\mathbb{P}_{\mathbb{C}}^n$. Put $\mathcal{M}_{n,D} := \{\alpha \in \mathbb{Z}_{\ge 0}^n : \alpha_1 + \cdots + \alpha_n \le D\}$ and $M_{n,D} := |\mathcal{M}_{n,D}| = \binom{n+D}{n}$.
+
+\subsection{Bounded-degree equations, \texorpdfstring{$K$}{K}-basis descent, and monomial kernels}\label{sec:ml-lemmas}
+
+We record four elementary algebraic lemmas controlling defining equations, coefficient descent, and monomial-kernel components.
+
+\begin{lemma}[Bounded-degree set-theoretic defining equations]\label{lem:eq-deg}
+Let $Z \subseteq \mathbb{P}_{\mathbb{C}}^n$ be a nonempty Zariski-closed subset with $\deg(Z) \le D$. Then $Z$ is set-theoretically cut out by $s \le M_{n,D}$ homogeneous polynomials $F_1, \dots, F_s \in \mathbb{C}[X_0, \dots, X_n]$ of exact degree $D$.
+\end{lemma}
+
+\begin{proof}
+(Cf.~\cite[Proposition~3]{Hei83}, \cite{Mum70}.) If $Z = \mathbb{P}^n_{\mathbb{C}}$, take $s = 0$; otherwise write $Z = \bigcup_{i=1}^t Z_i$ with $m_i := \dim Z_i \le n - 1$ and $D_i := \deg(Z_i)$, $\sum_{i=1}^t D_i \le D$. Fix $p \in \mathbb{P}^n(\mathbb{C}) \setminus Z$. For each $i$, if $m_i = n - 1$ let $F_i$ be the defining polynomial of the hypersurface $Z_i$ (degree $d_i = D_i$, $F_i(p) \neq 0$). If $m_i \le n - 2$, let $C_i := \overline{\bigcup_{z \in Z_i} \overline{pz}}$ be the cone of dimension $m_i + 1$, pick a generic $(n - m_i - 2)$-plane $\Lambda$ disjoint from $C_i$, and project via $\pi_\Lambda : \mathbb{P}^n \setminus \Lambda \to \mathbb{P}^{m_i + 1}$. Then $\pi_\Lambda|_{Z_i}$ is finite of degree $e \ge 1$ onto a hypersurface $H_i$ of degree $d_i$ with $\pi_\Lambda(p) \notin H_i$; pulling back a generic line $L \subset \mathbb{P}^{m_i + 1}$ gives an $(n - m_i)$-plane meeting $Z_i$ in at least $e d_i$ points, so $d_i \le e d_i \le D_i$ by B\'ezout's theorem~\cite[Example~8.4.6]{Ful98}. Pulling back the equation of $H_i$ gives $F_i$ of degree $d_i \le D_i$ vanishing on $Z_i$ with $F_i(p) \neq 0$. Choosing a linear form $L_p$ with $L_p(p) \neq 0$, the product $F := L_p^{D - \sum d_i} \prod_{i=1}^t F_i \in H^0(\mathbb{P}^n, \mathcal{I}_Z(D))$ vanishes on $Z$ with $F(p) \neq 0$. Any $\mathbb{C}$-basis $F_1, \dots, F_s$ of $H^0(\mathbb{P}^n, \mathcal{I}_Z(D))$ has $s \le M_{n,D}$ and cuts out $Z$ set-theoretically.
+\end{proof}
+
+\begin{lemma}[$K$-basis descent of complex defining equations]\label{lem:descent}
+Let $X \subset \mathbb{G}_{m,\mathbb{C}}^n$ be nonempty and Zariski-closed with $\deg(\overline{X}) \le D$, and let $K \subset \mathbb{C}$ be any field. Then there exist $Q \le M_{n,D}^2$ polynomials $g_1, \dots, g_Q \in K[x_1, \dots, x_n]$ supported on $\mathcal{M}_{n,D}$ such that $X_K := \{y \in \mathbb{G}_{m,\mathbb{C}}^n : g_1(y) = \dots = g_Q(y) = 0\}$ satisfies $X_K \subseteq X$ and $X_K(\mathbb{C}) \cap (K^\times)^n = X(\mathbb{C}) \cap (K^\times)^n$.
+\end{lemma}
+
+\begin{proof}
+If $X = \mathbb{G}_{m,\mathbb{C}}^n$, take $Q = 0$. Otherwise apply Lemma~\ref{lem:eq-deg} to $\overline{X}$ and dehomogenize to $f_j(x) = \sum_{\alpha \in \mathcal{M}_{n,D}} c_{j,\alpha} x^\alpha$ ($1 \le j \le s \le M_{n,D}$). For each $j$, choose a $K$-basis $e_{j,1}, \dots, e_{j,t_j}$ ($t_j \le M_{n,D}$) of $\operatorname{span}_K\{c_{j,\alpha} : \alpha \in \mathcal{M}_{n,D}\} \subset \mathbb{C}$, write $c_{j,\alpha} = \sum_{u=1}^{t_j} a_{j,u,\alpha} e_{j,u}$ ($a_{j,u,\alpha} \in K$), and set $g_{j,u}(x) := \sum_{\alpha \in \mathcal{M}_{n,D}} a_{j,u,\alpha} x^\alpha \in K[x_1, \dots, x_n]$. Then $f_j = \sum_{u=1}^{t_j} e_{j,u} g_{j,u}$ yields $X_K \subseteq X$, while $K$-linear independence of $\{e_{j,u}\}$ gives $X_K(\mathbb{C}) \cap (K^\times)^n = X(\mathbb{C}) \cap (K^\times)^n$ with $Q = \sum_j t_j \le M_{n,D}^2$.
+\end{proof}
+
+\begin{lemma}[Hadamard--Smith bound for monomial kernel components]\label{lem:smith}
+Let $B \in M_{q \times n}(\mathbb{Z})$ have every row of the form $\alpha - \beta$ with $\alpha, \beta \in \mathcal{M}_{n,D}$. For the monomial homomorphism $\phi_B : \mathbb{G}_{m,\mathbb{C}}^n \to \mathbb{G}_{m,\mathbb{C}}^q$ with kernel $G_B := \ker(\phi_B)$ and identity component $G_B^\circ$, the component index satisfies
+\[
+[G_B : G_B^\circ] \;\le\; 2^{n/2} D^n.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\rho := \operatorname{rank}(B) \in \{0, \dots, n\}$ (trivial if $\rho = 0$). By Smith normal form over $\mathbb{Z}$, $U B V = \operatorname{diag}(s_1, \dots, s_\rho, 0, \dots, 0)$ with $s_1 \mid \cdots \mid s_\rho$, so $G_B \cong \mu_{s_1} \times \cdots \times \mu_{s_\rho} \times \mathbb{G}_{m,\mathbb{C}}^{n-\rho}$ and $[G_B : G_B^\circ] = s_1 \cdots s_\rho \le |\det B_0|$ for any nonsingular $\rho \times \rho$ submatrix $B_0$ of $B$. Each row $\alpha - \beta$ has $\|\alpha - \beta\|_2^2 \le \sum \alpha_k^2 + \sum \beta_k^2 \le (\sum \alpha_k)^2 + (\sum \beta_k)^2 \le 2 D^2$, so Hadamard's inequality gives $|\det B_0| \le (\sqrt{2}\, D)^\rho \le 2^{n/2} D^n$.
+\end{proof}
+
+\begin{lemma}[Uniform projective degree bound for maximal subtorus translates]\label{lem:max-deg}
+Let $X \subset \mathbb{G}_{m,\mathbb{C}}^n$ be nonempty and Zariski-closed with $\deg(\overline{X}) \le D$, and let $g H \subseteq X$ be any maximal translate of a connected algebraic subtorus $H \subset \mathbb{G}_{m,\mathbb{C}}^n$ contained in $X$. Then $\deg(\overline{g H}) \le D^{\operatorname{codim}(H)} \le D^n$.
+\end{lemma}
+
+\begin{proof}
+If $H = \mathbb{G}_{m,\mathbb{C}}^n$, $\deg(\mathbb{P}^n) = 1 = D^0$. Otherwise apply Lemma~\ref{lem:eq-deg} to cut out $X$ by $f_j(x) = \sum_{\alpha \in S_j'} c_{j,\alpha} x^\alpha$ ($1 \le j \le s$, $S_j' \subseteq \mathcal{M}_{n,D}$, $c_{j,\alpha} \in \mathbb{C}^\times$). Partition each $S_j'$ into equivalence classes $C$ under restriction of characters to $H$; by linear independence of distinct characters on $H$, $f_j(g h) = 0$ for all $h \in H$ implies $\sum_{\alpha \in C} c_{j,\alpha} g^\alpha = 0$ for every $j$ and class $C$.
+
+Let $\mathcal{R} \subset \mathbb{Z}^n$ be all within-class differences $\alpha - \beta$, put $k := \dim_{\mathbb{Q}} \operatorname{span}_{\mathbb{Q}}(\mathcal{R})$, and choose a $\mathbb{Q}$-basis $b_i = \alpha_i - \beta_i \in \mathcal{R}$ ($1 \le i \le k$). Put $G_0 := \{y \in \mathbb{G}_{m,\mathbb{C}}^n : y^{b_i} = 1\ (1 \le i \le k)\}$ and $T := G_0^\circ$ (codimension $k$). Then $H \subseteq T$; conversely, every $v \in \mathcal{R}$ has a positive multiple in $\mathbb{Z} b_1 + \cdots + \mathbb{Z} b_k$, so $\chi_v|_T = 1$ by connectedness of $T$, giving $g T \subseteq X$ and hence $T = H$ by maximality ($\operatorname{codim}(H) = k$). Homogenizing the $k$ binomials $y^{\alpha_i} - g^{\alpha_i - \beta_i} y^{\beta_i} = 0$ yields $k$ hypersurfaces $V_1, \dots, V_k \subset \mathbb{P}_{\mathbb{C}}^n$ of degrees $d_i \le D$ whose intersection $V_{\cap} := \bigcap_{i=1}^k V_i$ satisfies $V_{\cap} \cap \mathbb{G}_{m,\mathbb{C}}^n = g \cdot G_0$, making $\overline{g H}$ an irreducible component of $V_{\cap}$. By the refined B\'ezout inequality~\cite[Example~8.4.6]{Ful98}, $\deg(\overline{g H}) \le \prod_{i=1}^k d_i \le D^k \le D^n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:ml}}{1.3} and \texorpdfstring{$S$}{S}-unit / Laurent corollaries}\label{sec:ml-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ml}]
+Assume $(a \cdot \Gamma) \cap X(\mathbb{C}) \neq \emptyset$ (else $L = 0$). Apply Lemma~\ref{lem:descent} to obtain $Q \le M_{n,D}^2$ nonzero polynomials $g_q(x) = \sum_{\alpha \in S_q} a_{q,\alpha} x^\alpha \in K[x_1, \dots, x_n]$ ($S_q \subseteq \mathcal{M}_{n,D}$, $|S_q| \ge 2$, $a_{q,\alpha} \in K^\times$) cutting out $X_K \subseteq X$ with $X_K(\mathbb{C}) \cap (K^\times)^n = X(\mathbb{C}) \cap (K^\times)^n$ (if $Q = 0$, $X = \mathbb{G}_m^n$ and $L = 1$).
+
+For every $x \in (a \cdot \Gamma) \cap X(\mathbb{C})$ and each $q$, decompose $S_q$ into a partition $\mathcal{P}_q$ of minimal vanishing blocks $B \in \mathcal{P}_q$ ($\sum_{\alpha \in B} a_{q,\alpha} x^\alpha = 0$ with no proper nonempty vanishing subblock, so $|B| \ge 2$). The number of such \emph{minimal vanishing profiles} $\mathcal{P} = (\mathcal{P}_1, \dots, \mathcal{P}_Q)$ is at most $\mathrm{Bell}(M_{n,D})^Q \le M_{n,D}^{M_{n,D}^3}$.
+
+Fix one profile $\mathcal{P}$, put $T(\mathcal{P}) := \sum_{q=1}^Q |\mathcal{P}_q| \le \lfloor M_{n,D}^3 / 2 \rfloor$, and set $\varepsilon_1 := \varepsilon / T(\mathcal{P}) \in \mathbb{Q}_{>0}$. In each block $B \in \mathcal{P}_q$, pick $\alpha_0(q, B) \in B$ and put $B^\circ := B \setminus \{\alpha_0\}$, $m_{q,B} := |B^\circ| \in \{1, \dots, M_{n,D} - 1\}$. Dividing $\sum_{\alpha \in B} a_{q,\alpha} x^\alpha = 0$ by $-a_{q,\alpha_0} x^{\alpha_0}$ gives the non-degenerate $m_{q,B}$-variable equation
+\[
+\sum_{\alpha \in B^\circ} \Bigl(-\frac{a_{q,\alpha}}{a_{q,\alpha_0}}\Bigr) x^{\alpha - \alpha_0} \;=\; 1
+\]
+in a fixed coset of the homomorphic image $\Gamma_{q,B} \subset (K^\times)^{m_{q,B}}$ of $\Gamma$ (rank $\le r$). By Theorem~\ref{thm:mt1} (with $C_{\mathrm{eq}}(1, d, \varepsilon_1) := 1$), at most $C_{\mathrm{eq}}(m_{q,B}, d, \varepsilon_1)\exp(\varepsilon_1 r)$ ratio tuples $\lambda_{q,B} := (x^{\alpha - \alpha_0})_{\alpha \in B^\circ}$ occur. Multiplying across all $T(\mathcal{P})$ blocks yields at most $\widetilde{C}(n, D, d, \varepsilon)\exp(\varepsilon r)$ combined ratio tuples $\lambda = (\lambda_{q,B})$, where
+\[
+\widetilde{C}(n, D, d, \varepsilon) \;:=\; \Bigl(\max_{\substack{1 \le m \le M_{n,D}-1 \\ 1 \le T \le \lfloor M_{n,D}^3/2 \rfloor}} \max\{1,\, C_{\mathrm{eq}}(m, d, \varepsilon/T)\}\Bigr)^{\lfloor M_{n,D}^3/2 \rfloor}.
+\]
+
+For each realized pair $(\mathcal{P}, \lambda)$ (witnessed by $x_0 \in (a \cdot \Gamma) \cap X(\mathbb{C})$), the locus
+\[
+\mathcal{L}(\mathcal{P}, \lambda) \;:=\; \bigl\{y \in \mathbb{G}_{m,\mathbb{C}}^n : y^{\alpha - \alpha_0(q,B)} = \lambda_{q,B,\alpha}\ (\forall\, q, B, \alpha \in B^\circ)\bigr\}
+\]
+satisfies $\mathcal{L}(\mathcal{P}, \lambda) \subseteq X_K \subseteq X$ (each block sum scales by $y^{\alpha_0} x_0^{-\alpha_0}$ and vanishes) and equals $x_0 \cdot G_{\mathcal{P}}$, where $G_{\mathcal{P}}$ is the monomial kernel of the exponent differences $\alpha - \alpha_0(q, B)$. By Lemma~\ref{lem:smith}, $x_0 \cdot G_{\mathcal{P}}$ decomposes into at most $2^{n/2} D^n$ cosets of $H_{\mathcal{P}} := G_{\mathcal{P}}^\circ$. Keeping only cosets meeting $a \cdot \Gamma$ and choosing $g_\ell \in a \cdot \Gamma$ in each covers $(a \cdot \Gamma) \cap X(\mathbb{C})$ by at most
+\[
+L \;\le\; \max\bigl\{1,\, 2^{n/2} D^n M_{n,D}^{M_{n,D}^3} \widetilde{C}(n, D, d, \varepsilon)\bigr\} \exp(\varepsilon r) \;=:\; C_{\mathrm{ML}}(n, D, d, \varepsilon)\exp(\varepsilon r)
+\]
+connected-subtorus translates $g_\ell H_\ell \subseteq X$.
+
+Finally, let $P \cdot H \subseteq X$ be \emph{any} maximal connected-subtorus translate meeting $a \cdot \Gamma$ at $P \in (a \cdot \Gamma) \cap (P \cdot H)$. Partitioning each complex defining polynomial $f_j$ of Lemma~\ref{lem:descent} into $H$-character classes $C$ gives $\sum_{\alpha \in C} c_{j,\alpha} P^\alpha = 0$ by linear independence of characters on $H$, and descending along the $K$-basis $\{e_{j,u}\}$ yields $\sum_{\alpha \in C} a_{j,u,\alpha} P^\alpha = 0$ for every $g_q = g_{j,u}$ and every class $C$. Refining each nonempty $S_q \cap C$ into minimal vanishing blocks for $P$ produces a valid profile $\mathcal{P}$ realized by $P$ in which every block lies in a single $H$-character class; hence $H \subseteq G_{\mathcal{P}}^\circ = H_{\mathcal{P}}$ and $P \cdot H \subseteq P \cdot H_{\mathcal{P}} \subseteq \mathcal{L}(\mathcal{P}, \lambda) \subseteq X$, forcing $P \cdot H = P \cdot H_{\mathcal{P}}$ by maximality. Thus every maximal translate meeting $a \cdot \Gamma$ appears verbatim among the constructed translates. Retaining only the maximal ones (and removing duplicates) gives the complete list of all maximal translates meeting $a \cdot \Gamma$, with count at most $C_{\mathrm{ML}}\exp(\varepsilon r)$ and total projective degree at most $D^n C_{\mathrm{ML}}\exp(\varepsilon r)$ by Lemma~\ref{lem:max-deg}.
+\end{proof}
+
+\begin{corollary}[$S$-unit and Laurent-polynomial forms]\label{cor:ml-cor}
+Assuming Theorem~\ref{thm:vojta}, let $n, D, d \ge 1$ and $\varepsilon \in \mathbb{Q}_{>0}$.
+\begin{enumerate}
+\item For any number field $K \subset \mathbb{C}$ with $[K:\mathbb{Q}] \le d$, any finite set $S$ of finite places of $K$ with $|S| \le s$, any $a \in (K^\times)^n$, and any closed $X \subset \mathbb{G}_{m,\mathbb{C}}^n$ with $\deg(\overline{X}) \le D$, the intersection $(a \cdot (\mathcal{O}_{K,S}^\times)^n) \cap X(\mathbb{C})$ is covered by at most $C_{\mathrm{ML}, S}(n, D, d, \varepsilon)\exp(\varepsilon s)$ maximal cosets $g_\ell H_\ell \subseteq X$ meeting $a \cdot (\mathcal{O}_{K,S}^\times)^n$.
+\item For any $D_0 \ge 1$, if $X \subset \mathbb{G}_{m,\mathbb{C}}^n$ is cut out by complex Laurent polynomials with all exponents in $[-D_0, D_0]^n$, then $(a \cdot \Gamma) \cap X(\mathbb{C})$ is covered by at most $C_{\mathrm{ML}}^{\mathrm{Laur}}(n, D_0, d, \varepsilon)\exp(\varepsilon r)$ maximal cosets $g_\ell H_\ell \subseteq X$ meeting $a \cdot \Gamma$, with both constants effectively computable.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(1) follows from Theorem~\ref{thm:ml} with tolerance $\varepsilon/n$ and $\operatorname{rank}((\mathcal{O}_{K,S}^\times)^n) \le n(s + d - 1)$. For~(2), multiplying by $(x_1 \cdots x_n)^{D_0}$ places all defining equations inside the box $[0, 2D_0]^n$ of size $(2D_0 + 1)^n$, and repeating Lemmas~\ref{lem:descent}--\ref{lem:smith} (with $[G_B : G_B^\circ] \le (2\sqrt{n}\, D_0)^n$) and the proof of Theorem~\ref{thm:ml} yields the bound.
+\end{proof}
+
+
+\section{Near-maximal iterated sumsets and necessity of bounded field degree}\label{sec:sumsets}
+
+Recall from Section~\ref{sec:main-theorems} that for a finite set $A \subset \mathbb{R}_{>0}$ and an integer $h \ge 2$, the $h$-fold additive energy $E_h(A)$ splits as $E_h(A) = E_h^{\mathrm{triv}}(A) + E_h^{\mathrm{nt}}(A)$, where the trivial contribution $E_h^{\mathrm{triv}}(A) \le h!\, |A|^h$ counts tuples with $\{a_1, \dots, a_h\} = \{b_1, \dots, b_h\}$ as multisets.
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:sumsets}}{1.4}}\label{sec:sumsets-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sumsets}]
+The case $N = 1$ is trivial; assume $N \ge 2$. First, part~(2) follows from part~(1): letting $m(s) \ge 1$ be the number of unordered $h$-element multisets from $A$ summing to $s \in hA$, we have
+\[
+\binom{N + h - 1}{h} - |hA| \;=\; \sum_{s \in hA} (m(s) - 1) \;\le\; \frac{1}{2} \sum_{s \in hA} m(s)(m(s) - 1) \;\le\; \frac{1}{2} E_h^{\mathrm{nt}}(A),
+\]
+since each ordered pair of distinct multisets with the same sum yields at least one ordered nontrivial tuple in $E_h^{\mathrm{nt}}(A)$.
+
+To prove~(1), take any nontrivial tuple $(a_1, \dots, a_h, b_1, \dots, b_h) \in A^{2h}$ counted in $E_h^{\mathrm{nt}}(A)$, and set $z_i := +a_i$ ($1 \le i \le h$) and $z_i := -b_{i-h}$ ($h + 1 \le i \le 2h$), so $\sum_{i=1}^{2h} z_i = 0$ with $|z_i| \in A \subset \Gamma_A \cap \mathbb{R}_{>0}$. Choose a minimal vanishing partition $\mathcal{P}$ of $\{1, \dots, 2h\}$ for $\sum_{i=1}^{2h} z_i = 0$. Every block $B \in \mathcal{P}$ satisfies $|B| \ge 2$. If $|B| = 2$ for every $B \in \mathcal{P}$, positivity of $A$ forces each block to pair one $+a_i$ with one $-b_j$ such that $a_i = b_j$, forcing $\{a_1, \dots, a_h\} = \{b_1, \dots, b_h\}$ as multisets and contradicting nontriviality. Hence some block has size $\ge 3$, so $2h \ge 3 + 2(k - 1)$ and the block count $k := |\mathcal{P}|$ satisfies $k \le h - 1$.
+
+Fix such a partition $\mathcal{P}$ with $k \le h - 1$ blocks, and put $\varepsilon_0 := \delta / ((2h - 1) C) \in \mathbb{Q}_{>0}$. In each block $B \in \mathcal{P}$, pick a reference index $i_0(B) \in B$, set $B^\circ := B \setminus \{i_0\}$ and $m_B := |B^\circ| \in \{1, \dots, 2h - 1\}$ (so $\sum_{B \in \mathcal{P}} m_B = 2h - k \le 2h - 1$). Dividing $\sum_{i \in B} z_i = 0$ by $-z_{i_0}$ gives the non-degenerate $m_B$-variable equation
+\[
+\sum_{i \in B^\circ} \sigma_{B, i}\, \frac{|z_i|}{|z_{i_0}|} \;=\; 1, \qquad \sigma_{B, i} := -\operatorname{sgn}(z_i / z_{i_0}) \in \{+1, -1\},
+\]
+in a fixed sign coset of $\Gamma_A^{m_B}$, which has rank $m_B r \le m_B C \log N$. By Theorem~\ref{thm:mt1} (with $C_{\mathrm{eq}}(1, d, \varepsilon_0) = 1$), at most $C_{\mathrm{eq}}(m_B, d, \varepsilon_0)\exp(\varepsilon_0 m_B r)$ ratio tuples $(|z_i|/|z_{i_0}|)_{i \in B^\circ}$ occur. Multiplying over all $k$ blocks yields at most
+\[
+\widetilde{C}_1(h, d, C, \delta)\, \exp\!\bigl(\varepsilon_0 (2h - 1) C \log N\bigr) \;=\; \widetilde{C}_1(h, d, C, \delta)\, N^\delta
+\]
+simultaneous within-block ratio tuples, where
+\[
+\widetilde{C}_1(h, d, C, \delta) \;:=\; \max_{1 \le m \le 2h - 1} \max\bigl\{1,\, C_{\mathrm{eq}}(m, d, \varepsilon_0)\bigr\}^{h - 1}.
+\]
+Specifying the $k \le h - 1$ reference values $|z_{i_0(B)}| \in A$ (at most $N^{h - 1}$ choices) determines the entire tuple uniquely. Summing over at most $\mathrm{Bell}(2h)$ partitions gives $E_h^{\mathrm{nt}}(A) \le C_{\mathrm{sum}}(h, d, C, \delta)\, N^{h - 1 + \delta}$ with $C_{\mathrm{sum}} := \mathrm{Bell}(2h)\, \widetilde{C}_1$.
+\end{proof}
+
+
+\subsection{Comparison with prior bounds and necessity of bounded field degree}\label{sec:calibration}
+
+Three comparisons place Theorems~\ref{thm:mt1}, \ref{thm:ml}, and~\ref{thm:sumsets} in context:
+\begin{enumerate}
+\item \emph{Subexponential improvement in bounded degree.} Over arbitrary characteristic-zero fields, Evertse--Schlickewei--Schmidt~\cite[Theorem~1.1]{ESS02} proved $\exp((6n)^{3n}(r + 1))$ (refined by Amoroso--Viada~\cite{AV09} to $(8n)^{4n^4(n+r+1)}$), and Han--Luo--Yu~\cite[Theorem~1.1]{HLY26} proved $c(g + t, D)^{r+1}$ for uniform semiabelian Mordell--Lang (with abelian dimension $g$ and toric dimension $t$). In the additive regime $r \le C \log N$ of Theorem~\ref{thm:sumsets}, any exponential bound $B^r$ gives $N^{C \log B}$, which becomes trivial as soon as $C \ge 2h/\log B$; our subexponential bound $C_{\mathrm{eq}}\exp(\varepsilon r)$ turns $r \le C \log N$ into $N^\delta$ for arbitrarily large $C$ and arbitrarily small $\delta > 0$.
+\item \emph{Necessity of bounded field degree in many variables~\cite{BSSZ26}.} For sufficiently many variables $n \ge k_0$ (and large $h$ in Theorem~\ref{thm:sumsets}), the bound $[K:\mathbb{Q}] \le d$ cannot be omitted. Specifically, along infinitely many degrees $d \to \infty$, Bloom--Sawin--Schildkraut--Zhelezov~\cite[Theorems~1.5 and~6.2]{BSSZ26} construct, for every $n$ above an absolute constant, subgroups $\Gamma \le \mathbb{R}^\times$ of rank at most $d$ (realized in degree-$d$ number fields in the proof of~\cite[Theorem~6.2]{BSSZ26}) admitting exponentially many non-degenerate solutions to $n$-variable linear equations; moreover,~\cite[Theorems~1.6 and~6.3]{BSSZ26} produce an integer $k_0 \ge 2$, a constant $c_0 > 1$, and number fields $K$ of infinitely many degrees $d \to \infty$ in which $x_1 + \cdots + x_{k_0} = 1$ has at least $c_0^d$ non-degenerate unit solutions in $(\mathcal{O}_K^\times)^{k_0}$ (rank $\le k_0(d - 1)$). Putting $m := n - k_0 + 1 \ge 1$ and splitting the last coordinate as $x_{k_0} \mapsto (x_{k_0}/m, \dots, x_{k_0}/m)$ in a coset of the same rank extends this exponential lower bound to every $n \ge k_0$ with no solutions lost: any proper subsum $\sum_{i \in I'} x_i + (j/m) x_{k_0} = 0$ ($1 \le j \le m - 1$) would force $\sum_{i \in I'} (x_i / x_{k_0}) = -j/m \in \mathcal{O}_K \cap (\mathbb{Q} \setminus \mathbb{Z}) = \emptyset$, while $j \in \{0, m\}$ reduces to a proper subsum of $x_1 + \cdots + x_{k_0} = 1$, ruling out degree-independent subexponential bounds in Theorems~\ref{thm:mt1} and~\ref{thm:ml} (since on $X = \{x_1 + \cdots + x_n = 1\}$, linear independence of characters implies every non-degenerate solution is its own $0$-dimensional maximal translate). Likewise, for a sufficiently large parameter $\Lambda$ (with $c' \Lambda > 1$) and absolute constants $c', C' > 0$, the unit construction in the proof of~\cite[Theorem~6.2]{BSSZ26} produces positive sets $A \subset \mathcal{O}_K^\times \cap \mathbb{R}_{>0}$ of size $N \ge (c' \Lambda)^{d-1}$ and multiplicative rank $\le d - 1 = O_\Lambda(\log N)$ satisfying $|hA| \le (C' h e^\Lambda)^d$; choosing $h$ large enough that $C' h e^\Lambda < (c' \Lambda)^{h - 1}$ then yields $|hA| = o(N^{h-1})$ along $d \to \infty$ (cf.\ also $|hA| \le N^{c\log h/\log\log h}$ in~\cite[Theorem~1.4]{BSSZ26}), refuting any degree-independent analogue of Theorem~\ref{thm:sumsets}.
+\item \emph{Subexponential lower bounds in bounded degree~\cite{KS07,ESS02}.} Already for $K = \mathbb{Q}$ ($d = 1$) and $n = 2$, Konyagin--Soundararajan~\cite[Theorem~1]{KS07} (improving Erd\H{o}s--Stewart--Tijdeman~\cite{EST88}, who obtained $\exp((4 - o(1))\sqrt{s/\log s})$) produced $S$-unit equations $u + v = 1$ with at least $\exp(s^{2 - \sqrt{2} - \eta})$ solutions in $\mathcal{O}_{\mathbb{Q}, S}^\times$. Embedding $(u, v) \mapsto (u, v/(n-1), \dots, v/(n-1))$ into $x_1 + \cdots + x_n = 1$ inside the coset $(1, 1/(n-1), \dots, 1/(n-1)) \cdot \Gamma$ of the rank-$2s$ subgroup $\Gamma := \{(u, v, \dots, v) : u, v \in \mathcal{O}_{\mathbb{Q},S}^\times\}$ (discarding at most $2(n - 2)$ degenerate solutions: $u/v = -j/(n-1)$ for subsums without $u_0 = -1$ and $v = (n - 1)/j$ for subsums with $u_0 = -1$, $1 \le j \le n - 2$) extends this lower bound to every $n \ge 2$; for general $n \ge 2$ over $\mathbb{Q}$, Evertse--Schlickewei--Schmidt~\cite[\S 1]{ESS02} also note the stronger subexponential lower bound $\exp(c_n (r/\log r)^{1 - 1/n})$ ($c_n > 0$). Thus for every fixed $n \ge 2$ and bounded $[K:\mathbb{Q}] \le d$, the true worst-case count for Theorems~\ref{thm:mt1} and~\ref{thm:ml} is superpolynomial yet $O_{n,d,\varepsilon}(\exp(\varepsilon r))$ for every $\varepsilon > 0$.
+\end{enumerate}
+
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:mt1}, \ref{thm:ml}, and~\ref{thm:sumsets} improve the exponential upper bounds of Evertse--Schlickewei--Schmidt~\cite{ESS02}, R\'emond~\cite{Rem02}, and Amoroso--Viada~\cite{AV09} (and the toric slice of Han--Luo--Yu~\cite{HLY26}) to effective subexponential bounds $\exp(\varepsilon r)$ in every number of variables $n \ge 2$ over bounded-degree number fields $[K:\mathbb{Q}] \le d$, while establishing near-maximal iterated sumsets in sharp contrast to the growing-degree constructions of Bloom--Sawin--Schildkraut--Zhelezov~\cite{BSSZ26}. Three structural features of our argument mark where the present method stops and point naturally to three open questions, followed by a conjecture on the optimal growth rate.
+
+First, our global preparation (Proposition~\ref{prop:global-prep}) bounds $d(F) \le 3d\, H(x)$ and pigeonholes over subfields of $K$ at cost $d^d$, so every constant depends intrinsically on the degree bound $d$. While this dependence is unavoidable for $n \ge k_0$ by~\cite[Theorem~6.3]{BSSZ26}, it leaves open whether small fixed numbers of variables behave uniformly in the field degree:
+
+\begin{question}[Small numbers of variables in unbounded degree]\label{oq:small-n}
+For fixed $n \ge 2$ below the known counterexample range of~\cite[Theorem~6.3]{BSSZ26} (in particular $n = 2$), does the non-degenerate unit equation $x_1 + \cdots + x_n = 1$ in a rank-$r$ subgroup $\Gamma \subset (\overline{\mathbb{Q}}^\times)^n$ admit a subexponential bound $C(n, \varepsilon)\exp(\varepsilon r)$ independent of the field degree?
+\end{question}
+
+Second, our relative Wronskian construction (Theorem~\ref{thm:wronskian}) relies directly on the linear coordinate relation $\sum_{j=0}^n u_j = 0$ on the torus hyperplane $X_n \subset \mathbb{P}^n$ and its logarithmic differentials $d\log u_j$. Extending effective subexponential uniformity beyond algebraic tori to general semiabelian varieties of abelian dimension $g$ and toric dimension $t$ requires replacing torus logarithmic differentials by invariant differentials on abelian factors:
+
+\begin{question}[Uniform Mordell--Lang for semiabelian varieties]\label{oq:semiabelian}
+Does the uniform semiabelian Mordell--Lang bound of Han--Luo--Yu~\cite{HLY26} improve from non-explicit exponential $c(g + t, D)^{r+1}$ to effective subexponential $C(g, t, D, d, \varepsilon)\exp(\varepsilon r)$ for subvarieties of semiabelian varieties over number fields of bounded degree $[K:\mathbb{Q}] \le d$?
+\end{question}
+
+Third, every result above passes through Theorem~\ref{thm:vojta} ({\cite[\S 1.1, Theorem~A]{OAI26}}) and produces algorithmically computable constants via terminating Gr\"obner-elimination and model-enumeration searches rather than closed-form expressions, raising the question of direct or quantitative methods:
+
+\begin{question}[Direct proofs and explicit quantitative dependence]\label{oq:direct}
+Can the subexponential bound $\exp(o(r))$ for $n$-variable unit equations over bounded-degree number fields be proved directly without Theorem~\ref{thm:vojta} (for example via an effective refinement of the Subspace Theorem), or with explicit elementary dependence on $n, d$, and $\varepsilon^{-1}$?
+\end{question}
+
+Finally, for $K = \mathbb{Q}$ and $n = 2$, Erd\H{o}s, Stewart, and Tijdeman~\cite{EST88} already conjectured an upper bound of $\exp(s^{2/3 + \varepsilon})$, and Konyagin--Soundararajan~\cite{KS07} showed that any exponent $\theta$ must satisfy $\theta \ge 2 - \sqrt{2}$. Together with Theorem~\ref{thm:mt1}, these motivate the conjecture that the same stretched-exponential upper scale persists in every number of variables and bounded field degree:
+
+\begin{conjecture}[Stretched-exponential growth scale, cf.~\cite{EST88}]\label{conj:stretched}
+For every fixed $n \ge 2$ and degree bound $d \ge 1$, there exists an exponent $\theta(n, d) \in (0, 1)$ such that the worst-case number of non-degenerate solutions to $a_1 x_1 + \cdots + a_n x_n = 1$ in a rank-$r$ subgroup $\Gamma \subset (K^\times)^n$ over a number field $K$ with $[K:\mathbb{Q}] \le d$ grows at most like $\exp(O_{n,d}(r^{\theta(n, d)}))$ as $r \to \infty$.
+\end{conjecture}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{AV09}
+F.~Amoroso and E.~Viada,
+\emph{Small points on subvarieties of a torus},
+Duke Math.\ J.\ \textbf{150} (2009), no.~3, 407--442.
+\url{https://doi.org/10.1215/00127094-2009-056}
+
+\bibitem{BS96}
+F.~Beukers and H.~P. Schlickewei,
+\emph{The equation $x + y = 1$ in finitely generated groups},
+Acta Arith.\ \textbf{78} (1996), no.~2, 189--199.
+\url{https://doi.org/10.4064/aa-78-2-189-199}
+
+\bibitem{BVP15}
+E.~Bierstone and F.~Vera Pacheco,
+\emph{Desingularization preserving stable simple normal crossings},
+Israel J.\ Math.\ \textbf{206} (2015), no.~1, 233--280.
+\url{https://doi.org/10.1007/s11856-015-1151-2}
+
+\bibitem{BSSZ26}
+T.~F. Bloom, W.~Sawin, C.~Schildkraut, and D.~Zhelezov,
+\emph{The sum-product conjecture is false for real numbers},
+preprint (2026), arXiv:2605.28781.
+\url{https://arxiv.org/abs/2605.28781}
+
+\bibitem{BG06}
+E.~Bombieri and W.~Gubler,
+\emph{Heights in Diophantine Geometry},
+New Mathematical Monographs, vol.~4, Cambridge Univ.\ Press, Cambridge, 2006.
+\url{https://doi.org/10.1017/CBO9780511542879}
+
+\bibitem{EST88}
+P.~Erd\H{o}s, C.~L. Stewart, and R.~Tijdeman,
+\emph{Some diophantine equations with many solutions},
+Compositio Math.\ \textbf{66} (1988), no.~1, 37--56.
+
+\bibitem{Eve84}
+J.-H. Evertse,
+\emph{On equations in $S$-units and the Thue--Mahler equation},
+Invent.\ Math.\ \textbf{75} (1984), no.~3, 561--584.
+\url{https://doi.org/10.1007/BF01388644}
+
+\bibitem{ESS02}
+J.-H. Evertse, H.~P. Schlickewei, and W.~M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative group},
+Ann.\ of Math.\ (2) \textbf{155} (2002), no.~3, 807--836.
+\url{https://doi.org/10.2307/3062133}
+
+\bibitem{Ful98}
+W.~Fulton,
+\emph{Intersection Theory},
+2nd ed., Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~2, Springer-Verlag, Berlin, 1998.
+\url{https://doi.org/10.1007/978-1-4612-1700-8}
+
+\bibitem{GTZ88}
+P.~Gianni, B.~Trager, and G.~Zacharias,
+\emph{Gr\"obner bases and primary decomposition of polynomial ideals},
+J.\ Symbolic Comput.\ \textbf{6} (1988), no.~2--3, 149--167.
+\url{https://doi.org/10.1016/S0747-7171(88)80040-3}
+
+\bibitem{EGAIV2}
+A.~Grothendieck (with J.~Dieudonn\'e),
+\emph{\'El\'ements de g\'eom\'etrie alg\'ebrique IV: \'Etude locale des sch\'emas et des morphismes de sch\'emas (Seconde partie)},
+Publ.\ Math.\ IH\'ES \textbf{24} (1965), 5--231.
+\url{https://doi.org/10.1007/BF02684322}
+
+\bibitem{EGAIV3}
+A.~Grothendieck (with J.~Dieudonn\'e),
+\emph{\'El\'ements de g\'eom\'etrie alg\'ebrique IV: \'Etude locale des sch\'emas et des morphismes de sch\'emas (Troisi\`eme partie)},
+Publ.\ Math.\ IH\'ES \textbf{28} (1966), 5--255.
+\url{https://doi.org/10.1007/BF02684343}
+
+\bibitem{HLY26}
+Z.~Han, W.~Luo, and J.~Yu,
+\emph{Uniform Mordell--Lang conjecture for semiabelian varieties},
+preprint (2026), arXiv:2609.17233.
+\url{https://arxiv.org/abs/2609.17233}
+
+\bibitem{Hei83}
+J.~Heintz,
+\emph{Definability and fast quantifier elimination in algebraically closed fields},
+Theoret.\ Comput.\ Sci.\ \textbf{24} (1983), no.~3, 239--277.
+\url{https://doi.org/10.1016/0304-3975(83)90002-6}
+
+\bibitem{Her26}
+G.~Hermann,
+\emph{Die Frage der endlich vielen Schritte in der Theorie der Polynomideale},
+Math.\ Ann.\ \textbf{95} (1926), 736--788.
+\url{https://doi.org/10.1007/BF01206635}
+
+\bibitem{HS00}
+M.~Hindry and J.~H. Silverman,
+\emph{Diophantine Geometry: An Introduction},
+Graduate Texts in Mathematics, vol.~201, Springer-Verlag, New York, 2000.
+\url{https://doi.org/10.1007/978-1-4612-1210-2}
+
+\bibitem{KS07}
+S.~V. Konyagin and K.~Soundararajan,
+\emph{Two $S$-unit equations with many solutions},
+J.\ Number Theory \textbf{124} (2007), no.~1, 193--199.
+\url{https://doi.org/10.1016/j.jnt.2006.07.017}
+
+\bibitem{MOS26}
+A.~Manning, A.~Ostafe, and I.~E. Shparlinski,
+\emph{Counting matrices over finite rank multiplicative groups},
+Pacific J.\ Math.\ \textbf{340} (2026), no.~1, 115--138.
+\url{https://doi.org/10.2140/pjm.2026.340.115}
+
+\bibitem{Mat89}
+H.~Matsumura,
+\emph{Commutative Ring Theory},
+Cambridge Studies in Advanced Mathematics, vol.~8, Cambridge Univ.\ Press, Cambridge, 1989.
+
+\bibitem{Mum70}
+D.~Mumford,
+\emph{Varieties defined by quadratic equations},
+in \emph{Questions on Algebraic Varieties} (C.I.M.E., III Ciclo, Varenna, 1969), Edizioni Cremonese, Rome, 1970, pp.~29--100.
+
+\bibitem{OAI26}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 11, 2026.
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+
+\bibitem{Rem02}
+G.~R\'emond,
+\emph{Sur les sous-vari\'et\'es des tores},
+Compositio Math.\ \textbf{134} (2002), no.~3, 337--366.
+\url{https://doi.org/10.1023/A:1020982431028}
+
+\bibitem{Sei74}
+A.~Seidenberg,
+\emph{Constructions in algebra},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{197} (1974), 273--313.
+\url{https://doi.org/10.1090/S0002-9947-1974-0349648-2}
+
+\bibitem{Sta}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+Tags 02LS, 0AY8, 0D4I.
+\url{https://stacks.math.columbia.edu}
+
+\bibitem{Voj98}
+P.~Vojta,
+\emph{A more general $abc$ conjecture},
+Int.\ Math.\ Res.\ Not.\ \textbf{1998} (1998), no.~21, 1103--1116.
+\url{https://doi.org/10.1155/S1073792898000658}
+
+\bibitem{Wlo05}
+J.~W\l odarczyk,
+\emph{Simple Hironaka resolution in characteristic zero},
+J.\ Amer.\ Math.\ Soc.\ \textbf{18} (2005), no.~4, 779--822.
+\url{https://doi.org/10.1090/S0894-0347-05-00493-5}
+
+\end{thebibliography}
+}
+
+\end{document}

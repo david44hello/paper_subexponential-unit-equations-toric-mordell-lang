@@ -1,0 +1,30 @@
+{
+  "challenge_module": "ToricUnitEquations.Challenge.Statements",
+  "solution_module": "ToricUnitEquations.Paper.Statements",
+  "theorem_names": [
+    "ToricUnitEquations.Paper.lemma_2_3_segre_add",
+    "ToricUnitEquations.Paper.lemma_2_3_exact_cancellation",
+    "ToricUnitEquations.Paper.lemma_2_4_monomial_span",
+    "ToricUnitEquations.Paper.lemma_2_4_discriminant_ineq",
+    "ToricUnitEquations.Paper.lemma_2_5_contact_compression",
+    "ToricUnitEquations.Paper.remark_2_7_delta_budget",
+    "ToricUnitEquations.Paper.proposition_2_6_global_prep",
+    "ToricUnitEquations.Paper.theorem_3_1_cofactor_proportionality",
+    "ToricUnitEquations.Paper.theorem_3_1_pole_cancellation",
+    "ToricUnitEquations.Paper.proposition_4_2_base_charge_ineq",
+    "ToricUnitEquations.Paper.proposition_4_3_amplification_core",
+    "ToricUnitEquations.Paper.proposition_4_4_greedy_anchor_cuts",
+    "ToricUnitEquations.Paper.lemma_5_4_variable_reduction",
+    "ToricUnitEquations.Paper.proposition_5_1_family_bound",
+    "ToricUnitEquations.Paper.theorem_1_1_unit_equations",
+    "ToricUnitEquations.Paper.corollary_1_2_s_unit_equations",
+    "ToricUnitEquations.Paper.lemma_6_2_K_basis_descent",
+    "ToricUnitEquations.Paper.lemma_6_3_hadamard_minor_bound",
+    "ToricUnitEquations.Paper.theorem_1_3_toric_mordell_lang",
+    "ToricUnitEquations.Paper.corollary_6_5_sunit_and_laurent_ml",
+    "ToricUnitEquations.Paper.theorem_1_4_iterated_sumsets",
+    "ToricUnitEquations.Paper.isolated_data_examples"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

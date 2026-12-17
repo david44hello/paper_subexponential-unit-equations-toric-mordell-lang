@@ -8,6 +8,7 @@
 \usepackage{tikz}
 \usetikzlibrary{patterns,arrows.meta}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \hypersetup{
   pdftitle={Breaking the Exponential Barrier for Unit Equations and Toric Mordell-Lang: Iterated Sumsets Are Near-Maximal},
@@ -43,13 +44,19 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.25\baselineskip}
 
 \begin{abstract}
-Building on the effective truncated Vojta inequality announced in the unrefereed December 2026 preprint of OpenAI, we prove effective subexponential upper bounds for unit and $S$-unit equations in arbitrarily many variables over number fields of bounded degree. For every $n \ge 2$, $d \ge 1$, and $\varepsilon > 0$, an $n$-variable unit equation over a number field of degree at most $d$ has at most $C(n, d, \varepsilon)\exp(\varepsilon r)$ non-degenerate solutions in any rank-$r$ multiplicative subgroup, improving the exponential bounds of Evertse, Schlickewei, and Schmidt across all $n \ge 2$. As applications, we obtain effective subexponential uniform toric Mordell--Lang bounds for bounded-degree complex subvarieties meeting cosets of bounded-degree finite-rank subgroups, and show that positive sets in bounded-degree real fields with logarithmic multiplicative rank have near-maximal $h$-fold sumsets ($h \ge 2$), contrasting with the growing-degree counterexamples of Bloom, Sawin, Schildkraut, and Zhelezov. The geometric input is an elementary relative Wronskian construction on fiber powers avoiding moduli theory and geometric exceptional loci.
+Building on the effective truncated Vojta inequality announced in the unrefereed December 2026 preprint of OpenAI, we prove effective subexponential upper bounds for unit and $S$-unit equations in arbitrarily many variables over number fields of bounded degree. For every $n \ge 2$, $d \ge 1$, and $\varepsilon > 0$, an $n$-variable unit equation over a number field of degree at most $d$ has at most $C(n, d, \varepsilon)\exp(\varepsilon r)$ non-degenerate solutions in any rank-$r$ multiplicative subgroup, improving the exponential bounds of Evertse, Schlickewei, and Schmidt across all $n \ge 2$. As applications, we obtain effective subexponential uniform toric Mordell--Lang bounds for bounded-degree complex subvarieties meeting cosets of bounded-degree finite-rank subgroups, and show that positive sets in bounded-degree real fields with logarithmic multiplicative rank have near-maximal $h$-fold sumsets ($h \ge 2$), contrasting with the growing-degree counterexamples of Bloom, Sawin, Schildkraut, and Zhelezov. The geometric input is an elementary relative Wronskian construction on fiber powers avoiding moduli theory and geometric exceptional loci. Elementary steps of the proofs are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\chronitem 2026-12-13, 08:40:28 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang}).
+\chronitem 2026-12-13, 08:46:17 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25148640}{doi:10.5281/zenodo.25148640} (latest version at \href{https://doi.org/10.5281/zenodo.25148639}{doi:10.5281/zenodo.25148639}).
+\chronitem 2026-12-13, 08:48:25 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01634v1}{hexagon:2612.01634v1} (published live at 09:17:38 UTC the same day).
+\chronitem 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean~4 formalization, released together with this version (\url{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/v2/lean}).}
+\footnotetext[2]{Elementary steps of the proofs in this paper are formalized in Lean~4 (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/v2/lean}). Details: there are 22 compared declarations. Thirteen use no extra input: Lemma~\ref{lem:segre}; Steps~1--2 of Lemma~\ref{lem:hadamard} (the monomial span and the scalar discriminant inequality); Lemma~\ref{lem:compression}; Remark~\ref{rem:delta}; Steps~1 and~3 of the proof of Theorem~\ref{thm:wronskian} (cofactor proportionality and scalar pole-order cancellation); the scalar charge inequality of Proposition~\ref{prop:base-charge}(1); the arithmetic amplification core of Proposition~\ref{prop:grid}; the covering count, prefix containment, and base-height bound of Proposition~\ref{prop:anchors}(2) and Corollary~\ref{cor:step}; Lemma~\ref{lem:descent}; and Lemma~\ref{lem:smith}. Eight derive results from explicitly stated inputs taken as hypotheses: Proposition~\ref{prop:global-prep}, Lemma~\ref{lem:var-drop}, Proposition~\ref{prop:family}, Theorem~\ref{thm:mt1}, Corollary~\ref{cor:sunit}, Theorem~\ref{thm:ml}, Corollary~\ref{cor:ml-cor}, and Theorem~\ref{thm:sumsets}, which uses only the bound of Theorem~\ref{thm:mt1}. Besides induction hypotheses and the bound of Theorem~\ref{thm:mt1}, the stated inputs are Theorem~\ref{thm:vojta} from~\cite{OAI26}, the classical $S$-unit rank bound and Smith-form minor covering, and the in-paper number-theoretic preparation, family stratification, and Lemmas~\ref{lem:eq-deg} and~\ref{lem:max-deg}; these remain outside the formalization, as does the algorithmic computability of the constants. One further declaration checks that four of the input data types are separately inhabited.}
 
 \section{Introduction and main results}\label{sec:intro}
 
@@ -1301,7 +1308,7 @@ For every fixed $n \ge 2$ and degree bound $d \ge 1$, there exists an exponent $
 \end{conjecture}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 {\raggedright
 \begin{thebibliography}{99}

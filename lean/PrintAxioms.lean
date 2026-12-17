@@ -1,0 +1,46 @@
+import ToricUnitEquations.Paper.Statements
+
+#check @ToricUnitEquations.Paper.lemma_2_3_segre_add
+#print axioms ToricUnitEquations.Paper.lemma_2_3_segre_add
+#check @ToricUnitEquations.Paper.lemma_2_3_exact_cancellation
+#print axioms ToricUnitEquations.Paper.lemma_2_3_exact_cancellation
+#check @ToricUnitEquations.Paper.lemma_2_4_monomial_span
+#print axioms ToricUnitEquations.Paper.lemma_2_4_monomial_span
+#check @ToricUnitEquations.Paper.lemma_2_4_discriminant_ineq
+#print axioms ToricUnitEquations.Paper.lemma_2_4_discriminant_ineq
+#check @ToricUnitEquations.Paper.lemma_2_5_contact_compression
+#print axioms ToricUnitEquations.Paper.lemma_2_5_contact_compression
+#check @ToricUnitEquations.Paper.remark_2_7_delta_budget
+#print axioms ToricUnitEquations.Paper.remark_2_7_delta_budget
+#check @ToricUnitEquations.Paper.proposition_2_6_global_prep
+#print axioms ToricUnitEquations.Paper.proposition_2_6_global_prep
+#check @ToricUnitEquations.Paper.theorem_3_1_cofactor_proportionality
+#print axioms ToricUnitEquations.Paper.theorem_3_1_cofactor_proportionality
+#check @ToricUnitEquations.Paper.theorem_3_1_pole_cancellation
+#print axioms ToricUnitEquations.Paper.theorem_3_1_pole_cancellation
+#check @ToricUnitEquations.Paper.proposition_4_2_base_charge_ineq
+#print axioms ToricUnitEquations.Paper.proposition_4_2_base_charge_ineq
+#check @ToricUnitEquations.Paper.proposition_4_3_amplification_core
+#print axioms ToricUnitEquations.Paper.proposition_4_3_amplification_core
+#check @ToricUnitEquations.Paper.proposition_4_4_greedy_anchor_cuts
+#print axioms ToricUnitEquations.Paper.proposition_4_4_greedy_anchor_cuts
+#check @ToricUnitEquations.Paper.lemma_5_4_variable_reduction
+#print axioms ToricUnitEquations.Paper.lemma_5_4_variable_reduction
+#check @ToricUnitEquations.Paper.proposition_5_1_family_bound
+#print axioms ToricUnitEquations.Paper.proposition_5_1_family_bound
+#check @ToricUnitEquations.Paper.theorem_1_1_unit_equations
+#print axioms ToricUnitEquations.Paper.theorem_1_1_unit_equations
+#check @ToricUnitEquations.Paper.corollary_1_2_s_unit_equations
+#print axioms ToricUnitEquations.Paper.corollary_1_2_s_unit_equations
+#check @ToricUnitEquations.Paper.lemma_6_2_K_basis_descent
+#print axioms ToricUnitEquations.Paper.lemma_6_2_K_basis_descent
+#check @ToricUnitEquations.Paper.lemma_6_3_hadamard_minor_bound
+#print axioms ToricUnitEquations.Paper.lemma_6_3_hadamard_minor_bound
+#check @ToricUnitEquations.Paper.theorem_1_3_toric_mordell_lang
+#print axioms ToricUnitEquations.Paper.theorem_1_3_toric_mordell_lang
+#check @ToricUnitEquations.Paper.corollary_6_5_sunit_and_laurent_ml
+#print axioms ToricUnitEquations.Paper.corollary_6_5_sunit_and_laurent_ml
+#check @ToricUnitEquations.Paper.theorem_1_4_iterated_sumsets
+#print axioms ToricUnitEquations.Paper.theorem_1_4_iterated_sumsets
+#check @ToricUnitEquations.Paper.isolated_data_examples
+#print axioms ToricUnitEquations.Paper.isolated_data_examples

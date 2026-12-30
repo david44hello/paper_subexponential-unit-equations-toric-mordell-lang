@@ -5,6 +5,10 @@
 \usepackage[noadjust]{cite}
 \usepackage[margin=1in]{geometry}
 \emergencystretch=1em
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
 \usepackage{tikz}
 \usetikzlibrary{patterns,arrows.meta}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
@@ -41,24 +45,198 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25148640}{December 13, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/IYIMF.ADGMX}{mathpreprints.org/IYIMF.ADGMX}
 \end{center}
 \vspace{0.25\baselineskip}
 
 \begin{abstract}
-Building on the effective truncated Vojta inequality announced in the unrefereed December 2026 preprint of OpenAI, we prove effective subexponential upper bounds for unit and $S$-unit equations in arbitrarily many variables over number fields of bounded degree. For every $n \ge 2$, $d \ge 1$, and $\varepsilon > 0$, an $n$-variable unit equation over a number field of degree at most $d$ has at most $C(n, d, \varepsilon)\exp(\varepsilon r)$ non-degenerate solutions in any rank-$r$ multiplicative subgroup, improving the exponential bounds of Evertse, Schlickewei, and Schmidt across all $n \ge 2$. As applications, we obtain effective subexponential uniform toric Mordell--Lang bounds for bounded-degree complex subvarieties meeting cosets of bounded-degree finite-rank subgroups, and show that positive sets in bounded-degree real fields with logarithmic multiplicative rank have near-maximal $h$-fold sumsets ($h \ge 2$), contrasting with the growing-degree counterexamples of Bloom, Sawin, Schildkraut, and Zhelezov. The geometric input is an elementary relative Wronskian construction on fiber powers avoiding moduli theory and geometric exceptional loci. Elementary steps of the proofs are verified in Lean.\footnotemark[2]
+Building on the effective truncated Vojta inequality announced in the unrefereed December 2026 preprint of OpenAI, we prove effective subexponential upper bounds for unit and $S$-unit equations in arbitrarily many variables over number fields of bounded degree. For every $n \ge 2$, $d \ge 1$, and $\varepsilon > 0$, an $n$-variable unit equation over a number field of degree at most $d$ has at most $C(n, d, \varepsilon)\exp(\varepsilon r)$ non-degenerate solutions in any rank-$r$ multiplicative subgroup, improving the exponential bounds of Evertse, Schlickewei, and Schmidt across all $n \ge 2$. As applications, we obtain effective subexponential uniform toric Mordell--Lang bounds for bounded-degree complex subvarieties meeting cosets of bounded-degree finite-rank subgroups, and show that positive sets in bounded-degree real fields with logarithmic multiplicative rank have near-maximal $h$-fold sumsets ($h \ge 2$), contrasting with the growing-degree counterexamples of Bloom, Sawin, Schildkraut, and Zhelezov. The geometric input is an elementary relative Wronskian construction on fiber powers avoiding moduli theory and geometric exceptional loci.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
-\chronitem 2026-12-13, 08:40:28 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang}).
-\chronitem 2026-12-13, 08:46:17 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25148640}{doi:10.5281/zenodo.25148640} (latest version at \href{https://doi.org/10.5281/zenodo.25148639}{doi:10.5281/zenodo.25148639}).
-\chronitem 2026-12-13, 08:48:25 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01634v1}{hexagon:2612.01634v1} (published live at 09:17:38 UTC the same day).
-\chronitem 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean~4 formalization, released together with this version (\url{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/v2/lean}).}
-\footnotetext[2]{Elementary steps of the proofs in this paper are formalized in Lean~4 (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/v2/lean}). Details: there are 22 compared declarations. Thirteen use no extra input: Lemma~\ref{lem:segre}; Steps~1--2 of Lemma~\ref{lem:hadamard} (the monomial span and the scalar discriminant inequality); Lemma~\ref{lem:compression}; Remark~\ref{rem:delta}; Steps~1 and~3 of the proof of Theorem~\ref{thm:wronskian} (cofactor proportionality and scalar pole-order cancellation); the scalar charge inequality of Proposition~\ref{prop:base-charge}(1); the arithmetic amplification core of Proposition~\ref{prop:grid}; the covering count, prefix containment, and base-height bound of Proposition~\ref{prop:anchors}(2) and Corollary~\ref{cor:step}; Lemma~\ref{lem:descent}; and Lemma~\ref{lem:smith}. Eight derive results from explicitly stated inputs taken as hypotheses: Proposition~\ref{prop:global-prep}, Lemma~\ref{lem:var-drop}, Proposition~\ref{prop:family}, Theorem~\ref{thm:mt1}, Corollary~\ref{cor:sunit}, Theorem~\ref{thm:ml}, Corollary~\ref{cor:ml-cor}, and Theorem~\ref{thm:sumsets}, which uses only the bound of Theorem~\ref{thm:mt1}. Besides induction hypotheses and the bound of Theorem~\ref{thm:mt1}, the stated inputs are Theorem~\ref{thm:vojta} from~\cite{OAI26}, the classical $S$-unit rank bound and Smith-form minor covering, and the in-paper number-theoretic preparation, family stratification, and Lemmas~\ref{lem:eq-deg} and~\ref{lem:max-deg}; these remain outside the formalization, as does the algorithmic computability of the constants. One further declaration checks that four of the input data types are separately inhabited.}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/IYIMF.ADGMX}{mathpreprints.org/IYIMF.ADGMX} and \href{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/main/timestamps}{timestamp proofs}):
+\chronitem \textbf{2026-12-13, 08:46 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25148640}{doi:10.5281/zenodo.25148640} (latest \href{https://doi.org/10.5281/zenodo.25148639}{25148639}) \textperiodcentered{} \href{https://hexagonmath.org/2612.01634v1}{hexagon:2612.01634v1} \textperiodcentered{} \href{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/v1.03}{GitHub v1.03}
+\chronitem \textbf{2026-12-17, 22:54 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25361145}{doi:10.5281/zenodo.25361145} \textperiodcentered{} \href{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/v2}{GitHub v2}
+\chronitem \textbf{2026-12-30, 22:15 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25811316}{doi:10.5281/zenodo.25811316} \textperiodcentered{} \href{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/v3}{GitHub v3}
+}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_subexponential-unit-equations-toric-mordell-lang/tree/main/lean}}
+\setcounter{footnote}{2}
 
 \section{Introduction and main results}\label{sec:intro}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.93\textwidth}{!}{
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+]
+\definecolor{figBefore}{HTML}{CBD5E1}
+\definecolor{figProved}{HTML}{4ADE80}
+\definecolor{figFalse}{HTML}{F87171}
+\definecolor{figFalseHatch}{HTML}{B91C1C}
+\definecolor{figOpenTop}{HTML}{F1F5F9}
+
+\def\W{12.20}
+\def\H{3.95}
+\def\ycut{1.85}
+\def\ymid{2.62}
+\def\xk{6.30}
+
+\node[font=\footnotesize\bfseries, align=center] at (0.5*\W, 11.45)
+  {Non-degenerate solutions to $a_1 x_1 + \cdots + a_n x_n = 1$ in rank-$r$ $\Gamma \subset (K^\times)^n$: is $\#\mathrm{Sol} = \exp(o_n(r))$?};
+
+\begin{scope}[shift={(0, 6.20)}]
+  \node[font=\small\bfseries] at (0.5*\W, \H + 0.64) {Before this paper};
+  \node[font=\scriptsize\itshape, text=black!68] at (0.5*\W, \H + 0.24)
+    {Only exponential upper bounds known across all $n \ge 2$};
+
+  \fill[figBefore] (0, 0) rectangle (\W, \ycut);
+
+  \fill[figOpenTop] (0, \ycut) rectangle (\W, \H);
+  \pattern[pattern=dots, pattern color=black!28] (0, \ycut) rectangle (\W, \H);
+
+  \fill[figFalse] (\xk, \ymid) rectangle (\W, \H);
+  \pattern[pattern=north west lines, pattern color=figFalseHatch!65] (\xk, \ymid) rectangle (\W, \H);
+
+  \draw[black!70, dashed, line width=0.8pt] (0, \ycut) -- (\W, \ycut);
+  \draw[black!45, densely dotted, line width=0.7pt] (0, \ymid) -- (\xk, \ymid);
+  \draw[figFalseHatch, line width=0.9pt] (\xk, \ymid) -- (\W, \ymid);
+  \draw[figFalseHatch, line width=0.9pt] (\xk, \ymid) -- (\xk, \H);
+
+  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=2.5pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=black!90] at (0.5*\W, 1.15)
+    {\textbf{\footnotesize Open before this paper}\\[2pt]
+     Only exponential upper bounds known: BS [2] ($n{=}2$: $2^{8r+8}$),\; ESS [8],\; AV [1],\\[1pt]
+     and toric ML ([1, 8]; R\'emond [22] over $\overline{\mathbb{Q}}$)};
+
+  \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
+        font=\scriptsize, text=teal!32!black] at (0.5*\W, 0.24)
+    {Lower bound [17] ($d{=}1$): $\ge \exp(r^{2-\sqrt{2}-o(1)})$};
+
+  \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
+        font=\scriptsize\itshape, text=black!70] at (0.5*\W, {0.5*(\ycut+\ymid)})
+    {Open in intermediate growth ($1 \ll d \ll r$)};
+
+  \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=2.2pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=black!70] at (0.5*\xk, {0.5*(\ymid+\H)})
+    {\emph{Open}\\[1pt]{\scriptsize ($2 \le n < k_0,\; d \asymp r$)}};
+
+  \node[fill=white, fill opacity=0.94, text opacity=1, inner sep=2.2pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=figFalseHatch] at ({0.5*(\xk+\W)}, {0.5*(\ymid+\H)})
+    {\textbf{False ([4]):} $\ge c_0^d$ solutions\\[1pt]{\scriptsize ($d \asymp r,\; n \ge k_0$)}};
+
+  \draw[black!85, line width=0.8pt] (0, 0) rectangle (\W, \H);
+
+  \foreach \x/\lab in {0.90/{$2$}, 2.60/{$3$}, 4.30/{$4$}, 6.30/{$k_0$}, 9.80/{$n \gg k_0$}} {
+    \draw[black!85, line width=0.6pt] (\x, 0) -- (\x, -0.09);
+    \node[font=\scriptsize, below=1.5pt] at (\x, -0.09) {\lab};
+  }
+
+  \draw[black!85, line width=0.6pt] (0, 0.0) -- (-0.10, 0.0);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 0.0) {$1$};
+  \draw[black!85, line width=0.6pt] (0, 0.92) -- (-0.10, 0.92);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 0.92) {$O(1)$};
+  \draw[black!85, line width=0.6pt] (0, 2.23) -- (-0.10, 2.23);
+  \node[font=\tiny, left=2pt] at (-0.10, 2.23) {$1{\ll}d{\ll}r$};
+  \draw[black!85, line width=0.6pt] (0, 3.28) -- (-0.10, 3.28);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 3.28) {$\asymp r$};
+
+  \node[font=\scriptsize\bfseries, text=black!88, rotate=90] at (-1.52, 0.5*\H)
+    {Field degree $d = [K:\mathbb{Q}]$};
+\end{scope}
+
+\begin{scope}[shift={(0, 0.70)}]
+  \node[font=\small\bfseries, text=green!30!black] at (0.5*\W, \H + 0.64) {After Theorems 1.1 \& 1.3};
+  \node[font=\scriptsize\itshape, text=black!68] at (0.5*\W, \H + 0.24)
+    {Effective $\exp(\varepsilon r)$ across all $n \ge 2$ in bounded degree};
+
+  \fill[figProved] (0, 0) rectangle (\W, \ycut);
+  \pattern[pattern=north east lines, pattern color=green!35!black!30] (0, 0) rectangle (\W, \ycut);
+
+  \fill[figOpenTop] (0, \ycut) rectangle (\W, \H);
+  \pattern[pattern=dots, pattern color=black!28] (0, \ycut) rectangle (\W, \H);
+
+  \fill[figFalse] (\xk, \ymid) rectangle (\W, \H);
+  \pattern[pattern=north west lines, pattern color=figFalseHatch!65] (\xk, \ymid) rectangle (\W, \H);
+
+  \draw[green!32!black, line width=1.45pt] (0, \ycut) -- (\W, \ycut);
+  \draw[black!45, densely dotted, line width=0.7pt] (0, \ymid) -- (\xk, \ymid);
+  \draw[figFalseHatch, line width=0.9pt] (\xk, \ymid) -- (\W, \ymid);
+  \draw[figFalseHatch, line width=0.9pt] (\xk, \ymid) -- (\xk, \H);
+
+  \node[fill=white, fill opacity=0.95, text opacity=1, draw=green!34!black, line width=0.8pt, rounded corners=2pt,
+        inner sep=3.0pt, align=flush center, font=\scriptsize, text=black!90] at (0.5*\W, 1.16)
+    {\textbf{\color{green!28!black}Proved (Thms.\ 1.1 \& 1.3, via [21])}\\[1.5pt]
+     Unit eq.\ ($n \ge 2$): $\le C_{\mathrm{eq}}(n, d, \varepsilon)\exp(\varepsilon r)$\\[1pt]
+     Toric ML ($\deg \le D$): $\le C_{\mathrm{ML}}(n, D, d, \varepsilon)\exp(\varepsilon r)$};
+
+  \node[fill=white, fill opacity=0.94, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
+        font=\scriptsize, text=green!28!black] at (0.5*\W, 0.24)
+    {Lower bound [17] ($d{=}1$): $\ge \exp(r^{2-\sqrt{2}-o(1)})$};
+
+  \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
+        font=\scriptsize\itshape, text=black!70] at (0.5*\W, {0.5*(\ycut+\ymid)})
+    {Open in intermediate growth ($1 \ll d \ll r$)};
+
+  \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=2.2pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=black!70] at (0.5*\xk, {0.5*(\ymid+\H)})
+    {\emph{Open}\\[1pt]{\scriptsize ($2 \le n < k_0,\; d \asymp r$)}};
+
+  \node[fill=white, fill opacity=0.94, text opacity=1, inner sep=2.2pt, rounded corners=2pt,
+        align=center, font=\scriptsize, text=figFalseHatch] at ({0.5*(\xk+\W)}, {0.5*(\ymid+\H)})
+    {\textbf{False ([4]):} $\ge c_0^d$ solutions\\[1pt]{\scriptsize ($d \asymp r,\; n \ge k_0$)}};
+
+  \draw[black!85, line width=0.8pt] (0, 0) rectangle (\W, \H);
+
+  \foreach \x/\lab in {0.90/{$2$}, 2.60/{$3$}, 4.30/{$4$}, 6.30/{$k_0$}, 9.80/{$n \gg k_0$}} {
+    \draw[black!85, line width=0.6pt] (\x, 0) -- (\x, -0.09);
+    \node[font=\scriptsize, below=1.5pt] at (\x, -0.09) {\lab};
+  }
+  \node[font=\scriptsize\bfseries, text=black!88] at (0.5*\W, -0.72)
+    {Number of variables $n$ \ {\normalfont\scriptsize ($a_1 x_1 + \cdots + a_n x_n = 1$)}};
+
+  \draw[black!85, line width=0.6pt] (0, 0.0) -- (-0.10, 0.0);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 0.0) {$1$};
+  \draw[black!85, line width=0.6pt] (0, 0.92) -- (-0.10, 0.92);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 0.92) {$O(1)$};
+  \draw[black!85, line width=0.6pt] (0, 2.23) -- (-0.10, 2.23);
+  \node[font=\tiny, left=2pt] at (-0.10, 2.23) {$1{\ll}d{\ll}r$};
+  \draw[black!85, line width=0.6pt] (0, 3.28) -- (-0.10, 3.28);
+  \node[font=\scriptsize, left=2pt] at (-0.10, 3.28) {$\asymp r$};
+
+  \node[font=\scriptsize\bfseries, text=black!88, rotate=90] at (-1.52, 0.5*\H)
+    {Field degree $d = [K:\mathbb{Q}]$};
+\end{scope}
+
+\begin{scope}[shift={(-0.90, -0.95)}]
+  \fill[figBefore] (0, 0.36) rectangle (0.42, 0.58);
+  \draw[black!55] (0, 0.36) rectangle (0.42, 0.58);
+  \node[anchor=west, font=\scriptsize] at (0.54, 0.47) {Open before (exponential upper bounds only)};
+
+  \fill[figProved] (0, -0.14) rectangle (0.42, 0.08);
+  \pattern[pattern=north east lines, pattern color=green!35!black!30] (0, -0.14) rectangle (0.42, 0.08);
+  \draw[green!34!black, line width=0.7pt] (0, -0.14) rectangle (0.42, 0.08);
+  \node[anchor=west, font=\scriptsize] at (0.54, -0.03) {\textbf{Proved ($d{=}O(1)$):} $C_{\mathrm{eq}}, C_{\mathrm{ML}}\exp(\varepsilon r)$};
+
+  \fill[figFalse] (7.55, 0.36) rectangle (7.97, 0.58);
+  \pattern[pattern=north west lines, pattern color=figFalseHatch!65] (7.55, 0.36) rectangle (7.97, 0.58);
+  \draw[figFalseHatch, line width=0.6pt] (7.55, 0.36) rectangle (7.97, 0.58);
+  \node[anchor=west, font=\scriptsize] at (8.09, 0.47) {False for $n \ge k_0$ ([4, Thms.\ 6.2--6.3]), $d \asymp r$};
+
+  \fill[figOpenTop] (7.55, -0.14) rectangle (7.97, 0.08);
+  \pattern[pattern=dots, pattern color=black!28] (7.55, -0.14) rectangle (7.97, 0.08);
+  \draw[black!45] (7.55, -0.14) rectangle (7.97, 0.08);
+  \node[anchor=west, font=\scriptsize] at (8.09, -0.03) {Open in growing degree ($2 \le n < k_0$ or $1 \ll d \ll r$)};
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Growth regimes for $n$-variable unit equations and uniform toric Mordell--Lang by field degree $d = [K:\mathbb{Q}]$ and multiplicative rank $r$. Building on~\cite[Theorem~A]{OAI26}, Theorems~\ref{thm:mt1} and~\ref{thm:ml} (with Corollary~\ref{cor:sunit}) improve the exponential upper bounds of~\cite{ESS02,AV09,Rem02} to effective subexponential bounds $C_{\mathrm{eq}}(n,d,\varepsilon)\exp(\varepsilon r)$ for unit equations and $C_{\mathrm{ML}}(n,D,d,\varepsilon)\exp(\varepsilon r)$ for degree-$\le D$ complex subvarieties across the bounded-degree strip $d = O(1)$, complementing the growing-degree lower bounds of~\cite[Theorems~1.5, 6.2, and~6.3]{BSSZ26} for $n \ge k_0$ and $d \asymp r$; both $2 \le n < k_0$ and intermediate growth $1 \ll d \ll r$ remain open.}
+\label{fig:before-after}
+\end{figure}
 
 Let $K$ be a number field of degree $[K:\mathbb{Q}] \le d$, let $n \ge 2$, and let $\Gamma \subset (K^\times)^n$ be a multiplicative subgroup of finite rank $r := \dim_{\mathbb{Q}}(\Gamma \otimes_{\mathbb{Z}} \mathbb{Q})$ (allowing arbitrary torsion). For coefficients $a = (a_1, \dots, a_n) \in (K^\times)^n$, a solution $x = (x_1, \dots, x_n) \in \Gamma$ to the linear unit equation
 \[
@@ -71,196 +249,6 @@ In a landmark paper, Evertse, Schlickewei, and Schmidt~\cite[Theorem~1.1]{ESS02}
 Recently, Bloom, Sawin, Schildkraut, and Zhelezov~\cite[Theorems~1.1 and~1.4]{BSSZ26} disproved the real sum-product and many-fold sum-product conjectures using finite sets $A \subset \mathbb{R}_{>0}$ in number fields of growing degree $\asymp \log |A|$. Along infinitely many degrees $d \to \infty$, they proved exponential lower bounds $\ge c_0^d$ ($c_0 > 1$) for non-degenerate solutions to $n$-variable linear equations in rank-$\le d$ subgroups of $\mathbb{R}^\times$ for all sufficiently large $n$~\cite[Theorems~1.5 and~6.2]{BSSZ26}, and produced an integer $k_0 \ge 2$ with $\ge c_0^d$ non-degenerate unit solutions to $x_1 + \cdots + x_{k_0} = 1$ in number fields $K$ of degree $d$~\cite[Theorems~1.6 and~6.3]{BSSZ26} (which embeds into every $n \ge k_0$ by splitting one variable; Section~\ref{sec:calibration}). Thus for $n \ge k_0$ variables, any subexponential bound in the rank $r$ requires a field-degree bound $[K:\mathbb{Q}] \le d$.
 
 In this paper, building on the effective truncated Vojta inequality~\cite[\S 1.1, Theorem~A]{OAI26} (recalled as Theorem~\ref{thm:vojta} in Section~\ref{sec:premise}), we prove effective subexponential bounds in the rank $r$ for every $n \ge 2$ once $[K:\mathbb{Q}] \le d$ is bounded (Figures~\ref{fig:before-after}--\ref{fig:sumsets} and Table~\ref{tab:comparison}). Throughout, ``effective'' means that every implied constant is effectively computable by a terminating algorithm for rational input parameters (such as $\varepsilon > 0$), in contrast to non-explicit uniformity theorems such as~\cite{HLY26}, rather than providing an effective height bound for individual solutions.
-
-\begin{figure}[t]
-\centering
-\resizebox{\textwidth}{!}{
-\begin{tikzpicture}[
-    font=\small,
-    >=Stealth,
-]
-
-\node[font=\footnotesize, align=center] at (7.45, 6.72)
-  {Non-degenerate solutions to $a_1 x_1 + \cdots + a_n x_n = 1$ in rank-$r$ $\Gamma \subset (K^\times)^n$: is $\#\mathrm{Sol} = \exp(o_n(r))$ as $r \to \infty$ (i.e., $\le C\exp(\varepsilon r)$ with $C$ indep.\ of $r$ and $d$)?};
-
-\def\W{6.25}
-\def\H{4.30}
-\def\ycut{1.96}
-\def\ymid{2.78}
-\def\xk{3.35}
-
-\begin{scope}[shift={(0.78, 1.24)}]
-  \node[font=\small\bfseries] at (0.5*\W, \H + 0.62) {Before this paper};
-  \node[font=\scriptsize\itshape, text=black!68] at (0.5*\W, \H + 0.28)
-    {Only exponential upper bounds known across all $n \ge 2$};
-
-  \fill[black!10] (0, 0) rectangle (\W, \ycut);
-
-  \fill[black!4] (0, \ycut) rectangle (\W, \H);
-  \pattern[pattern=dots, pattern color=black!22] (0, \ycut) rectangle (\W, \H);
-
-  \fill[red!13!white] (\xk, \ymid) rectangle (\W, \H);
-  \pattern[pattern=north west lines, pattern color=red!38!black!20] (\xk, \ymid) rectangle (\W, \H);
-
-  \draw[black!70, dashed, line width=0.8pt] (0, \ycut) -- (\W, \ycut);
-  \draw[black!45, densely dotted, line width=0.7pt] (0, \ymid) -- (\xk, \ymid);
-  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\W, \ymid);
-  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\xk, \H);
-
-  \node[align=center, font=\scriptsize, text=black!85] at (0.5*\W, 1.15)
-    {\textbf{\footnotesize Open before this paper}\\[1.5pt]
-     Only exponential upper bounds known:\\[1pt]
-     {\scriptsize BS [2] ($n{=}2$: $2^{8r+8}$),\; ESS [8],\; AV [1],}\\[0.5pt]
-     {\scriptsize and toric ML ([1, 8]; R\'emond [22] over $\overline{\mathbb{Q}}$)}};
-
-  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=1.3pt, rounded corners=1.5pt,
-        font=\tiny, text=teal!32!black] at (0.5*\W, 0.24)
-    {Lower bound [17] ($d{=}1$): $\ge \exp(r^{2-\sqrt{2}-o(1)})$};
-
-  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
-        font=\tiny\itshape, text=black!65] at (0.5*\W, {0.5*(\ycut+\ymid)})
-    {Open in intermediate growth ($1 \ll d \ll r$)};
-
-  \node[fill=white, fill opacity=0.86, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
-        align=center, font=\scriptsize, text=black!65] at (0.5*\xk, {0.5*(\ymid+\H)})
-    {\emph{Open}\\[0.5pt]{\scriptsize ($2 \le n < k_0,\; d \asymp r$)}};
-
-  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
-        align=center, font=\scriptsize, text=red!52!black] at ({0.5*(\xk+\W)}, {0.5*(\ymid+\H)})
-    {\textbf{False ([4])}\\[0.5pt]$\ge c_0^d$ solutions\\[-0.5pt]{\scriptsize ($d \asymp r,\; n \ge k_0$)}};
-
-  \draw[black!85, line width=0.8pt] (0, 0) rectangle (\W, \H);
-
-  \foreach \x/\lab in {0.45/{$2$}, 1.35/{$3$}, 2.25/{$4$}, 3.35/{$k_0$}, 5.10/{$n \gg k_0$}} {
-    \draw[black!85, line width=0.6pt] (\x, 0) -- (\x, -0.10);
-    \node[font=\scriptsize, below=2pt] at (\x, -0.10) {\lab};
-  }
-  \node[font=\scriptsize\bfseries, text=black!88] at (0.5*\W, -0.76)
-    {Number of variables $n$ \ {\normalfont\scriptsize ($a_1 x_1 + \cdots + a_n x_n = 1$)}};
-
-  \draw[black!85, line width=0.6pt] (0, 0.0) -- (-0.10, 0.0);
-  \node[font=\scriptsize, left=2pt] at (-0.10, 0.0) {$1$};
-  \draw[black!85, line width=0.6pt] (0, 1.00) -- (-0.10, 1.00);
-  \node[font=\scriptsize, left=2pt] at (-0.10, 1.00) {$O(1)$};
-  \draw[black!85, line width=0.6pt] (0, 2.38) -- (-0.10, 2.38);
-  \node[font=\tiny, left=2pt] at (-0.10, 2.38) {$1{\ll}d{\ll}r$};
-  \draw[black!85, line width=0.6pt] (0, 3.55) -- (-0.10, 3.55);
-  \node[font=\scriptsize, left=2pt] at (-0.10, 3.55) {$\asymp r$};
-
-  \node[font=\scriptsize\bfseries, text=black!88, rotate=90] at (-1.62, 0.5*\H)
-    {Field degree $d = [K:\mathbb{Q}]$};
-\end{scope}
-
-\begin{scope}[shift={(8.65, 1.24)}]
-  \node[font=\small\bfseries, text=green!30!black] at (0.5*\W, \H + 0.62) {After Theorems 1.1 \& 1.3};
-  \node[font=\scriptsize\itshape, text=black!68] at (0.5*\W, \H + 0.28)
-    {Effective $\exp(\varepsilon r)$ across all $n \ge 2$ in bounded degree};
-
-  \fill[green!26!white] (0, 0) rectangle (\W, \ycut);
-  \pattern[pattern=north east lines, pattern color=green!30!black!24] (0, 0) rectangle (\W, \ycut);
-
-  \fill[black!4] (0, \ycut) rectangle (\W, \H);
-  \pattern[pattern=dots, pattern color=black!22] (0, \ycut) rectangle (\W, \H);
-
-  \fill[red!13!white] (\xk, \ymid) rectangle (\W, \H);
-  \pattern[pattern=north west lines, pattern color=red!38!black!20] (\xk, \ymid) rectangle (\W, \H);
-
-  \draw[green!32!black, line width=1.45pt] (0, \ycut) -- (\W, \ycut);
-  \draw[black!45, densely dotted, line width=0.7pt] (0, \ymid) -- (\xk, \ymid);
-  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\W, \ymid);
-  \draw[red!55!black, line width=0.85pt] (\xk, \ymid) -- (\xk, \H);
-
-  \node[fill=green!10!white, fill opacity=0.92, text opacity=1, draw=green!34!black, line width=0.75pt, rounded corners=2pt,
-        inner sep=2.0pt, align=flush center, font=\tiny, text=black!90] at (0.5*\W, 1.15)
-    {\textbf{\scriptsize\color{green!26!black}Proved (Thms.\ 1.1 \& 1.3, via [21])}\\[1.5pt]
-     Unit eq.\ ($n \ge 2$): $\le C_{\mathrm{eq}}(n, d, \varepsilon)\exp(\varepsilon r)$\\[1.0pt]
-     Toric ML ($\deg \le D$): $\le C_{\mathrm{ML}}(n, D, d, \varepsilon)\exp(\varepsilon r)$};
-
-  \node[fill=green!8!white, fill opacity=0.92, text opacity=1, inner sep=1.3pt, rounded corners=1.5pt,
-        font=\tiny, text=green!24!black] at (0.5*\W, 0.24)
-    {Lower bound [17] ($d{=}1$): $\ge \exp(r^{2-\sqrt{2}-o(1)})$};
-
-  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt,
-        font=\tiny\itshape, text=black!65] at (0.5*\W, {0.5*(\ycut+\ymid)})
-    {Open in intermediate growth ($1 \ll d \ll r$)};
-
-  \node[fill=white, fill opacity=0.86, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
-        align=center, font=\scriptsize, text=black!65] at (0.5*\xk, {0.5*(\ymid+\H)})
-    {\emph{Open}\\[0.5pt]{\scriptsize ($2 \le n < k_0,\; d \asymp r$)}};
-
-  \node[fill=white, fill opacity=0.88, text opacity=1, inner sep=2.0pt, rounded corners=2pt,
-        align=center, font=\scriptsize, text=red!52!black] at ({0.5*(\xk+\W)}, {0.5*(\ymid+\H)})
-    {\textbf{False ([4])}\\[0.5pt]$\ge c_0^d$ solutions\\[-0.5pt]{\scriptsize ($d \asymp r,\; n \ge k_0$)}};
-
-  \draw[black!85, line width=0.8pt] (0, 0) rectangle (\W, \H);
-
-  \foreach \x/\lab in {0.45/{$2$}, 1.35/{$3$}, 2.25/{$4$}, 3.35/{$k_0$}, 5.10/{$n \gg k_0$}} {
-    \draw[black!85, line width=0.6pt] (\x, 0) -- (\x, -0.10);
-    \node[font=\scriptsize, below=2pt] at (\x, -0.10) {\lab};
-  }
-  \node[font=\scriptsize\bfseries, text=black!88] at (0.5*\W, -0.76)
-    {Number of variables $n$ \ {\normalfont\scriptsize ($a_1 x_1 + \cdots + a_n x_n = 1$)}};
-
-  \draw[black!85, line width=0.6pt] (0, 0.0) -- (-0.10, 0.0);
-  \node[font=\scriptsize, left=2pt] at (-0.10, 0.0) {$1$};
-  \draw[black!85, line width=0.6pt] (0, 1.00) -- (-0.10, 1.00);
-  \node[font=\scriptsize, left=2pt] at (-0.10, 1.00) {$O(1)$};
-  \draw[black!85, line width=0.6pt] (0, 2.38) -- (-0.10, 2.38);
-  \node[font=\tiny, left=2pt] at (-0.10, 2.38) {$1{\ll}d{\ll}r$};
-  \draw[black!85, line width=0.6pt] (0, 3.55) -- (-0.10, 3.55);
-  \node[font=\scriptsize, left=2pt] at (-0.10, 3.55) {$\asymp r$};
-\end{scope}
-
-\begin{scope}[shift={(0.78, -0.45)}]
-  \fill[black!10] (0, 0.34) rectangle (0.42, 0.56);
-  \draw[black!55] (0, 0.34) rectangle (0.42, 0.56);
-  \node[anchor=west, font=\scriptsize] at (0.54, 0.45) {Open before (exponential upper bounds only)};
-
-  \fill[green!26!white] (0, -0.14) rectangle (0.42, 0.08);
-  \pattern[pattern=north east lines, pattern color=green!30!black!24] (0, -0.14) rectangle (0.42, 0.08);
-  \draw[green!34!black, line width=0.7pt] (0, -0.14) rectangle (0.42, 0.08);
-  \node[anchor=west, font=\scriptsize] at (0.54, -0.03) {\textbf{Proved ($d{=}O(1)$):} $C_{\mathrm{eq}}, C_{\mathrm{ML}}\exp(\varepsilon r)$};
-
-  \fill[red!13!white] (7.85, 0.34) rectangle (8.27, 0.56);
-  \pattern[pattern=north west lines, pattern color=red!38!black!20] (7.85, 0.34) rectangle (8.27, 0.56);
-  \draw[red!55!black, line width=0.6pt] (7.85, 0.34) rectangle (8.27, 0.56);
-  \node[anchor=west, font=\scriptsize] at (8.39, 0.45) {False for $n \ge k_0$ ([4, Thms.\ 6.2--6.3]), $d \asymp r$};
-
-  \fill[black!4] (7.85, -0.14) rectangle (8.27, 0.08);
-  \pattern[pattern=dots, pattern color=black!22] (7.85, -0.14) rectangle (8.27, 0.08);
-  \draw[black!45] (7.85, -0.14) rectangle (8.27, 0.08);
-  \node[anchor=west, font=\scriptsize] at (8.39, -0.03) {Open in growing degree ($2 \le n < k_0$ or $1 \ll d \ll r$)};
-\end{scope}
-
-\end{tikzpicture}
-}
-\caption{Growth regimes for $n$-variable unit equations and uniform toric Mordell--Lang by field degree $d = [K:\mathbb{Q}]$ and multiplicative rank $r$. Building on~\cite[Theorem~A]{OAI26}, Theorems~\ref{thm:mt1} and~\ref{thm:ml} (with Corollary~\ref{cor:sunit}) improve the exponential upper bounds of~\cite{ESS02,AV09,Rem02} to effective subexponential bounds $C_{\mathrm{eq}}(n,d,\varepsilon)\exp(\varepsilon r)$ for unit equations and $C_{\mathrm{ML}}(n,D,d,\varepsilon)\exp(\varepsilon r)$ for degree-$\le D$ complex subvarieties across the bounded-degree strip $d = O(1)$, complementing the growing-degree lower bounds of~\cite[Theorems~1.5, 6.2, and~6.3]{BSSZ26} for $n \ge k_0$ and $d \asymp r$; both $2 \le n < k_0$ and intermediate growth $1 \ll d \ll r$ remain open.}
-\label{fig:before-after}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\footnotesize
-\caption{Comparison of upper and lower bounds for unit equations, uniform Mordell--Lang, and iterated sumsets.}
-\label{tab:comparison}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.60cm}>{\raggedright\arraybackslash}p{2.40cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{5.55cm}@{}}
-\toprule
-Work & Scope & Field degree & Bound / growth regime \\
-\midrule
-Evertse~\cite{Eve84}; Beukers--Schlickewei~\cite{BS96} & $n = 2$ $S$-unit / unit & Deg.\ $d$ ({\cite{Eve84}}); arbitrary ({\cite{BS96}}) & Exponential (explicit): $3\cdot 7^{d+2s'}$ \mbox{($s'$ incl.\ arch.)}; $2^{8r+8}$ \\
-\addlinespace[3pt]
-Evertse--Schlickewei--Schmidt~\cite{ESS02}; Amoroso--Viada~\cite{AV09}; R\'emond~\cite{Rem02} & All $n \ge 2$ \& uniform toric ML & Arbitrary char.~$0$ ({\cite{ESS02,AV09}}); $\overline{\mathbb{Q}}$ ({\cite{Rem02}}) & Exponential (explicit): $\exp((6n)^{3n}(r{+}1))$ ({\cite{ESS02}}), $(8n)^{4n^4(n+r+1)}$ ({\cite{AV09}}), poly.\ in $\deg X$ ({\cite{Rem02}}) \\
-\addlinespace[3pt]
-Erd\H{o}s--Stewart--Tijdeman~\cite{EST88}; Konyagin--Soundararajan~\cite{KS07} & Lower bound ($n = 2$; $n \ge 2$ in \S\ref{sec:calibration}) & Fixed $K = \mathbb{Q}$ ($d=1$) & Subexponential lower bound: $\ge \exp((4{-}o(1))\sqrt{s/\log s})$ / $\exp(s^{2-\sqrt{2}-\eta})$ \\
-\addlinespace[3pt]
-Bloom--Sawin--Schildkraut--Zhelezov~\cite{BSSZ26} & Linear eqs.\ ($n \ge k_0$, $r \asymp d$) \& sumsets ($h \ge h_0$) & Infinitely many $d \to \infty$ & Lower bound $\ge c_0^d$; $|hA| = o(N^{h-1})$ at $r = O(\log N)$ \\
-\addlinespace[3pt]
-Han--Luo--Yu~\cite{HLY26} & Uniform semiabelian ML (dim $g{+}t$) & Arbitrary char.~$0$ & Exponential in rank: $c(g+t, D)^{r+1}$ (non-explicit) \\
-\addlinespace
-\textbf{Thms.\ \ref{thm:mt1}, \ref{thm:ml}, \ref{thm:sumsets} \& Cor.\ \ref{cor:sunit} (this paper, via~\cite{OAI26})} & \textbf{All $n \ge 2$, toric ML ($n \ge 1$), $h$-sumsets} & \textbf{Bounded $[K:\mathbb{Q}] \le d$ (real $K$ in Thm.~\ref{thm:sumsets})} & \textbf{Effective subexponential $C\exp(\varepsilon r)$ (complex $X \subset \mathbb{G}_m^n$); near-maximal $|hA| \ge \binom{N+h-1}{h} - O(N^{h-1+\delta})$} \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{figure}[t]
 \centering
@@ -284,10 +272,10 @@ Han--Luo--Yu~\cite{HLY26} & Uniform semiabelian ML (dim $g{+}t$) & Arbitrary cha
     \fill[black!4] (0, 0) rectangle ({\xhcut*\W}, \H);
     \pattern[pattern=dots, pattern color=black!18] (0, 0) rectangle ({\xhcut*\W}, \H);
 
-    \fill[red!11!white] ({\xhcut*\W}, 0) -- (\W, 0) -- (\W, {(2.80/\Ymax)*\H})
+    \fill[red!22!white] ({\xhcut*\W}, 0) -- (\W, 0) -- (\W, {(2.80/\Ymax)*\H})
       .. controls ({0.78*\W}, {(2.56/\Ymax)*\H}) and ({0.62*\W}, {(2.28/\Ymax)*\H}) .. ({\xhcut*\W}, {(2.05/\Ymax)*\H})
       -- cycle;
-    \pattern[pattern=north west lines, pattern color=red!35!black!18]
+    \pattern[pattern=north west lines, pattern color=red!45!black!28]
       ({\xhcut*\W}, 0) -- (\W, 0) -- (\W, {(2.80/\Ymax)*\H})
       .. controls ({0.78*\W}, {(2.56/\Ymax)*\H}) and ({0.62*\W}, {(2.28/\Ymax)*\H}) .. ({\xhcut*\W}, {(2.05/\Ymax)*\H})
       -- cycle;
@@ -367,6 +355,30 @@ Assuming Theorem~\ref{thm:vojta}, for every integer $n \ge 2$, every degree boun
 \#\bigl\{x \in \Gamma : a_1 x_1 + \cdots + a_n x_n = 1,\ \text{non-degenerate}\bigr\} \;\le\; C_{\mathrm{eq}}(n, d, \varepsilon)\exp(\varepsilon r).
 \]
 \end{theorem}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Comparison of upper and lower bounds for unit equations, uniform Mordell--Lang, and iterated sumsets.}
+\label{tab:comparison}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.60cm}>{\raggedright\arraybackslash}p{2.40cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+Work & Scope & Field degree & Bound / growth regime \\
+\midrule
+Evertse~\cite{Eve84}; Beukers--Schlickewei~\cite{BS96} & $n = 2$ $S$-unit / unit & Deg.\ $d$ ({\cite{Eve84}}); arbitrary ({\cite{BS96}}) & Exponential (explicit): $3\cdot 7^{d+2s'}$ \mbox{($s'$ incl.\ arch.)}; $2^{8r+8}$ \\
+\addlinespace[3pt]
+Evertse--Schlickewei--Schmidt~\cite{ESS02}; Amoroso--Viada~\cite{AV09}; R\'emond~\cite{Rem02} & All $n \ge 2$ \& uniform toric ML & Arbitrary char.~$0$ ({\cite{ESS02,AV09}}); $\overline{\mathbb{Q}}$ ({\cite{Rem02}}) & Exponential (explicit): $\exp((6n)^{3n}(r{+}1))$ ({\cite{ESS02}}), $(8n)^{4n^4(n+r+1)}$ ({\cite{AV09}}), poly.\ in $\deg X$ ({\cite{Rem02}}) \\
+\addlinespace[3pt]
+Erd\H{o}s--Stewart--Tijdeman~\cite{EST88}; Konyagin--Soundararajan~\cite{KS07} & Lower bound ($n = 2$; $n \ge 2$ in \S\ref{sec:calibration}) & Fixed $K = \mathbb{Q}$ ($d=1$) & Subexponential lower bound: $\ge \exp((4{-}o(1))\sqrt{s/\log s})$ / $\exp(s^{2-\sqrt{2}-\eta})$ \\
+\addlinespace[3pt]
+Bloom--Sawin--Schildkraut--Zhelezov~\cite{BSSZ26} & Linear eqs.\ ($n \ge k_0$, $r \asymp d$) \& sumsets ($h \ge h_0$) & Infinitely many $d \to \infty$ & Lower bound $\ge c_0^d$; $|hA| = o(N^{h-1})$ at $r = O(\log N)$ \\
+\addlinespace[3pt]
+Han--Luo--Yu~\cite{HLY26} & Uniform semiabelian ML (dim $g{+}t$) & Arbitrary char.~$0$ & Exponential in rank: $c(g+t, D)^{r+1}$ (non-explicit) \\
+\addlinespace
+\textbf{Thms.\ \ref{thm:mt1}, \ref{thm:ml}, \ref{thm:sumsets} \& Cor.\ \ref{cor:sunit} (this paper, via~\cite{OAI26})} & \textbf{All $n \ge 2$, toric ML ($n \ge 1$), $h$-sumsets} & \textbf{Bounded $[K:\mathbb{Q}] \le d$ (real $K$ in Thm.~\ref{thm:sumsets})} & \textbf{Effective subexponential $C\exp(\varepsilon r)$ (complex $X \subset \mathbb{G}_m^n$); near-maximal $|hA| \ge \binom{N+h-1}{h} - O(N^{h-1+\delta})$} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Specializing to $S$-unit groups immediately yields the corresponding subexponential bound in the number of finite places.
 
@@ -1289,6 +1301,8 @@ First, our global preparation (Proposition~\ref{prop:global-prep}) bounds $d(F) 
 For fixed $n \ge 2$ below the known counterexample range of~\cite[Theorem~6.3]{BSSZ26} (in particular $n = 2$), does the non-degenerate unit equation $x_1 + \cdots + x_n = 1$ in a rank-$r$ subgroup $\Gamma \subset (\overline{\mathbb{Q}}^\times)^n$ admit a subexponential bound $C(n, \varepsilon)\exp(\varepsilon r)$ independent of the field degree?
 \end{question}
 
+\noindent\emph{Added note on Question~\ref{oq:small-n}.} Subsequent to our first version, the GitHub repository~\cite{SDP26} (December~16, 2026) announced exponential lower bounds for non-degenerate unit equations in every number of variables $n \ge 4$, claiming groups of rank $r$ with more than $2^{r/2^{308}}$ non-degenerate solutions and hence no bound independent of the field degree for $n \ge 4$; we have not independently verified that proof. If confirmed, this leaves $n = 2$ and $n = 3$ as the remaining open cases of Question~\ref{oq:small-n}.
+
 Second, our relative Wronskian construction (Theorem~\ref{thm:wronskian}) relies directly on the linear coordinate relation $\sum_{j=0}^n u_j = 0$ on the torus hyperplane $X_n \subset \mathbb{P}^n$ and its logarithmic differentials $d\log u_j$. Extending effective subexponential uniformity beyond algebraic tori to general semiabelian varieties of abelian dimension $g$ and toric dimension $t$ requires replacing torus logarithmic differentials by invariant differentials on abelian factors:
 
 \begin{question}[Uniform Mordell--Lang for semiabelian varieties]\label{oq:semiabelian}
@@ -1308,7 +1322,7 @@ For every fixed $n \ge 2$ and degree bound $d \ge 1$, there exists an exponent $
 \end{conjecture}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 {\raggedright
 \begin{thebibliography}{99}
@@ -1447,6 +1461,12 @@ A.~Seidenberg,
 \emph{Constructions in algebra},
 Trans.\ Amer.\ Math.\ Soc.\ \textbf{197} (1974), 273--313.
 \url{https://doi.org/10.1090/S0002-9947-1974-0349648-2}
+
+\bibitem{SDP26}
+spiderduckpig,
+\emph{Exponential lower bounds for unit equations in four or more variables},
+GitHub repository, December~16, 2026.
+\url{https://github.com/spiderduckpig/four-term-unit-equations}
 
 \bibitem{Sta}
 The Stacks Project Authors,
